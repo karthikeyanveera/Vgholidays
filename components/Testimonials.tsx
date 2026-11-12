@@ -1,0 +1,129 @@
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import { testimonials } from "@/data/testimonials";
+import { Star, ChevronLeft, ChevronRight, Quote, CheckCircle2, Heart } from "lucide-react";
+
+export default function Testimonials() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const prev = () => {
+    setCurrentIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
+  };
+
+  const next = () => {
+    setCurrentIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+  };
+
+  const current = testimonials[currentIndex];
+
+  return (
+    <section className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+      {/* Header */}
+      <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-cream text-brand-brown text-xs font-semibold mb-3 border border-brand-yellow/30">
+          <Heart className="w-3.5 h-3.5 text-brand-yellow" />
+          <span>Real Guest Stories</span>
+        </div>
+        <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-black text-brand-brown tracking-tight">
+          Happy travellers, happy memories.
+        </h2>
+        <p className="mt-3 text-brand-brown-muted text-sm sm:text-base leading-relaxed">
+          Read candid reviews and personal recollections from travellers who explored India with VG Holidays.
+        </p>
+      </div>
+
+      {/* Featured Testimonial Slider Card */}
+      <div className="max-w-4xl mx-auto bg-white rounded-3xl sm:rounded-[36px] border border-[#EADFC7] shadow-xl p-8 sm:p-12 relative">
+        <Quote className="absolute top-6 right-6 sm:top-10 sm:right-10 w-16 h-16 text-brand-cream/80 pointer-events-none -scale-x-100" />
+
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
+          {/* Avatar */}
+          <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-4 border-brand-yellow shadow-md shrink-0">
+            <Image
+              src={current.avatar}
+              alt={current.name}
+              fill
+              className="object-cover"
+            />
+          </div>
+
+          {/* Testimonial Text & Info */}
+          <div className="flex-1 text-center md:text-left space-y-4">
+            {/* Star Rating */}
+            <div className="flex items-center justify-center md:justify-start gap-1">
+              {[...Array(current.rating)].map((_, i) => (
+                <Star
+                  key={i}
+                  className="w-5 h-5 fill-brand-yellow text-brand-yellow"
+                />
+              ))}
+            </div>
+
+            {/* Review Quote */}
+            <p className="font-serif text-lg sm:text-2xl text-brand-brown leading-relaxed font-normal italic">
+              “{current.review}”
+            </p>
+
+            {/* Author Meta */}
+            <div className="pt-4 border-t border-[#EADFC7] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h4 className="font-serif font-black text-lg text-brand-brown">
+                  {current.name}
+                </h4>
+                <p className="text-xs text-brand-brown-muted">
+                  {current.location} • {current.date}
+                </p>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-cream text-brand-brown text-xs font-bold">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span>{current.packageTaken}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Carousel Slider Controls */}
+        <div className="mt-8 pt-6 border-t border-[#EADFC7] flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            {testimonials.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setCurrentIndex(idx)}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  currentIndex === idx
+                    ? "w-8 bg-brand-yellow"
+                    : "w-2.5 bg-[#EADFC7] hover:bg-brand-yellow/50"
+                }`}
+                aria-label={`Go to slide ${idx + 1}`}
+              />
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={prev}
+              className="p-2.5 rounded-full bg-brand-bg hover:bg-brand-cream border border-[#EADFC7] text-brand-brown transition-colors"
+              aria-label="Previous testimonial"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              className="p-2.5 rounded-full bg-brand-bg hover:bg-brand-cream border border-[#EADFC7] text-brand-brown transition-colors"
+              aria-label="Next testimonial"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
