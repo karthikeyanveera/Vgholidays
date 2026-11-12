@@ -51,9 +51,15 @@ export default function About() {
 
         {/* Right Column: Narrative */}
         <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-cream text-brand-brown text-xs font-semibold border border-brand-yellow/30">
-            <HeartHandshake className="w-3.5 h-3.5 text-brand-yellow" />
-            <span>About VG Holidays</span>
+          <div className="inline-flex items-center gap-2 mb-1">
+            <span className="font-serif font-black text-xs text-[#2B2410]/50 tracking-widest section-badge">
+              11 — PHILOSOPHY
+            </span>
+            <div className="w-8 h-px bg-[#EADFC7]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-brand-cream text-[#2B2410] text-[11px] font-bold border border-brand-yellow/30">
+              <HeartHandshake className="w-3 h-3 text-brand-yellow" />
+              <span>About VG Holidays</span>
+            </div>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-5xl font-black text-brand-brown tracking-tight leading-[1.15]">

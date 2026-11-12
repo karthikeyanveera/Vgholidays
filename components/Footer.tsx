@@ -33,7 +33,7 @@ export default function Footer() {
                   VG <span className="text-brand-yellow font-normal">Holidays</span>
                 </span>
                 <span className="text-[10px] tracking-widest uppercase text-brand-cream/70 font-medium">
-                  Incredible India Curations
+                  Journeys Across India
                 </span>
               </div>
             </Link>

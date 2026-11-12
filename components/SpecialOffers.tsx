@@ -19,9 +19,15 @@ export default function SpecialOffers() {
     <section className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-cream text-brand-brown text-xs font-semibold mb-3 border border-brand-yellow/30">
-          <Tag className="w-3.5 h-3.5 text-brand-yellow" />
-          <span>Curated Travel Benefits</span>
+        <div className="inline-flex items-center gap-2 mb-3">
+          <span className="font-serif font-black text-xs text-[#2B2410]/50 tracking-widest section-badge">
+            06 — PRIVILEGES
+          </span>
+          <div className="w-8 h-px bg-[#EADFC7]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-brand-cream text-[#2B2410] text-[11px] font-bold border border-brand-yellow/30">
+            <Tag className="w-3 h-3 text-brand-yellow" />
+            <span>Curated Travel Benefits</span>
+          </div>
         </div>
         <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-black text-brand-brown tracking-tight">
           Special journeys, special prices.

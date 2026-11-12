@@ -30,7 +30,7 @@ export const themes: ThemeCategory[] = [
     name: "Heritage",
     slug: "heritage",
     image:
-      "https://images.unsplash.com/photo-1603262110263-fb010d6e75dc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
     tagline: "Echoes of Royal Dynasties",
     description:
       "Towering sandstone forts, intricately carved temple sanctums, UNESCO monuments, and living royal palaces.",

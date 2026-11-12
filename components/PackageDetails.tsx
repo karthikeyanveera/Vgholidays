@@ -90,9 +90,12 @@ export default function PackageDetails({ pkg }: PackageDetailsProps) {
               {pkg.duration.days} Days / {pkg.duration.nights} Nights
             </span>
             <span>•</span>
-            <span className="font-bold text-brand-brown flex items-center gap-1">
+            <span className="font-bold text-brand-brown flex items-center gap-1.5">
               <span className="text-brand-yellow">★</span> {pkg.rating}{" "}
-              <span className="font-normal text-brand-brown-muted">({pkg.reviewCount} reviews)</span>
+              <span className="font-normal text-brand-brown-muted">({pkg.reviewCount} sample reviews)</span>
+              <span className="text-[10px] uppercase font-bold text-brand-brown bg-brand-cream border border-brand-yellow/40 px-2 py-0.5 rounded-full">
+                Sample Rating
+              </span>
             </span>
           </div>
         </div>

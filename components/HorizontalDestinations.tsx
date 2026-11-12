@@ -62,7 +62,7 @@ const storytellingDestinations: StorySlide[] = [
     description:
       "Wander ancient pink sandstone ramparts and marvel at the 953 honeycomb windows of Hawa Mahal whispering tales of valour.",
     image:
-      "https://images.unsplash.com/photo-1603262110263-fb010d6e75dc?auto=format&fit=crop&w=1600&q=85",
+      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1600&q=85",
     packageSlug: "jaipur-heritage-tour",
   },
   {
@@ -86,7 +86,7 @@ const storytellingDestinations: StorySlide[] = [
     description:
       "Trek through ancient rainforests to double-decker living root bridges and glide on crystal-clear waters in Dawki.",
     image:
-      "https://images.unsplash.com/photo-1626014303757-646654a169b2?auto=format&fit=crop&w=1600&q=85",
+      "https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=1600&q=85",
     packageSlug: "manali-escape", // or fallback package
   },
 ];
@@ -111,9 +111,15 @@ export default function HorizontalDestinations() {
       {/* Editorial Header */}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 mb-10 sm:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-brand-yellow text-xs font-semibold mb-3 border border-brand-yellow/30">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Curated Visual Journeys</span>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-serif font-black text-xs text-[#F5B700]/70 tracking-widest section-badge">
+              02 — JOURNALS
+            </span>
+            <div className="w-8 h-px bg-white/20" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 text-brand-yellow text-[11px] font-bold border border-brand-yellow/30">
+              <Sparkles className="w-3 h-3" />
+              <span>Curated Visual Journeys</span>
+            </div>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white">
             India in motion.

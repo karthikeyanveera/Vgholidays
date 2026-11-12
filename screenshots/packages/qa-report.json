@@ -1,0 +1,74 @@
+[
+  {
+    "name": "mobile-375",
+    "width": 375,
+    "height": 812,
+    "sizeKb": 128,
+    "innerWidth": 375,
+    "scrollWidth": 375,
+    "hasHorizontalOverflow": false,
+    "totalImages": 9,
+    "brokenCount": 0,
+    "brokenSrcs": [],
+    "hasIncredibleIndia": false,
+    "sampleTags": 9
+  },
+  {
+    "name": "mobile-390",
+    "width": 390,
+    "height": 844,
+    "sizeKb": 148,
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "hasHorizontalOverflow": false,
+    "totalImages": 9,
+    "brokenCount": 0,
+    "brokenSrcs": [],
+    "hasIncredibleIndia": false,
+    "sampleTags": 9
+  },
+  {
+    "name": "tablet-768",
+    "width": 768,
+    "height": 1024,
+    "sizeKb": 423,
+    "innerWidth": 768,
+    "scrollWidth": 759,
+    "hasHorizontalOverflow": false,
+    "totalImages": 9,
+    "brokenCount": 0,
+    "brokenSrcs": [],
+    "hasIncredibleIndia": false,
+    "sampleTags": 9
+  },
+  {
+    "name": "desktop-1440",
+    "width": 1440,
+    "height": 900,
+    "sizeKb": 190,
+    "innerWidth": 1440,
+    "scrollWidth": 1431,
+    "hasHorizontalOverflow": false,
+    "totalImages": 9,
+    "brokenCount": 0,
+    "brokenSrcs": [],
+    "hasIncredibleIndia": false,
+    "sampleTags": 9
+  },
+  {
+    "name": "desktop-reduced-motion",
+    "width": 1440,
+    "height": 900,
+    "sizeKb": 199,
+    "innerWidth": 1440,
+    "scrollWidth": 1431,
+    "hasHorizontalOverflow": false,
+    "totalImages": 9,
+    "brokenCount": 1,
+    "brokenSrcs": [
+      "http://localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1566837945700-30057527ade0%3Fauto%3Dformat%26fit%3Dcrop%26w%3D2400%26q%3D85&w=3840&q=75"
+    ],
+    "hasIncredibleIndia": false,
+    "sampleTags": 9
+  }
+]

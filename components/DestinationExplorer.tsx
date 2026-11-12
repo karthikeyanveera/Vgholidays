@@ -40,9 +40,15 @@ export default function DestinationExplorer() {
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-cream text-brand-brown text-xs font-semibold mb-3 border border-brand-yellow/30">
-            <Sparkles className="w-3.5 h-3.5 text-brand-yellow" />
-            <span>Interactive Regional Explorer</span>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-serif font-black text-xs text-[#2B2410]/50 tracking-widest section-badge">
+              01 — DISCOVER
+            </span>
+            <div className="w-8 h-px bg-[#EADFC7]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-brand-cream text-[#2B2410] text-[11px] font-bold border border-brand-yellow/30">
+              <Sparkles className="w-3 h-3 text-brand-yellow" />
+              <span>Regional Explorer</span>
+            </div>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-black text-brand-brown tracking-tight">
             Pick your next destination.
@@ -163,10 +169,13 @@ export default function DestinationExplorer() {
                 </div>
 
                 {/* Floating Rating Pill */}
-                <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white font-semibold text-xs flex items-center gap-1">
+                <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white font-semibold text-xs flex items-center gap-1.5">
                   <span className="text-brand-yellow">★</span>
                   <span>{selectedDestination.rating}</span>
-                  <span className="opacity-70">({selectedDestination.reviewCount} reviews)</span>
+                  <span className="opacity-70 text-[10px]">({selectedDestination.reviewCount})</span>
+                  <span className="text-[9px] uppercase font-bold text-brand-yellow bg-white/20 px-1.5 py-0.2 rounded ml-0.5">
+                    Sample
+                  </span>
                 </div>
 
                 {/* Bottom Overlay Info */}

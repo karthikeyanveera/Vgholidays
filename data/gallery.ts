@@ -19,7 +19,7 @@ export const galleryItems: GalleryItem[] = [
     region: "Rajasthan",
     category: "Heritage",
     image:
-      "https://images.unsplash.com/photo-1603262110263-fb010d6e75dc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
     caption:
       "The 953 intricately carved jharokhas (casements) of the Palace of Winds glowing in the morning Rajasthan sun.",
   },
@@ -96,7 +96,7 @@ export const galleryItems: GalleryItem[] = [
     region: "South India",
     category: "Heritage",
     image:
-      "https://images.unsplash.com/photo-1600100397608-f010e4272197?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1620766182966-c6eb5ed2b788?auto=format&fit=crop&w=1200&q=80",
     caption:
       "The architectural marvel of the Garuda shrine carved in the shape of an ornate chariot at Vittala Temple.",
   },
@@ -107,7 +107,7 @@ export const galleryItems: GalleryItem[] = [
     region: "East & North-East",
     category: "Culture",
     image:
-      "https://images.unsplash.com/photo-1626014303757-646654a169b2?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=1200&q=80",
     caption:
       "Centuries-old bio-engineered living tree root bridges trained by Khasi tribes across rushing mountain streams.",
   },

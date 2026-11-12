@@ -32,7 +32,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-black/25" />
       </motion.div>
 
-      {/* Floating Rotating Sun Badge (Incredible India Motif) */}
+      {/* Floating Rotating Sun Badge (Journeys Across India Motif) */}
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -54,7 +54,7 @@ export default function Hero() {
               />
               <text>
                 <textPath href="#circlePath" startOffset="0%">
-                  • INCREDIBLE INDIA • VG HOLIDAYS • CURATED JOURNEYS
+                  • JOURNEYS ACROSS INDIA • VG HOLIDAYS • CURATED ROUTES
                 </textPath>
               </text>
             </svg>

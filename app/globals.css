@@ -7,6 +7,7 @@
   --color-cream: #FFF3C4;
   --color-dark-brown: #2B2410;
   --color-bg: #FFFDF5;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -21,6 +22,9 @@ body {
   background-color: #FFFDF5;
   color: #2B2410;
   min-height: 100vh;
+  /* Subtle organic paper grain overlay */
+  background-image: radial-gradient(rgba(43, 36, 16, 0.025) 1px, transparent 0);
+  background-size: 24px 24px;
 }
 
 /* Custom Selection */
@@ -31,8 +35,8 @@ body {
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
 }
 
 ::-webkit-scrollbar-track {
@@ -49,51 +53,16 @@ body {
   background: #F5B700;
 }
 
-/* Smooth Focus Indicators */
+/* Smooth Focus Indicators - WCAG AA compliant */
 :focus-visible {
-  outline: 2px solid #F5B700;
-  outline-offset: 2px;
+  outline: 2.5px solid #2B2410;
+  outline-offset: 2.5px;
 }
 
-/* Marquee pause on hover */
-.pause-marquee:hover .animate-marquee {
-  animation-play-state: paused;
-}
-
-/* Hanging card string accent */
-.hanging-cord {
-  position: relative;
-}
-.hanging-cord::before {
-  content: "";
-  position: absolute;
-  top: -24px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 2px;
-  height: 24px;
-  background: repeating-linear-gradient(
-    to bottom,
-    #C5A869,
-    #C5A869 3px,
-    transparent 3px,
-    transparent 6px
-  );
-  z-index: 10;
-}
-.hanging-cord::after {
-  content: "";
-  position: absolute;
-  top: -28px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 10px;
-  height: 10px;
-  background-color: #F5B700;
-  border: 2px solid #2B2410;
-  border-radius: 50%;
-  z-index: 11;
-  box-shadow: 0 2px 4px rgba(43, 36, 16, 0.2);
+/* Minimum 44px tap target utility */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
 }
 
 /* Editorial Arch Card Styling */
@@ -102,6 +71,35 @@ body {
   border-top-right-radius: 120px;
 }
 
+/* Thin editorial divider */
+.editorial-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(43, 36, 16, 0.15) 20%,
+    rgba(43, 36, 16, 0.15) 80%,
+    transparent
+  );
+}
+
+/* Numbered Section Pill */
+.section-badge {
+  font-family: var(--font-fraunces), serif;
+  font-feature-settings: "tnum";
+  letter-spacing: 0.15em;
+}
+
+/* Touch device rules: Always show interactive details without requiring hover */
+@media (hover: none) {
+  .group:hover .group-hover\:scale-108,
+  .group:hover .group-hover\:scale-110,
+  .group:hover .group-hover\:scale-105 {
+    transform: none !important;
+  }
+}
+
+/* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -112,4 +110,3 @@ body {
     scroll-behavior: auto !important;
   }
 }
-

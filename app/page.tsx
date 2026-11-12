@@ -27,20 +27,30 @@ export default function HomePage() {
       {/* 3. Interactive Destination Explorer */}
       <DestinationExplorer />
 
+      <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
+
       {/* 4. Advanced Scroll-based Destination Storytelling */}
       <HorizontalDestinations />
 
       {/* 5. Smart Trip Finder Tool */}
       <TripFinder />
 
+      <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
+
       {/* 6. Popular Tour Packages */}
       <PopularPackages />
+
+      <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
 
       {/* 7. Six Kinds of Holiday Themes */}
       <HolidayThemes />
 
+      <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
+
       {/* 8. Special Offers */}
       <SpecialOffers />
+
+      <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
 
       {/* 9. Travel Inspiration Gallery */}
       <TravelGallery />
@@ -51,8 +61,12 @@ export default function HomePage() {
       {/* 11. Why Choose VG Holidays */}
       <WhyChooseUs />
 
+      <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
+
       {/* 12. Customer Testimonials */}
       <Testimonials />
+
+      <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
 
       {/* 13. About VG Holidays Overview */}
       <About />
@@ -60,9 +74,10 @@ export default function HomePage() {
       {/* 14. Interactive Enquiry Form */}
       <EnquiryForm />
 
+      <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
+
       {/* 15. FAQ Section */}
       <FAQ />
     </div>
   );
 }
-

@@ -240,9 +240,9 @@ export const packages: TourPackage[] = [
     overview:
       "An enchanting short break into Rajasthan's rich royal legacy. Marvel at the intricate pink sandstone lattice of Hawa Mahal, witness astronomical wonders at UNESCO Jantar Mantar, wander Amer Fort's Sheesh Mahal mirrors, and indulge in traditional Rajasthani cuisine.",
     image:
-      "https://images.unsplash.com/photo-1603262110263-fb010d6e75dc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
     gallery: [
-      "https://images.unsplash.com/photo-1603262110263-fb010d6e75dc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1617854818583-09e7f077a156?auto=format&fit=crop&w=1200&q=80",
     ],
@@ -521,7 +521,7 @@ export const packages: TourPackage[] = [
       "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598285521503-4f2425b7a0d4?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80",
     ],
     theme: "Family",
     travelType: ["Family", "Couple", "Friends"],

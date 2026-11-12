@@ -19,9 +19,15 @@ export default function PopularPackages() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-cream text-brand-brown text-xs font-semibold mb-3 border border-brand-yellow/30">
-            <Sparkles className="w-3.5 h-3.5 text-brand-yellow" />
-            <span>Handcrafted Itineraries</span>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-serif font-black text-xs text-[#2B2410]/50 tracking-widest section-badge">
+              04 — SIGNATURE
+            </span>
+            <div className="w-8 h-px bg-[#EADFC7]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-brand-cream text-[#2B2410] text-[11px] font-bold border border-brand-yellow/30">
+              <Sparkles className="w-3 h-3 text-brand-yellow" />
+              <span>Handcrafted Itineraries</span>
+            </div>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-black text-brand-brown tracking-tight">
             Popular journeys, unforgettable memories.

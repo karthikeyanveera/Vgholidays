@@ -81,9 +81,15 @@ export default function TripFinder() {
     <section id="finder" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-cream text-brand-brown text-xs font-semibold mb-3 border border-brand-yellow/30">
-          <Compass className="w-3.5 h-3.5 text-brand-yellow" />
-          <span>Interactive Matcher</span>
+        <div className="inline-flex items-center gap-2 mb-3">
+          <span className="font-serif font-black text-xs text-[#2B2410]/50 tracking-widest section-badge">
+            03 — MATCHER
+          </span>
+          <div className="w-8 h-px bg-[#EADFC7]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-brand-cream text-[#2B2410] text-[11px] font-bold border border-brand-yellow/30">
+            <Compass className="w-3 h-3 text-brand-yellow" />
+            <span>Interactive Matcher</span>
+          </div>
         </div>
         <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-black text-brand-brown tracking-tight">
           Let’s find your perfect holiday.
@@ -238,8 +244,11 @@ export default function TripFinder() {
                       <Clock className="w-3.5 h-3.5 text-brand-yellow" />
                       {pkg.duration.days} Days / {pkg.duration.nights} Nights
                     </span>
-                    <span className="font-semibold text-brand-yellow">
+                    <span className="font-semibold text-brand-yellow flex items-center gap-1">
                       ★ {pkg.rating}
+                      <span className="text-[9px] uppercase font-bold text-white/90 bg-white/20 px-1.5 py-0.2 rounded">
+                        Sample
+                      </span>
                     </span>
                   </div>
                 </div>

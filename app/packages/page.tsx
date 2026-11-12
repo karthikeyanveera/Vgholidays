@@ -1,196 +1,253 @@
 "use client";
 
-import React, { useState, useMemo, Suspense } from "react";
+import React, { useState, useMemo, useRef, Suspense } from "react";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 import { packages } from "@/data/packages";
+import { TourPackage } from "@/data/types";
+import PackagesHero from "@/components/packages/PackagesHero";
+import PackagesFilterBar, { FilterState } from "@/components/packages/PackagesFilterBar";
+import PackagesFeaturedCard from "@/components/packages/PackagesFeaturedCard";
 import PackageCard from "@/components/PackageCard";
-import { Sparkles, Search, Filter, RotateCcw } from "lucide-react";
+import PackageListItem from "@/components/packages/PackageListItem";
+import WhyBookStrip from "@/components/packages/WhyBookStrip";
+import CustomPlanCta from "@/components/packages/CustomPlanCta";
+import CompareTray from "@/components/packages/CompareTray";
+import { RotateCcw, Compass } from "lucide-react";
+import { easeEditorial } from "@/lib/motion";
 
-function PackagesListContent() {
+function PackagesPageContent() {
   const searchParams = useSearchParams();
   const initialTheme = searchParams.get("theme") || "all";
   const initialDestination = searchParams.get("destination") || "all";
 
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedTheme, setSelectedTheme] = useState(initialTheme);
-  const [selectedRegion, setSelectedRegion] = useState("all");
-  const [sortBy, setSortBy] = useState<"featured" | "price-asc" | "price-desc" | "rating">("featured");
+  const [filters, setFilters] = useState<FilterState>({
+    search: "",
+    theme: initialTheme,
+    region: "all",
+    maxBudget: 40000,
+    duration: "all",
+  });
 
-  const filteredPackages = useMemo(() => {
-    return packages
-      .filter((pkg) => {
-        // Query match
-        if (searchQuery) {
-          const q = searchQuery.toLowerCase();
-          const matchTitle = pkg.title.toLowerCase().includes(q);
-          const matchDest = pkg.destinationName.toLowerCase().includes(q);
-          const matchState = pkg.state.toLowerCase().includes(q);
-          if (!matchTitle && !matchDest && !matchState) return false;
-        }
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const catalogTopRef = useRef<HTMLDivElement>(null);
 
-        // Initial destination parameter match if present
-        if (initialDestination !== "all" && pkg.destinationId !== initialDestination) {
-          // allow search if user changes
-        }
-
-        // Theme match
-        if (selectedTheme !== "all" && pkg.theme !== selectedTheme) {
-          return false;
-        }
-
-        // Region match
-        if (selectedRegion !== "all" && pkg.region !== selectedRegion) {
-          return false;
-        }
-
-        return true;
-      })
-      .sort((a, b) => {
-        if (sortBy === "price-asc") return a.price - b.price;
-        if (sortBy === "price-desc") return b.price - a.price;
-        if (sortBy === "rating") return b.rating - a.rating;
-        return 0;
-      });
-  }, [searchQuery, selectedTheme, selectedRegion, sortBy, initialDestination]);
-
-  const resetFilters = () => {
-    setSearchQuery("");
-    setSelectedTheme("all");
-    setSelectedRegion("all");
-    setSortBy("featured");
+  const handleFilterChange = () => {
+    // Optional smooth scroll to top of catalog if deep down
+    if (catalogTopRef.current && window.scrollY > 450) {
+      catalogTopRef.current.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
+  const filteredPackages = useMemo(() => {
+    return packages.filter((pkg) => {
+      // Search query filter (matches title, destination, state, description)
+      if (filters.search.trim()) {
+        const q = filters.search.toLowerCase().trim();
+        const matchTitle = pkg.title.toLowerCase().includes(q);
+        const matchDest = pkg.destinationName.toLowerCase().includes(q);
+        const matchState = pkg.state.toLowerCase().includes(q);
+        const matchTheme = pkg.theme.toLowerCase().includes(q);
+        if (!matchTitle && !matchDest && !matchState && !matchTheme) {
+          return false;
+        }
+      }
+
+      // Theme filter
+      if (filters.theme !== "all" && pkg.theme !== filters.theme) {
+        return false;
+      }
+
+      // Region filter
+      if (filters.region !== "all" && pkg.region !== filters.region) {
+        return false;
+      }
+
+      // Budget filter
+      if (filters.maxBudget < 40000 && pkg.price > filters.maxBudget) {
+        return false;
+      }
+
+      // Duration filter
+      if (filters.duration === "2to3" && (pkg.duration.days < 2 || pkg.duration.days > 3)) {
+        return false;
+      }
+      if (filters.duration === "4to5" && (pkg.duration.days < 4 || pkg.duration.days > 5)) {
+        return false;
+      }
+      if (filters.duration === "6to7" && (pkg.duration.days < 6 || pkg.duration.days > 7)) {
+        return false;
+      }
+      if (filters.duration === "8plus" && pkg.duration.days < 8) {
+        return false;
+      }
+
+      return true;
+    });
+  }, [filters]);
+
+  // Featured package for editorial top slot (e.g. Kashmir or first match)
+  const featuredPackage = useMemo(() => {
+    if (filteredPackages.length === 0) return null;
+    return filteredPackages.find((p) => p.featured) || filteredPackages[0];
+  }, [filteredPackages]);
+
+  // Remaining packages for the asymmetric grid
+  const remainingPackages = useMemo(() => {
+    if (!featuredPackage) return [];
+    return filteredPackages.filter((p) => p.id !== featuredPackage.id);
+  }, [filteredPackages, featuredPackage]);
+
   return (
-    <div className="pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-8">
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-cream text-brand-brown text-xs font-semibold mb-3 border border-brand-yellow/30">
-          <Sparkles className="w-3.5 h-3.5 text-brand-yellow" />
-          <span>Complete Holiday Catalog</span>
-        </div>
-        <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-black text-brand-brown tracking-tight">
-          Explore all tour packages.
-        </h1>
-        <p className="mt-3 text-brand-brown-muted text-sm sm:text-base leading-relaxed">
-          From tranquil backwater houseboats to high-altitude Himalayan mountain adventures, discover handcrafted private Indian journeys.
-        </p>
-      </div>
+    <div className="min-h-screen bg-brand-bg text-[#2B2410] pb-24">
+      {/* 1. Cinematic Full-width Photo Hero */}
+      <PackagesHero packageCount={packages.length} />
 
-      {/* Filter and Search Bar */}
-      <div className="bg-white rounded-3xl border border-[#EADFC7] p-5 sm:p-6 mb-10 shadow-sm space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Search Input */}
-          <div className="relative">
-            <Search className="w-4 h-4 text-brand-brown-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search destination or package..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-brand-bg border border-[#EADFC7] text-xs sm:text-sm text-brand-brown focus:outline-none focus:ring-2 focus:ring-brand-yellow"
-            />
-          </div>
+      {/* 2. Anchor target for scroll & Sticky Modern Filter System */}
+      <div ref={catalogTopRef} className="pt-4 sm:pt-6 px-3 sm:px-6 max-w-7xl mx-auto">
+        <PackagesFilterBar
+          filters={filters}
+          setFilters={setFilters}
+          totalResults={filteredPackages.length}
+          viewMode={viewMode}
+          setViewMode={setViewMode}
+          onFilterChange={handleFilterChange}
+        />
 
-          {/* Theme Dropdown */}
-          <div>
-            <select
-              value={selectedTheme}
-              onChange={(e) => setSelectedTheme(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-brand-bg border border-[#EADFC7] text-xs sm:text-sm text-brand-brown focus:outline-none focus:ring-2 focus:ring-brand-yellow"
-            >
-              <option value="all">All Travel Themes</option>
-              <option value="Hills">Hills & Mountains</option>
-              <option value="Beaches">Beaches & Islands</option>
-              <option value="Heritage">Royal Heritage</option>
-              <option value="Wildlife">Wildlife & Nature</option>
-              <option value="Honeymoon">Honeymoon & Romance</option>
-              <option value="Family">Family Holidays</option>
-            </select>
-          </div>
+        {/* 3. Catalog Results Section */}
+        <div className="mt-8 sm:mt-10">
+          {filteredPackages.length > 0 ? (
+            <div>
+              {/* Top Featured Package (in Grid view when no specific search is active) */}
+              {viewMode === "grid" && featuredPackage && !filters.search && (
+                <div className="mb-8 sm:mb-12">
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-brand-brown-muted block mb-3">
+                    Featured Journey of the Month
+                  </span>
+                  <PackagesFeaturedCard pkg={featuredPackage} />
+                </div>
+              )}
 
-          {/* Region Dropdown */}
-          <div>
-            <select
-              value={selectedRegion}
-              onChange={(e) => setSelectedRegion(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-brand-bg border border-[#EADFC7] text-xs sm:text-sm text-brand-brown focus:outline-none focus:ring-2 focus:ring-brand-yellow"
-            >
-              <option value="all">All Regions</option>
-              <option value="North India">North India</option>
-              <option value="Rajasthan">Rajasthan</option>
-              <option value="South India">South India</option>
-              <option value="East & North-East">East & North-East</option>
-              <option value="Beaches">Beach Destinations</option>
-            </select>
-          </div>
+              {/* Asymmetric Editorial Grid / List View */}
+              {viewMode === "grid" ? (
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-bold text-brand-brown-muted uppercase tracking-wider">
+                      {filters.search
+                        ? `Search Results (${filteredPackages.length})`
+                        : `All Signature Packages (${filteredPackages.length})`}
+                    </span>
+                    <span className="text-xs text-brand-brown-muted">
+                      Twin-sharing indicative tariffs
+                    </span>
+                  </div>
 
-          {/* Sort By Dropdown */}
-          <div>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as "featured" | "price-asc" | "price-desc" | "rating")}
-              className="w-full px-4 py-2.5 rounded-2xl bg-brand-bg border border-[#EADFC7] text-xs sm:text-sm text-brand-brown focus:outline-none focus:ring-2 focus:ring-brand-yellow"
-            >
-              <option value="featured">Sort: Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="rating">Top Rated</option>
-            </select>
-          </div>
-        </div>
+                  <motion.div
+                    layout
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+                  >
+                    <AnimatePresence>
+                      {(filters.search ? filteredPackages : remainingPackages).map((pkg, idx) => (
+                        <motion.div
+                          key={pkg.id}
+                          layout
+                          initial={{ opacity: 0, scale: 0.95 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.95 }}
+                          transition={{ duration: 0.4, ease: easeEditorial }}
+                        >
+                          <PackageCard pkg={pkg} index={idx} />
+                        </motion.div>
+                      ))}
+                    </AnimatePresence>
+                  </motion.div>
+                </div>
+              ) : (
+                /* List View */
+                <motion.div layout className="space-y-4">
+                  <AnimatePresence>
+                    {filteredPackages.map((pkg) => (
+                      <motion.div
+                        key={pkg.id}
+                        layout
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 15 }}
+                        transition={{ duration: 0.35, ease: easeEditorial }}
+                      >
+                        <PackageListItem pkg={pkg} />
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                </motion.div>
+              )}
+            </div>
+          ) : (
+            /* Empty State with Photograph & Reset Button */
+            <div className="bg-white rounded-3xl sm:rounded-[36px] border border-[#EADFC7] p-8 sm:p-14 text-center max-w-xl mx-auto shadow-sm space-y-5 my-8">
+              <div className="relative w-40 h-32 rounded-2xl overflow-hidden mx-auto shadow-md">
+                <Image
+                  src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=600&q=80"
+                  alt="Munnar Kerala"
+                  fill
+                  className="object-cover"
+                />
+              </div>
 
-        {/* Status & Reset */}
-        <div className="flex items-center justify-between text-xs text-brand-brown-muted pt-2 border-t border-[#EADFC7]/50">
-          <span>
-            Showing <strong className="text-brand-brown">{filteredPackages.length}</strong> available tour packages
-          </span>
+              <div>
+                <h3 className="font-serif font-black text-2xl text-[#2B2410]">
+                  No packages matched this filter combination
+                </h3>
+                <p className="mt-2 text-xs sm:text-sm text-brand-brown-muted leading-relaxed">
+                  Try broadening your budget slider, selecting a different theme, or clear your filters to view all 8 signature Indian tours.
+                </p>
+              </div>
 
-          {(searchQuery || selectedTheme !== "all" || selectedRegion !== "all" || sortBy !== "featured") && (
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="inline-flex items-center gap-1 font-bold text-brand-brown hover:text-rose-600"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset Filters</span>
-            </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setFilters({
+                    search: "",
+                    theme: "all",
+                    region: "all",
+                    maxBudget: 40000,
+                    duration: "all",
+                  })
+                }
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5B700] text-[#2B2410] font-bold text-xs shadow-md hover:bg-[#E0A600] transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Reset All Filters</span>
+              </button>
+            </div>
           )}
         </div>
+
+        {/* 4. "Why book with VG" Trust Strip */}
+        <WhyBookStrip />
+
+        {/* 5. Custom Tour CTA Band */}
+        <CustomPlanCta />
       </div>
 
-      {/* Grid */}
-      {filteredPackages.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {filteredPackages.map((pkg, idx) => (
-            <PackageCard key={pkg.id} pkg={pkg} index={idx} />
-          ))}
-        </div>
-      ) : (
-        <div className="bg-white rounded-3xl border border-[#EADFC7] p-12 text-center max-w-md mx-auto shadow-sm">
-          <p className="font-serif font-bold text-lg text-brand-brown">
-            No packages matched your filters
-          </p>
-          <p className="text-xs text-brand-brown-muted mt-2">
-            Try clearing the search query or selecting a different theme.
-          </p>
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="mt-6 px-6 py-2 rounded-full bg-brand-yellow text-brand-brown text-xs font-bold"
-          >
-            Reset Filters
-          </button>
-        </div>
-      )}
+      {/* 6. Slim Comparison Tray (pops up when 2+ packages selected) */}
+      <CompareTray />
     </div>
   );
 }
 
 export default function PackagesPage() {
   return (
-    <Suspense fallback={<div className="py-32 text-center">Loading tour packages...</div>}>
-      <PackagesListContent />
+    <Suspense
+      fallback={
+        <div className="min-h-screen pt-32 pb-20 max-w-7xl mx-auto px-4 text-center">
+          <div className="w-12 h-12 rounded-full border-4 border-[#F5B700] border-t-transparent animate-spin mx-auto mb-4" />
+          <p className="font-serif font-bold text-[#2B2410]">Loading Tour Packages...</p>
+        </div>
+      }
+    >
+      <PackagesPageContent />
     </Suspense>
   );
 }
-

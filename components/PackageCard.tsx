@@ -1,100 +1,133 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { TourPackage } from "@/data/types";
-import { Heart, Scale, Clock, ArrowUpRight, Check, MapPin } from "lucide-react";
+import { Heart, Scale, Clock, ArrowUpRight, MapPin, Check, Sparkles } from "lucide-react";
 import { useTravel } from "@/context/TravelContext";
 
 interface PackageCardProps {
   pkg: TourPackage;
   index?: number;
+  featured?: boolean;
 }
 
-export default function PackageCard({ pkg, index = 0 }: PackageCardProps) {
+export default function PackageCard({ pkg, index = 0, featured = false }: PackageCardProps) {
   const { wishlist, toggleWishlist, compareList, toggleCompare } = useTravel();
+  const [isHeartPopping, setIsHeartPopping] = useState(false);
+  const [isComparePopping, setIsComparePopping] = useState(false);
 
   const isSaved = wishlist.includes(pkg.id);
   const isCompared = compareList.includes(pkg.id);
 
-  // Subtle alternation in hanging tilt angle for magazine aesthetic
-  const tiltClass =
-    index % 3 === 0
-      ? "hover:-rotate-1"
-      : index % 3 === 1
-      ? "hover:rotate-1"
-      : "hover:-rotate-0.5";
+  const handleWishlist = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsHeartPopping(true);
+    toggleWishlist(pkg.id);
+    setTimeout(() => setIsHeartPopping(false), 400);
+  };
+
+  const handleCompare = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsComparePopping(true);
+    toggleCompare(pkg.id);
+    setTimeout(() => setIsComparePopping(false), 400);
+  };
 
   return (
-    <div
-      className={`group relative bg-white rounded-3xl border border-[#EADFC7] shadow-card hover:shadow-card-hover transition-all duration-500 transform hover:-translate-y-2 ${tiltClass} flex flex-col overflow-hidden`}
+    <article
+      className={`group relative bg-white rounded-3xl border border-[#EADFC7] shadow-card hover:shadow-card-hover transition-all duration-500 flex flex-col overflow-hidden will-change-transform ${
+        featured
+          ? "md:col-span-2 lg:col-span-2 ring-2 ring-[#F5B700]/30"
+          : ""
+      }`}
     >
-      {/* Hanging Tag Pin Effect on Desktop */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-brand-yellow border-2 border-brand-brown z-20 shadow-sm pointer-events-none hidden sm:block" />
+      {/* Hanging Tag Pin Cord on Top (clean, stylized editorial touch) */}
+      <div className="absolute top-0 left-8 w-1.5 h-3 bg-[#C5A869]/70 rounded-b-sm z-20 pointer-events-none hidden sm:block" />
+      <div className="absolute -top-1.5 left-7 w-3.5 h-3.5 rounded-full bg-[#F5B700] border-2 border-[#2B2410] z-20 shadow-sm pointer-events-none hidden sm:block" />
 
       {/* Image Container */}
-      <div className="relative h-64 sm:h-72 w-full overflow-hidden">
+      <div className={`relative w-full overflow-hidden bg-brand-dark ${featured ? "h-72 sm:h-80 lg:h-96" : "h-64 sm:h-72"}`}>
         <Image
           src={pkg.image}
-          alt={pkg.title}
+          alt={`${pkg.title} - ${pkg.destinationName}`}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/85 via-black/20 to-transparent" />
 
-        {/* Top Floating Badges */}
-        <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-          <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-bold text-brand-brown shadow-sm flex items-center gap-1">
-            <MapPin className="w-3 h-3 text-brand-yellow" />
-            {pkg.destinationName}
+        {/* Lighting sheen effect on hover */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
+
+        {/* Subtle bottom gradient only (preserving photo clarity) */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1C170A]/90 via-[#1C170A]/35 to-transparent" />
+
+        {/* Top Floating Chips & Action Buttons */}
+        <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10 pointer-events-auto">
+          {/* Destination Chip */}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[11px] font-bold text-[#2B2410] shadow-sm">
+            <MapPin className="w-3 h-3 text-[#F5B700]" />
+            <span>{pkg.destinationName}</span>
           </span>
 
-          <div className="flex items-center gap-1.5">
-            {/* Compare Button */}
+          <div className="flex items-center gap-2">
+            {/* Compare Toggle Button */}
             <button
               type="button"
-              onClick={() => toggleCompare(pkg.id)}
-              className={`p-2 rounded-full backdrop-blur-md text-xs transition-all ${
+              onClick={handleCompare}
+              className={`w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full backdrop-blur-md text-xs transition-all duration-200 transform ${
+                isComparePopping ? "scale-125" : "scale-100"
+              } ${
                 isCompared
-                  ? "bg-brand-yellow text-brand-brown font-bold"
-                  : "bg-black/40 text-white hover:bg-white hover:text-brand-brown"
+                  ? "bg-[#F5B700] text-[#2B2410] font-black shadow-md ring-2 ring-white/50"
+                  : "bg-black/50 text-white hover:bg-white hover:text-[#2B2410]"
               }`}
               title={isCompared ? "Remove from Compare" : "Compare this package"}
               aria-label="Compare package"
             >
-              <Scale className="w-3.5 h-3.5" />
+              <Scale className="w-4 h-4" />
             </button>
 
             {/* Wishlist Button */}
             <button
               type="button"
-              onClick={() => toggleWishlist(pkg.id)}
-              className={`p-2 rounded-full backdrop-blur-md text-xs transition-all ${
+              onClick={handleWishlist}
+              className={`w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full backdrop-blur-md text-xs transition-all duration-200 transform ${
+                isHeartPopping ? "scale-125" : "scale-100"
+              } ${
                 isSaved
-                  ? "bg-white text-rose-500 shadow-md"
-                  : "bg-black/40 text-white hover:bg-white hover:text-rose-500"
+                  ? "bg-white text-rose-600 shadow-md ring-2 ring-rose-400/40"
+                  : "bg-black/50 text-white hover:bg-white hover:text-rose-600"
               }`}
               title={isSaved ? "Remove from Wishlist" : "Save to Wishlist"}
               aria-label="Save to wishlist"
             >
-              <Heart className={`w-3.5 h-3.5 ${isSaved ? "fill-rose-500" : ""}`} />
+              <Heart className={`w-4 h-4 ${isSaved ? "fill-rose-600" : ""}`} />
             </button>
           </div>
         </div>
 
         {/* Bottom Image Overlay Details */}
         <div className="absolute bottom-4 left-4 right-4 text-white z-10">
-          <div className="flex items-center justify-between text-xs mb-1">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-sm text-[11px] text-brand-cream">
-              <Clock className="w-3 h-3 text-brand-yellow" />
-              {pkg.duration.days} Days / {pkg.duration.nights} Nights
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-1.5">
+            {/* Duration */}
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-sm text-[11px] font-medium text-brand-cream border border-white/10">
+              <Clock className="w-3 h-3 text-[#F5B700]" />
+              {pkg.duration.days}D / {pkg.duration.nights}N
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-sm text-[11px] font-bold text-brand-yellow">
-              ★ {pkg.rating} <span className="opacity-70 text-white font-normal">({pkg.reviewCount})</span>
+
+            {/* Sample Rating Tag */}
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-sm text-[11px] font-bold text-[#F5B700] border border-white/10">
+              <span>★ {pkg.rating}</span>
+              <span className="text-[9px] uppercase font-bold text-white/90 bg-white/20 px-1.5 py-0.2 rounded tracking-wider">
+                Sample
+              </span>
             </span>
           </div>
+
           <h3 className="font-serif text-xl sm:text-2xl font-black text-white group-hover:text-brand-cream transition-colors leading-tight">
             {pkg.title}
           </h3>
@@ -102,31 +135,37 @@ export default function PackageCard({ pkg, index = 0 }: PackageCardProps) {
       </div>
 
       {/* Card Body */}
-      <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 bg-white">
+      <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 bg-white space-y-4">
         <div>
           <p className="text-xs sm:text-sm text-brand-brown-muted line-clamp-2 leading-relaxed">
             {pkg.shortDescription}
           </p>
 
-          {/* Key highlights / travel style tags */}
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            <span className="px-2.5 py-1 rounded-full bg-brand-cream text-brand-brown font-semibold text-[11px]">
-              {pkg.theme}
+          {/* Highlights Reveal (Visible on hover on desktop, always visible on touch) */}
+          <div className="mt-3.5 pt-3 border-t border-[#EADFC7]/60 space-y-1.5">
+            <span className="text-[10px] uppercase font-bold tracking-wider text-[#2B2410]/70 flex items-center gap-1">
+              <Sparkles className="w-3 h-3 text-[#F5B700]" />
+              <span>Itinerary Highlights:</span>
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-brand-bg border border-[#EADFC7] text-brand-brown/80 text-[11px]">
-              {pkg.region}
-            </span>
+            <ul className="space-y-1 text-xs text-[#2B2410]">
+              {pkg.activities.slice(0, 3).map((act, i) => (
+                <li key={i} className="flex items-center gap-2 line-clamp-1">
+                  <Check className="w-3 h-3 text-emerald-600 shrink-0" />
+                  <span className="truncate">{act}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Pricing and Action Button */}
-        <div className="mt-6 pt-4 border-t border-[#EADFC7] flex items-center justify-between">
+        {/* Pricing and Action Button (No clipping at bottom) */}
+        <div className="pt-4 border-t border-[#EADFC7] flex items-end justify-between gap-3">
           <div>
-            <div className="text-[10px] uppercase font-bold text-brand-brown-muted">
+            <div className="text-[10px] uppercase font-bold tracking-wider text-brand-brown-muted">
               Starting from
             </div>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-serif font-black text-2xl text-brand-brown">
+              <span className="font-serif font-black text-2xl text-[#2B2410]">
                 ₹{pkg.price.toLocaleString("en-IN")}
               </span>
               {pkg.originalPrice && (
@@ -135,19 +174,18 @@ export default function PackageCard({ pkg, index = 0 }: PackageCardProps) {
                 </span>
               )}
             </div>
-            <span className="text-[10px] text-brand-brown-muted">per person</span>
+            <span className="text-[10px] text-brand-brown-muted block">per person</span>
           </div>
 
           <Link
             href={`/packages/${pkg.slug}`}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-brand-brown text-white text-xs font-bold hover:bg-brand-yellow hover:text-brand-brown transition-all shadow-sm group/btn"
+            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-[#2B2410] text-[#F5B700] hover:bg-[#F5B700] hover:text-[#2B2410] text-xs font-bold transition-all duration-200 shadow-sm hover:shadow-md shrink-0 active:scale-95 group/btn"
           >
             <span>View Details</span>
             <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
-

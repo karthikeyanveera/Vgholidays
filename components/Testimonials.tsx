@@ -22,9 +22,15 @@ export default function Testimonials() {
     <section className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-cream text-brand-brown text-xs font-semibold mb-3 border border-brand-yellow/30">
-          <Heart className="w-3.5 h-3.5 text-brand-yellow" />
-          <span>Real Guest Stories</span>
+        <div className="inline-flex items-center gap-2 mb-3">
+          <span className="font-serif font-black text-xs text-[#2B2410]/50 tracking-widest section-badge">
+            10 — EXPERIENCES
+          </span>
+          <div className="w-8 h-px bg-[#EADFC7]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-brand-cream text-[#2B2410] text-[11px] font-bold border border-brand-yellow/30">
+            <Heart className="w-3 h-3 text-brand-yellow" />
+            <span>Sample Guest Experiences</span>
+          </div>
         </div>
         <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-black text-brand-brown tracking-tight">
           Happy travellers, happy memories.
@@ -51,14 +57,19 @@ export default function Testimonials() {
 
           {/* Testimonial Text & Info */}
           <div className="flex-1 text-center md:text-left space-y-4">
-            {/* Star Rating */}
-            <div className="flex items-center justify-center md:justify-start gap-1">
-              {[...Array(current.rating)].map((_, i) => (
-                <Star
-                  key={i}
-                  className="w-5 h-5 fill-brand-yellow text-brand-yellow"
-                />
-              ))}
+            {/* Star Rating & Sample Tag */}
+            <div className="flex items-center justify-center md:justify-start gap-2">
+              <div className="flex items-center gap-1">
+                {[...Array(current.rating)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className="w-4 h-4 fill-brand-yellow text-brand-yellow"
+                  />
+                ))}
+              </div>
+              <span className="text-[10px] uppercase font-bold text-brand-brown bg-brand-cream border border-brand-yellow/40 px-2 py-0.5 rounded-full">
+                Sample Review
+              </span>
             </div>
 
             {/* Review Quote */}

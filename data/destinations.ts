@@ -153,7 +153,7 @@ export const destinations: Destination[] = [
       "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1626083049103-60fcf1e2920f?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
     ],
     coordinates: {
       lat: 30.0869,
@@ -184,9 +184,9 @@ export const destinations: Destination[] = [
       "Chokhi Dhani traditional Rajasthani dinner",
     ],
     image:
-      "https://images.unsplash.com/photo-1603262110263-fb010d6e75dc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
     gallery: [
-      "https://images.unsplash.com/photo-1603262110263-fb010d6e75dc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1617854818583-09e7f077a156?auto=format&fit=crop&w=1200&q=80",
     ],
@@ -220,7 +220,7 @@ export const destinations: Destination[] = [
       "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1200&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1591557304122-91a9244634f1?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1200&q=80",
     ],
     coordinates: {
       lat: 24.5854,
@@ -284,7 +284,7 @@ export const destinations: Destination[] = [
       "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd1?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
     ],
     coordinates: {
       lat: 26.2389,
@@ -383,7 +383,7 @@ export const destinations: Destination[] = [
       "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598285521503-4f2425b7a0d4?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80",
     ],
     coordinates: {
       lat: 11.4102,
@@ -412,9 +412,9 @@ export const destinations: Destination[] = [
       "Dubare Elephant Camp interaction",
     ],
     image:
-      "https://images.unsplash.com/photo-1598285521503-4f2425b7a0d4?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80",
     gallery: [
-      "https://images.unsplash.com/photo-1598285521503-4f2425b7a0d4?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80",
     ],
     coordinates: {
       lat: 12.3375,
@@ -443,9 +443,9 @@ export const destinations: Destination[] = [
       "Bouldering & Sanapur Lake exploration",
     ],
     image:
-      "https://images.unsplash.com/photo-1600100397608-f010e4272197?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1620766182966-c6eb5ed2b788?auto=format&fit=crop&w=1200&q=80",
     gallery: [
-      "https://images.unsplash.com/photo-1600100397608-f010e4272197?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1620766182966-c6eb5ed2b788?auto=format&fit=crop&w=1200&q=80",
     ],
     coordinates: {
       lat: 15.335,
@@ -510,7 +510,7 @@ export const destinations: Destination[] = [
       "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1622308644420-a7d0c3558830?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
     ],
     coordinates: {
       lat: 27.041,
@@ -539,9 +539,9 @@ export const destinations: Destination[] = [
       "Asia's cleanest village walk in Mawlynnong",
     ],
     image:
-      "https://images.unsplash.com/photo-1626014303757-646654a169b2?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=1200&q=80",
     gallery: [
-      "https://images.unsplash.com/photo-1626014303757-646654a169b2?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=1200&q=80",
     ],
     coordinates: {

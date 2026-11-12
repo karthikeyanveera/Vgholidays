@@ -111,9 +111,15 @@ _Sent via VG Holidays Travel Planner_`;
       <div className="bg-white rounded-3xl sm:rounded-[36px] border border-[#EADFC7] shadow-xl overflow-hidden p-6 sm:p-10 lg:p-14">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-cream text-brand-brown text-xs font-semibold mb-3 border border-brand-yellow/30">
-            <Sparkles className="w-3.5 h-3.5 text-brand-yellow" />
-            <span>Fast WhatsApp Concierge</span>
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="font-serif font-black text-xs text-[#2B2410]/50 tracking-widest section-badge">
+              12 — INITIATE
+            </span>
+            <div className="w-8 h-px bg-[#EADFC7]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-brand-cream text-[#2B2410] text-[11px] font-bold border border-brand-yellow/30">
+              <Sparkles className="w-3 h-3 text-brand-yellow" />
+              <span>Fast WhatsApp Concierge</span>
+            </div>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-black text-brand-brown tracking-tight">
             Your next journey starts here.
