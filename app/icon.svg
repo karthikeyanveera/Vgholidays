@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <circle cx="32" cy="32" r="30" fill="#F5B700" stroke="#2B2410" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="25" fill="#FFF3C4" opacity="0.3"/>
+  <text x="32" y="39" font-family="Georgia, serif" font-size="22" font-weight="900" fill="#2B2410" text-anchor="middle" letter-spacing="-1">VG</text>
+  <circle cx="32" cy="8" r="1.5" fill="#2B2410"/>
+  <circle cx="32" cy="56" r="1.5" fill="#2B2410"/>
+  <circle cx="8" cy="32" r="1.5" fill="#2B2410"/>
+  <circle cx="56" cy="32" r="1.5" fill="#2B2410"/>
+</svg>
+
