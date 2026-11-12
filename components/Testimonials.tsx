@@ -3,10 +3,12 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { testimonials } from "@/data/testimonials";
-import { Star, ChevronLeft, ChevronRight, Quote, CheckCircle2, Heart } from "lucide-react";
+import { Star, ChevronLeft, ChevronRight, Quote, CheckCircle2, Heart, PenSquare } from "lucide-react";
+import ShareExperienceModal from "@/components/ShareExperienceModal";
 
 export default function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
   const prev = () => {
     setCurrentIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
@@ -38,6 +40,17 @@ export default function Testimonials() {
         <p className="mt-3 text-brand-brown-muted text-sm sm:text-base leading-relaxed">
           Read candid reviews and personal recollections from travellers who explored India with VG Holidays.
         </p>
+
+        <div className="mt-6 flex items-center justify-center">
+          <button
+            type="button"
+            onClick={() => setIsShareModalOpen(true)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-yellow hover:bg-brand-yellow-hover text-[#2B2410] font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg active:scale-95"
+          >
+            <PenSquare className="w-4 h-4 text-[#2B2410]" />
+            <span>Share Your Experience</span>
+          </button>
+        </div>
       </div>
 
       {/* Featured Testimonial Slider Card */}
@@ -134,6 +147,11 @@ export default function Testimonials() {
           </div>
         </div>
       </div>
+
+      <ShareExperienceModal
+        isOpen={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
+      />
     </section>
   );
 }

@@ -1,9 +1,22 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { TourPackage } from "@/data/types";
+import { destinations } from "@/data/destinations";
+import { travelEssentials } from "@/data/essentials";
+import { getRouteForPackage } from "@/data/routes";
+
+const PackageRouteMap = dynamic(() => import("@/components/PackageRouteMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[320px] sm:h-[420px] w-full rounded-3xl bg-[#EADFC7]/30 flex items-center justify-center text-xs text-brand-brown-muted font-serif">
+      Loading OpenStreetMap circuit route...
+    </div>
+  ),
+});
 import {
   Heart,
   Scale,
@@ -21,9 +34,16 @@ import {
   Sparkles,
   ArrowRight,
   Info,
+  ShieldCheck,
+  Printer,
+  WifiOff,
 } from "lucide-react";
 import { useTravel } from "@/context/TravelContext";
 import EnquiryForm from "./EnquiryForm";
+import PreferenceTagBadge from "@/components/PreferenceTagBadge";
+import HowToReachBlock from "@/components/HowToReachBlock";
+import TravelEssentialsPanel from "@/components/TravelEssentialsPanel";
+import PackageCustomizer from "@/components/PackageCustomizer";
 
 interface PackageDetailsProps {
   pkg: TourPackage;
@@ -34,6 +54,27 @@ export default function PackageDetails({ pkg }: PackageDetailsProps) {
   const [activeImage, setActiveImage] = useState(pkg.image);
   const [activeDay, setActiveDay] = useState<number | null>(1);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [isOffline, setIsOffline] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setIsOffline(!navigator.onLine);
+      const onOff = () => setIsOffline(true);
+      const onOn = () => setIsOffline(false);
+      window.addEventListener("offline", onOff);
+      window.addEventListener("online", onOn);
+      return () => {
+        window.removeEventListener("offline", onOff);
+        window.removeEventListener("online", onOn);
+      };
+    }
+  }, []);
+
+  const destinationData = destinations.find(
+    (d) => d.id === pkg.destinationId || d.name.toLowerCase() === pkg.destinationName.toLowerCase()
+  );
+
+  const packageRoute = getRouteForPackage(pkg.id);
 
   const isSaved = wishlist.includes(pkg.id);
   const isCompared = compareList.includes(pkg.id);
@@ -46,6 +87,12 @@ export default function PackageDetails({ pkg }: PackageDetailsProps) {
     }
   };
 
+  const handlePrint = () => {
+    if (typeof window !== "undefined") {
+      window.print();
+    }
+  };
+
   const businessNumber =
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210";
   const whatsappEnquiryMessage = encodeURIComponent(
@@ -54,7 +101,26 @@ export default function PackageDetails({ pkg }: PackageDetailsProps) {
   const directWhatsAppUrl = `https://wa.me/${businessNumber}?text=${whatsappEnquiryMessage}`;
 
   return (
-    <div className="pt-24 pb-20 max-w-7xl mx-auto px-4 sm:px-8">
+    <div className="pt-24 pb-20 max-w-7xl mx-auto px-4 sm:px-8 print-container">
+      {/* Branded Brochure Print Header (Visible strictly in print / PDF save) */}
+      <div className="hidden print:block mb-8 pb-4 border-b-2 border-[#2B2410]">
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="font-serif font-black text-3xl tracking-tight text-[#2B2410]">
+              VG <span className="text-[#F5B700]">HOLIDAYS</span>
+            </div>
+            <p className="text-xs text-[#2B2410]/80 font-bold uppercase tracking-wider mt-0.5">
+              Journeys Across India • Verified Domestic Itineraries
+            </p>
+          </div>
+          <div className="text-right text-xs text-[#2B2410] space-y-0.5 font-medium">
+            <div><strong>Central Desk:</strong> +91 98765 43210</div>
+            <div><strong>Email:</strong> info@vgholidays.in</div>
+            <div><strong>Official Portal:</strong> www.vgholidays.in</div>
+          </div>
+        </div>
+      </div>
+
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-brand-brown-muted">
         <Link href="/" className="hover:text-brand-brown">Home</Link>
@@ -78,6 +144,12 @@ export default function PackageDetails({ pkg }: PackageDetailsProps) {
               <MapPin className="w-3 h-3 text-brand-yellow" />
               {pkg.destinationName}, {pkg.state}
             </span>
+            {isOffline && (
+              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300 flex items-center gap-1.5 shadow-sm animate-pulse">
+                <WifiOff className="w-3.5 h-3.5 text-amber-700" />
+                <span>Offline Copy (Cached)</span>
+              </span>
+            )}
           </div>
 
           <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-black text-brand-brown tracking-tight">
@@ -100,39 +172,50 @@ export default function PackageDetails({ pkg }: PackageDetailsProps) {
           </div>
         </div>
 
-        {/* Share, Compare & Wishlist Action Bar */}
-        <div className="flex items-center gap-3">
+        {/* Share, Compare, Print & Wishlist Action Bar */}
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <button
+            type="button"
+            onClick={handlePrint}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-white border border-[#EADFC7] text-xs font-bold text-brand-brown hover:bg-brand-cream transition-colors shadow-sm"
+            title="Download Printable PDF Brochure"
+          >
+            <Printer className="w-4 h-4 text-[#F5B700]" />
+            <span>Download Brochure</span>
+          </button>
+
           <button
             type="button"
             onClick={handleShare}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#EADFC7] text-xs font-bold text-brand-brown hover:bg-brand-cream transition-colors shadow-sm"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-white border border-[#EADFC7] text-xs font-bold text-brand-brown hover:bg-brand-cream transition-colors shadow-sm"
           >
-            <Share2 className="w-3.5 h-3.5" />
-            <span>{copiedLink ? "Link Copied!" : "Share Itinerary"}</span>
+            <Share2 className="w-4 h-4" />
+            <span>{copiedLink ? "Link Copied!" : "Share"}</span>
           </button>
 
           <button
             type="button"
             onClick={() => toggleCompare(pkg.id)}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full border text-xs font-bold transition-colors shadow-sm ${
+            className={`inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full border text-xs font-bold transition-colors shadow-sm ${
               isCompared
                 ? "bg-brand-yellow border-brand-yellow text-brand-brown"
                 : "bg-white border-[#EADFC7] text-brand-brown hover:bg-brand-cream"
             }`}
           >
-            <Scale className="w-3.5 h-3.5" />
+            <Scale className="w-4 h-4" />
             <span>{isCompared ? "In Comparison" : "Compare"}</span>
           </button>
 
           <button
             type="button"
             onClick={() => toggleWishlist(pkg.id)}
-            className={`p-2.5 rounded-full border shadow-sm transition-colors ${
+            className={`w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border shadow-sm transition-colors ${
               isSaved
                 ? "bg-rose-50 border-rose-200 text-rose-500"
                 : "bg-white border-[#EADFC7] text-brand-brown hover:bg-brand-cream"
             }`}
             title="Save to wishlist"
+            aria-label="Save to wishlist"
           >
             <Heart className={`w-4 h-4 ${isSaved ? "fill-rose-500" : ""}`} />
           </button>
@@ -221,7 +304,47 @@ export default function PackageDetails({ pkg }: PackageDetailsProps) {
                 </div>
               </div>
             </div>
+
+            {/* Traveller Preferences & Readiness */}
+            <div className="mt-8 p-6 rounded-3xl bg-white border border-[#EADFC7] shadow-sm space-y-4">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-[#F5B700]" />
+                  <h3 className="font-serif font-bold text-lg text-[#2B2410]">
+                    Traveller Preferences & On-Ground Readiness
+                  </h3>
+                </div>
+                <span className="text-xs text-brand-brown-muted">
+                  Curated for Indian domestic travellers
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                <PreferenceTagBadge tag={pkg.fitnessLevel} size="md" />
+                {pkg.preferenceTags?.map((t) => (
+                  <PreferenceTagBadge key={t} tag={t} size="md" />
+                ))}
+                {pkg.unverifiedTags?.map((t) => (
+                  <PreferenceTagBadge key={t} tag={t} isUnverified size="md" />
+                ))}
+              </div>
+
+              {pkg.unverifiedTags && pkg.unverifiedTags.length > 0 && (
+                <p className="text-xs text-amber-800 bg-amber-50/80 p-3 rounded-2xl border border-amber-200/60 leading-relaxed">
+                  <strong>Note on unverified amenities:</strong> Features tagged with &ldquo;Confirm with VG Holidays&rdquo; vary by specific partner hotel category or seasonal mountain transit. Our travel coordinators will verify and confirm custom arrangements prior to booking confirmation.
+                </p>
+              )}
+            </div>
           </div>
+
+          {/* Interactive Route Map Per Package */}
+          {packageRoute && (
+            <PackageRouteMap
+              route={packageRoute}
+              activeDay={activeDay}
+              onSelectStop={(day) => setActiveDay(day)}
+            />
+          )}
 
           {/* Day-by-Day Interactive Itinerary */}
           <div>
@@ -336,6 +459,9 @@ export default function PackageDetails({ pkg }: PackageDetailsProps) {
             </div>
           </div>
 
+          {/* Interactive Package Customizer (Add-ons with Live Price) */}
+          <PackageCustomizer pkg={pkg} />
+
           {/* Activities & Best Time to Visit */}
           <div className="bg-white rounded-3xl border border-[#EADFC7] p-6 sm:p-8 shadow-sm space-y-6">
             <div>
@@ -363,6 +489,21 @@ export default function PackageDetails({ pkg }: PackageDetailsProps) {
               </p>
             </div>
           </div>
+
+          {/* Transit & How To Reach */}
+          {destinationData?.howToReach && (
+            <HowToReachBlock
+              destinationName={pkg.destinationName}
+              howToReach={destinationData.howToReach}
+            />
+          )}
+
+          {/* Travel Essentials & Permits Guide (Before You Go) */}
+          {travelEssentials[pkg.destinationId] && (
+            <TravelEssentialsPanel
+              essential={travelEssentials[pkg.destinationId]}
+            />
+          )}
 
           {/* Package Specific FAQs */}
           {pkg.faqs.length > 0 && (
@@ -455,6 +596,24 @@ export default function PackageDetails({ pkg }: PackageDetailsProps) {
               <span>
                 Final price is customized based on your exact travel dates, chosen hotel category, and party size.
               </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Branded Brochure Print Footer */}
+      <div className="hidden print:block mt-12 pt-6 border-t-2 border-[#2B2410] text-xs text-[#2B2410]/80">
+        <div className="flex justify-between items-start gap-8">
+          <div className="max-w-xl">
+            <strong className="text-[#2B2410] block mb-1">Pricing Terms & Itinerary Notice:</strong>
+            <p className="text-[10pt] leading-relaxed">
+              Indicative starting rate: ₹{pkg.price.toLocaleString("en-IN")} per person on twin-sharing basis. Exact quotation is finalized according to your chosen dates, seasonal hotel category availability, and private vehicle transit. All domestic visits and entry permits are subject to local district administration regulations.
+            </p>
+          </div>
+          <div className="text-right shrink-0">
+            <div className="font-bold text-[#2B2410]">VG Holidays Private Itinerary Desk</div>
+            <div className="text-[10pt] text-gray-600 mt-1">
+              www.vgholidays.in • info@vgholidays.in
             </div>
           </div>
         </div>

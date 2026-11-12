@@ -1,5 +1,6 @@
 import React from "react";
 import EnquiryForm from "@/components/EnquiryForm";
+import ContactShareExperienceButton from "@/components/ContactShareExperienceButton";
 import { Phone, Mail, MapPin, MessageCircle, Clock, Sparkles } from "lucide-react";
 import { Metadata } from "next";
 
@@ -141,6 +142,9 @@ export default function ContactPage() {
           Registered Travel Agency in India
         </span>
       </div>
+
+      {/* Share Your Experience Section */}
+      <ContactShareExperienceButton />
 
       {/* Embedded Enquiry Form */}
       <EnquiryForm />

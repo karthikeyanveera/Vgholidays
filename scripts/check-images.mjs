@@ -51,3 +51,4 @@ if (broken.length > 0) {
 } else {
   console.log("\nAll image URLs verified successfully!");
 }
+

@@ -11,6 +11,7 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "Packages", href: "/packages" },
   { name: "Destinations", href: "/destinations" },
+  { name: "Group Tours", href: "/group-tours" },
   { name: "Themes", href: "/#themes" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },

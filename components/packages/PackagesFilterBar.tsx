@@ -26,6 +26,7 @@ export interface FilterState {
   region: string;
   maxBudget: number; // max price slider up to 40,000
   duration: string; // "all", "2to3", "4to5", "6to7", "8plus"
+  preference: string; // "all", "Pure Veg friendly", etc.
 }
 
 interface PackagesFilterBarProps {
@@ -53,6 +54,20 @@ const regionList: (Region | "all")[] = [
   "South India",
   "East & North-East",
   "Beaches",
+];
+
+export const preferenceOptions = [
+  "all",
+  "Pure Veg friendly",
+  "Jain food available",
+  "Senior-citizen friendly",
+  "Kid-friendly",
+  "Pet-friendly",
+  "Wheelchair accessible",
+  "Low-altitude",
+  "Easy fitness",
+  "Moderate fitness",
+  "Challenging fitness",
 ];
 
 export default function PackagesFilterBar({
@@ -99,6 +114,11 @@ export default function PackagesFilterBar({
     onFilterChange();
   };
 
+  const handlePreferenceChange = (pref: string) => {
+    setFilters((prev) => ({ ...prev, preference: pref }));
+    onFilterChange();
+  };
+
   const clearAllFilters = () => {
     setFilters({
       search: "",
@@ -106,6 +126,7 @@ export default function PackagesFilterBar({
       region: "all",
       maxBudget: 40000,
       duration: "all",
+      preference: "all",
     });
     onFilterChange();
   };
@@ -115,7 +136,8 @@ export default function PackagesFilterBar({
     filters.theme !== "all" ||
     filters.region !== "all" ||
     filters.maxBudget < 40000 ||
-    filters.duration !== "all";
+    filters.duration !== "all" ||
+    (filters.preference && filters.preference !== "all");
 
   return (
     <div className="sticky top-16 sm:top-20 z-30 w-full transition-all duration-200">
@@ -232,9 +254,9 @@ export default function PackagesFilterBar({
           </div>
         </div>
 
-        {/* Collapsible Advanced Filters Drawer (Region, Budget Slider, Duration) */}
+        {/* Collapsible Advanced Filters Drawer (Region, Budget Slider, Duration, Preference) */}
         {showAdvanced && (
-          <div className="mt-4 pt-4 border-t border-[#EADFC7] grid grid-cols-1 sm:grid-cols-3 gap-5 animate-in fade-in duration-200">
+          <div className="mt-4 pt-4 border-t border-[#EADFC7] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 animate-in fade-in duration-200">
             {/* 1. Region Selector */}
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-wider text-brand-brown-muted mb-1.5">
@@ -294,6 +316,24 @@ export default function PackagesFilterBar({
                 <option value="8plus">Extended (8+ Days)</option>
               </select>
             </div>
+
+            {/* 4. Traveller Preference */}
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-brand-brown-muted mb-1.5">
+                Traveller Preference
+              </label>
+              <select
+                value={filters.preference || "all"}
+                onChange={(e) => handlePreferenceChange(e.target.value)}
+                className="w-full bg-brand-bg border border-[#EADFC7] rounded-xl px-3 py-2 text-xs font-semibold text-[#2B2410] focus:ring-2 focus:ring-[#F5B700]"
+              >
+                {preferenceOptions.map((p) => (
+                  <option key={p} value={p}>
+                    {p === "all" ? "All Preferences & Diets" : p}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         )}
 
@@ -345,6 +385,15 @@ export default function PackagesFilterBar({
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-cream border border-[#F5B700]/50 text-xs font-semibold text-[#2B2410]">
                   <span>Duration Filter</span>
                   <button onClick={() => handleDurationChange("all")} className="hover:text-rose-600">
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              )}
+
+              {filters.preference && filters.preference !== "all" && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-cream border border-[#F5B700]/50 text-xs font-semibold text-[#2B2410]">
+                  <span>{filters.preference}</span>
+                  <button onClick={() => handlePreferenceChange("all")} className="hover:text-rose-600">
                     <X className="w-3 h-3" />
                   </button>
                 </span>
@@ -465,6 +514,24 @@ export default function PackagesFilterBar({
               </select>
             </div>
 
+            {/* Mobile Traveller Preference */}
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-brand-brown-muted mb-2">
+                Traveller Preference & Diets
+              </label>
+              <select
+                value={filters.preference || "all"}
+                onChange={(e) => handlePreferenceChange(e.target.value)}
+                className="w-full bg-brand-bg border border-[#EADFC7] rounded-xl p-3 text-xs font-bold text-[#2B2410]"
+              >
+                {preferenceOptions.map((p) => (
+                  <option key={p} value={p}>
+                    {p === "all" ? "All Preferences & Diets" : p}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             {/* Apply & Reset Buttons */}
             <div className="pt-2 flex items-center gap-3">
               <button
@@ -488,3 +555,4 @@ export default function PackagesFilterBar({
     </div>
   );
 }
+

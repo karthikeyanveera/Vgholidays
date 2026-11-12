@@ -15,6 +15,38 @@ export type ThemeType =
   | "Honeymoon"
   | "Family";
 
+export type TravellerPreferenceTag =
+  | "Pure Veg friendly"
+  | "Jain food available"
+  | "Senior-citizen friendly"
+  | "Kid-friendly"
+  | "Pet-friendly"
+  | "Wheelchair accessible"
+  | "Low-altitude";
+
+export type FitnessLevel = "Easy fitness" | "Moderate fitness" | "Challenging fitness";
+
+export interface HowToReach {
+  airport: {
+    name: string;
+    code: string;
+    distance: string;
+    approxTime: string;
+  };
+  railway: {
+    name: string;
+    code: string;
+    distance: string;
+    approxTime: string;
+  };
+  road: {
+    route: string;
+    condition: string;
+    approxTime: string;
+  };
+  sourceNote?: string;
+}
+
 export interface Destination {
   id: string;
   name: string;
@@ -36,6 +68,7 @@ export interface Destination {
   highlights: string[];
   rating: number;
   reviewCount: number;
+  howToReach?: HowToReach;
 }
 
 export interface PackageItineraryDay {
@@ -76,6 +109,9 @@ export interface TourPackage {
   exclusions: string[];
   activities: string[];
   bestTimeToVisit: string;
+  preferenceTags: TravellerPreferenceTag[];
+  unverifiedTags?: TravellerPreferenceTag[];
+  fitnessLevel: FitnessLevel;
   faqs: {
     question: string;
     answer: string;

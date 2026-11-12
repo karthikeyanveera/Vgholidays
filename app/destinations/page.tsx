@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { destinations } from "@/data/destinations";
 import { Region } from "@/data/types";
-import { Sparkles, Search, MapPin, Calendar, ArrowUpRight, Compass } from "lucide-react";
+import { Sparkles, Search, MapPin, Calendar, ArrowUpRight, Compass, Plane, Train } from "lucide-react";
 import CustomPlanCta from "@/components/packages/CustomPlanCta";
 
 const allRegions: (Region | "All")[] = [
@@ -138,6 +138,20 @@ export default function DestinationsPage() {
                   <Calendar className="w-4 h-4 text-[#F5B700] shrink-0" />
                   <span className="truncate">{dest.bestTimeToVisit}</span>
                 </div>
+
+                {dest.howToReach && (
+                  <div className="flex items-center justify-between text-[11px] text-[#2B2410] bg-brand-bg p-2 rounded-xl border border-[#EADFC7]/70">
+                    <span className="flex items-center gap-1 font-medium truncate">
+                      <Plane className="w-3 h-3 text-[#F5B700] shrink-0" />
+                      <span className="truncate">{dest.howToReach.airport.name.split(" ")[0]} ({dest.howToReach.airport.distance})</span>
+                    </span>
+                    <span className="text-brand-brown-muted mx-1">•</span>
+                    <span className="flex items-center gap-1 font-medium shrink-0">
+                      <Train className="w-3 h-3 text-[#F5B700] shrink-0" />
+                      <span>{dest.howToReach.railway.code}</span>
+                    </span>
+                  </div>
+                )}
 
                 <div>
                   <span className="text-[10px] uppercase font-bold text-brand-brown-muted block mb-1.5">

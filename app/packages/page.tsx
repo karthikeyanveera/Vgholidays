@@ -13,6 +13,7 @@ import PackageCard from "@/components/PackageCard";
 import PackageListItem from "@/components/packages/PackageListItem";
 import WhyBookStrip from "@/components/packages/WhyBookStrip";
 import CustomPlanCta from "@/components/packages/CustomPlanCta";
+import SharedSelectionBanner from "@/components/SharedSelectionBanner";
 import CompareTray from "@/components/packages/CompareTray";
 import { RotateCcw, Compass } from "lucide-react";
 import { easeEditorial } from "@/lib/motion";
@@ -21,6 +22,10 @@ function PackagesPageContent() {
   const searchParams = useSearchParams();
   const initialTheme = searchParams.get("theme") || "all";
   const initialDestination = searchParams.get("destination") || "all";
+  const sharedQuery = searchParams.get("shared");
+  const [sharedSlugs, setSharedSlugs] = useState<string[]>(
+    sharedQuery ? sharedQuery.split(",").map((s) => s.trim()) : []
+  );
 
   const [filters, setFilters] = useState<FilterState>({
     search: "",
@@ -28,6 +33,7 @@ function PackagesPageContent() {
     region: "all",
     maxBudget: 40000,
     duration: "all",
+    preference: "all",
   });
 
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -42,6 +48,10 @@ function PackagesPageContent() {
 
   const filteredPackages = useMemo(() => {
     return packages.filter((pkg) => {
+      // Shared selection filter if URL shared link active
+      if (sharedSlugs.length > 0 && !sharedSlugs.includes(pkg.slug)) {
+        return false;
+      }
       // Search query filter (matches title, destination, state, description)
       if (filters.search.trim()) {
         const q = filters.search.toLowerCase().trim();
@@ -83,6 +93,16 @@ function PackagesPageContent() {
         return false;
       }
 
+      // Traveller Preference & Diet filter
+      if (filters.preference && filters.preference !== "all") {
+        const matchTag = pkg.preferenceTags?.includes(filters.preference as any);
+        const matchUnverified = pkg.unverifiedTags?.includes(filters.preference as any);
+        const matchFitness = pkg.fitnessLevel === filters.preference;
+        if (!matchTag && !matchUnverified && !matchFitness) {
+          return false;
+        }
+      }
+
       return true;
     });
   }, [filters]);
@@ -114,6 +134,16 @@ function PackagesPageContent() {
           setViewMode={setViewMode}
           onFilterChange={handleFilterChange}
         />
+
+        {/* Plan Together Shared Selection Banner */}
+        {sharedSlugs.length > 0 && (
+          <div className="mt-6">
+            <SharedSelectionBanner
+              sharedSlugs={sharedSlugs}
+              onClear={() => setSharedSlugs([])}
+            />
+          </div>
+        )}
 
         {/* 3. Catalog Results Section */}
         <div className="mt-8 sm:mt-10">
@@ -213,6 +243,7 @@ function PackagesPageContent() {
                     region: "all",
                     maxBudget: 40000,
                     duration: "all",
+                    preference: "all",
                   })
                 }
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5B700] text-[#2B2410] font-bold text-xs shadow-md hover:bg-[#E0A600] transition-colors"

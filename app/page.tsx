@@ -1,10 +1,12 @@
 import React from "react";
 import Hero from "@/components/Hero";
+import StoryBar from "@/components/StoryBar";
 import DestinationMarquee from "@/components/DestinationMarquee";
 import DestinationExplorer from "@/components/DestinationExplorer";
 import HorizontalDestinations from "@/components/HorizontalDestinations";
 import TripFinder from "@/components/TripFinder";
 import PopularPackages from "@/components/PopularPackages";
+import SeasonalSpotlight from "@/components/SeasonalSpotlight";
 import HolidayThemes from "@/components/HolidayThemes";
 import SpecialOffers from "@/components/SpecialOffers";
 import TravelGallery from "@/components/TravelGallery";
@@ -21,6 +23,9 @@ export default function HomePage() {
       {/* 1. Cinematic Hero Section */}
       <Hero />
 
+      {/* Stories Bar (Instagram-style Destination Stories) */}
+      <StoryBar />
+
       {/* 2. Destination Marquee */}
       <DestinationMarquee />
 
@@ -34,6 +39,11 @@ export default function HomePage() {
 
       {/* 5. Smart Trip Finder Tool */}
       <TripFinder />
+
+      <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
+
+      {/* Seasonal Spotlight: Best in this season */}
+      <SeasonalSpotlight />
 
       <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
 

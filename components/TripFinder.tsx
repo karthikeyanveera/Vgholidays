@@ -25,12 +25,14 @@ export default function TripFinder() {
   const [selectedBudget, setSelectedBudget] = useState<BudgetRange>("all");
   const [selectedTravelType, setSelectedTravelType] = useState<string>("all");
   const [selectedDuration, setSelectedDuration] = useState<string>("all");
+  const [selectedPreference, setSelectedPreference] = useState<string>("all");
 
   const resetFilters = () => {
     setSelectedRegion("all");
     setSelectedBudget("all");
     setSelectedTravelType("all");
     setSelectedDuration("all");
+    setSelectedPreference("all");
   };
 
   const filteredPackages = useMemo(() => {
@@ -67,15 +69,26 @@ export default function TripFinder() {
         return false;
       if (selectedDuration === "8plus" && pkg.duration.days < 8) return false;
 
+      // Traveller Preference & Diet filter
+      if (selectedPreference !== "all") {
+        const matchTag = pkg.preferenceTags?.includes(selectedPreference as any);
+        const matchUnverified = pkg.unverifiedTags?.includes(selectedPreference as any);
+        const matchFitness = pkg.fitnessLevel === selectedPreference;
+        if (!matchTag && !matchUnverified && !matchFitness) {
+          return false;
+        }
+      }
+
       return true;
     });
-  }, [selectedRegion, selectedBudget, selectedTravelType, selectedDuration]);
+  }, [selectedRegion, selectedBudget, selectedTravelType, selectedDuration, selectedPreference]);
 
   const hasActiveFilters =
     selectedRegion !== "all" ||
     selectedBudget !== "all" ||
     selectedTravelType !== "all" ||
-    selectedDuration !== "all";
+    selectedDuration !== "all" ||
+    selectedPreference !== "all";
 
   return (
     <section id="finder" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
@@ -175,6 +188,40 @@ export default function TripFinder() {
               <option value="6to7">Classic Tour (6–7 Days)</option>
               <option value="8plus">Extended (8+ Days)</option>
             </select>
+          </div>
+        </div>
+
+        {/* Indian Traveller Preference Quick Chips */}
+        <div className="mt-5 pt-4 border-t border-[#EADFC7]/70">
+          <label className="block text-xs font-bold uppercase tracking-wider text-brand-brown/70 mb-2.5">
+            Indian Traveller Preferences & Dietary Styles
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {[
+              "all",
+              "Pure Veg friendly",
+              "Jain food available",
+              "Senior-citizen friendly",
+              "Kid-friendly",
+              "Wheelchair accessible",
+              "Low-altitude",
+            ].map((pref) => {
+              const isSelected = selectedPreference === pref;
+              return (
+                <button
+                  key={pref}
+                  type="button"
+                  onClick={() => setSelectedPreference(isSelected ? "all" : pref)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+                    isSelected
+                      ? "bg-[#2B2410] text-[#F5B700] shadow-sm scale-105"
+                      : "bg-brand-bg text-[#2B2410] hover:bg-brand-cream border border-[#EADFC7]"
+                  }`}
+                >
+                  {pref === "all" ? "All Preferences" : pref}
+                </button>
+              );
+            })}
           </div>
         </div>
 

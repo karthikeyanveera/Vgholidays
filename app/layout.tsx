@@ -7,6 +7,10 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import WishlistDrawer from "@/components/Wishlist";
 import PackageComparisonModal from "@/components/PackageComparison";
+import AnnouncementBar from "@/components/AnnouncementBar";
+import OfflineBanner from "@/components/OfflineBanner";
+import PwaInstallPrompt from "@/components/PwaInstallPrompt";
+import PwaRegister from "@/components/PwaRegister";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -63,6 +67,7 @@ export const metadata: Metadata = {
       "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=80",
     ],
   },
+  manifest: "/manifest.json",
 };
 
 export default function RootLayout({
@@ -120,12 +125,16 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased bg-brand-bg text-brand-brown selection:bg-brand-yellow selection:text-brand-brown">
         <TravelProvider>
+          <OfflineBanner />
+          <AnnouncementBar />
           <Navbar />
           <main className="min-h-screen">{children}</main>
           <Footer />
           <WhatsAppButton />
           <WishlistDrawer />
           <PackageComparisonModal />
+          <PwaInstallPrompt />
+          <PwaRegister />
         </TravelProvider>
       </body>
     </html>

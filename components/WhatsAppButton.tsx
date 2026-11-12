@@ -1,9 +1,13 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 
 export default function WhatsAppButton() {
+  const pathname = usePathname();
+  const isPackageDetail = pathname?.startsWith("/packages/") && pathname !== "/packages";
+
   const businessNumber =
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210";
   const defaultText = encodeURIComponent(
@@ -11,10 +15,13 @@ export default function WhatsAppButton() {
   );
   const whatsappUrl = `https://wa.me/${businessNumber}?text=${defaultText}`;
 
+  // Hide the global floating button on mobile if on package detail page (since detail page has its own fixed bottom bar)
   return (
     <aside
       aria-label="Contact on WhatsApp"
-      className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 group pointer-events-auto"
+      className={`fixed right-5 sm:right-7 z-40 group pointer-events-auto ${
+        isPackageDetail ? "hidden lg:block bottom-7" : "bottom-5 sm:bottom-7"
+      }`}
     >
       <a
         href={whatsappUrl}

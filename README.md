@@ -165,14 +165,93 @@ npm run start
 
 ---
 
+## 🧭 Phase 8: Advanced Travel Features
+
+Phase 8 elevates VG Holidays with comprehensive traveller-focused tools, offline capabilities, and authentic trip planning workflows:
+
+### 1. Package Customizer (`data/addons.ts`)
+- Interactive add-ons on every package detail page (luxury vehicle upgrade, private station transfers, extra night stays, candlelight dinners, adventure permits, professional vacation photographer).
+- Real-time animated price calculator with breakdown and legal disclaimer (*"Indicative price. Final price depends on dates and availability"*).
+- Pre-formats customized add-on quotes into WhatsApp enquiries.
+
+### 2. Indian Traveller Preference Filters & Tags
+- Filter packages by dietary and accessibility needs:
+  - `Pure Veg friendly`
+  - `Jain food available`
+  - `Senior-citizen friendly`
+  - `Kid-friendly`
+  - `Pet-friendly`
+  - `Wheelchair accessible`
+  - `Low-altitude`
+  - Fitness levels: `Easy`, `Moderate`, `Challenging`.
+- Tag badges across package cards, featured cards, and package detail views, with an explicit `Confirm with VG Holidays` flag for unverified claims.
+
+### 3. Travel Essentials and Permits Guide (`data/essentials.ts`)
+- Pre-travel dossier for sensitive regions (Ladakh Inner Line Permit, Sikkim PAP, Andaman RAP, Meghalaya, Manali Rohtang pass regulations).
+- Covers altitude acclimation guidelines, post-paid SIM coverage (Jio/Airtel/BSNL rules), cash & ATM availability in high-altitude terrain, and climate-specific packing notes.
+- Mandatory legal notice: *"Rules change. Please verify with official sources before travel."*
+
+### 4. Interactive Route Map (`data/routes.ts`)
+- Interactive Leaflet & OpenStreetMap routing map embedded on package detail pages.
+- Dynamically imported with `ssr: false` to ensure zero hydration issues.
+- Pinpoints verified Survey of India & OpenStreetMap coordinates for every stop along the daily itinerary.
+- Displays animated polyline paths and an active stop highlight indicator with mobile collapsible view.
+
+### 5. How To Reach Guide (`data/destinations.ts`)
+- Transit guide on all 23 destinations and package detail pages.
+- Details nearest functional airport (IATA code), nearest major railway station, and scenic road highway access with approximate driving times.
+
+### 6. Instagram-Style Destination Stories (`data/stories.ts`)
+- Homepage story bar with circular destination avatars (Kashmir, Jaipur, Kerala, Ladakh, Andaman).
+- Fullscreen immersive story viewer with progress bars, tap navigation (left 30% back, right 70% forward), swipe-down to dismiss, hold to pause, keyboard shortcuts, and `prefers-reduced-motion` compliance.
+
+### 7. Group & Corporate Tours (`/group-tours`)
+- Dedicated inquiry page for corporate offsites, family reunions, and college group tours.
+- Interactive multi-parameter builder (group size, accommodation style, meal plan, conference halls, team-building activities).
+- Formats structured WhatsApp briefing for group desks.
+
+### 8. Package Brochure Print / Save as PDF
+- Branded editorial `@media print` styling on package detail pages.
+- Automatically strips navigation, floating CTAs, and interactive widgets to format clean multi-page travel dossiers complete with legal disclaimers and emergency helpline contacts.
+
+### 9. Form Autosave & Smart Prefill
+- Hydration-safe `localStorage` draft persistence for name, phone, and email across sessions.
+- URL query parameter prefill support (`?destination=...&package=...&travelType=...`).
+- Includes clear device privacy disclosure and a one-click *"Clear saved details"* control.
+
+### 10. "Plan Together" Share Link
+- Share curated itineraries with friends, family, or travel companions via unique URL parameters (`?shared=...`).
+- Shows interactive *"Shortlisted by a travel partner"* banner with one-click *"Save to My Wishlist"* and formatted WhatsApp group voting polls.
+
+### 11. Seasonal Spotlight & Announcement Bar (`data/seasons.ts`)
+- Dynamic top announcement strip highlighting current season recommendations and promotional departures.
+- Homepage spotlight curating the top destinations for Winter, Summer, Monsoon, and Autumn.
+
+### 12. Installable PWA with Offline Wishlist
+- Web App Manifest (`public/manifest.json`) with standalone display mode and brand theme color `#F5B700`.
+- Custom Service Worker (`public/sw.js`) precaching core shell routes and caching visited package itineraries.
+- Real-time offline indicator banner (`components/OfflineBanner.tsx`) when connection drops.
+- Offline copy badges on cached package pages and offline inquiry draft queue.
+- Dismissible PWA installation prompt (`components/PwaInstallPrompt.tsx`).
+
+### 13. Share Your Experience Portal (`components/ShareExperienceModal.tsx`)
+- Review submission modal accessible from Customer Testimonials and Contact Desk.
+- Collects verified traveler ratings (1–5 stars), travel month/year, memorable highlights, reviews, and optional photos.
+- Dispatches formatted WhatsApp and email submissions with moderation disclosure: *"Submissions are reviewed by our team before appearing on the site."*
+
+---
+
 ## ✏️ Customization & Content Management
 
 All package details, destinations, offers, and FAQs are managed in centralized TypeScript data files under `data/`:
 
-- **Edit Packages**: Open `data/packages.ts` to adjust prices in INR, day-by-day itineraries, inclusions, exclusions, and hotel details.
-- **Edit Destinations**: Open `data/destinations.ts` to add or update tourist locations, state names, coordinates, and best seasons.
-- **Replace Photographs**: Update the image URLs in `data/destinations.ts` or `data/packages.ts`, or save your local images inside `public/images/` and reference `/images/...`.
-- **Edit Offers**: Open `data/offers.ts` to customize seasonal discount codes and guest benefits.
+- **Edit Add-ons & Live Rates**: Open `data/addons.ts` to edit per-package upgrades, private vehicle options, and prices.
+- **Edit Travel Essentials & Permits**: Open `data/essentials.ts` to update Inner Line Permit requirements, telecom advice, or packing guides.
+- **Edit Itinerary Route Coordinates**: Open `data/routes.ts` to adjust latitude/longitude coordinates and stop sequences for package maps.
+- **Edit Destination Stories**: Open `data/stories.ts` to configure slide images, captions, and photographer credits.
+- **Edit Seasonal Recommendations**: Open `data/seasons.ts` to adjust month-to-season mappings and featured packages.
+- **Edit Transit & How to Reach**: Open `data/destinations.ts` to adjust nearest airport, railway station, or highway access.
+- **Edit Packages**: Open `data/packages.ts` to adjust prices in INR, day-by-day itineraries, inclusions, exclusions, and preference tags.
 
 ---
 

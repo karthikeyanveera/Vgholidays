@@ -1,15 +1,25 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { useTravel } from "@/context/TravelContext";
-import { Scale, X, ArrowRight, Trash2 } from "lucide-react";
+import { Scale, X, ArrowRight, Trash2, Share2, Check } from "lucide-react";
 
 export default function CompareTray() {
   const { comparePackages, removeFromCompare, clearCompare, setIsCompareOpen } =
     useTravel();
+  const [sharedCopied, setSharedCopied] = useState(false);
 
   if (comparePackages.length < 2) return null;
+
+  const handleShareCompare = () => {
+    if (typeof window === "undefined") return;
+    const slugs = comparePackages.map((p) => p.slug).join(",");
+    const url = `${window.location.origin}/packages?shared=${slugs}`;
+    navigator.clipboard.writeText(url);
+    setSharedCopied(true);
+    setTimeout(() => setSharedCopied(false), 2500);
+  };
 
   return (
     <div className="fixed bottom-6 inset-x-4 sm:inset-x-auto sm:right-28 z-40 max-w-xl mx-auto pointer-events-auto">
@@ -52,6 +62,16 @@ export default function CompareTray() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            onClick={handleShareCompare}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition-colors"
+            title="Plan Together: Copy shareable link"
+          >
+            {sharedCopied ? <Check className="w-3.5 h-3.5 text-[#F5B700]" /> : <Share2 className="w-3.5 h-3.5" />}
+            <span className="hidden sm:inline">{sharedCopied ? "Link Copied!" : "Plan Together"}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={clearCompare}
             className="p-2 text-white/60 hover:text-rose-400 transition-colors"
             title="Clear compare list"
@@ -64,7 +84,7 @@ export default function CompareTray() {
             onClick={() => setIsCompareOpen(true)}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5B700] text-[#2B2410] text-xs font-black shadow-md hover:bg-white hover:text-[#2B2410] transition-colors"
           >
-            <span>Compare Now</span>
+            <span>Compare</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -72,3 +92,4 @@ export default function CompareTray() {
     </div>
   );
 }
+

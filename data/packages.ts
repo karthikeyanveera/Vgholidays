@@ -94,6 +94,9 @@ export const packages: TourPackage[] = [
       "Hadimba Temple & deodar forest walk",
     ],
     bestTimeToVisit: "October to June (Snow seekers: Dec - Feb; pleasant summer: Apr - Jun)",
+    preferenceTags: ["Pure Veg friendly", "Kid-friendly", "Senior-citizen friendly"],
+    unverifiedTags: ["Jain food available", "Pet-friendly"],
+    fitnessLevel: "Moderate fitness",
     faqs: [
       {
         question: "Is Rohtang Pass open year-round?",
@@ -208,6 +211,16 @@ export const packages: TourPackage[] = [
       "Spice garden exploration",
     ],
     bestTimeToVisit: "September to March for backwaters; June to August for lush monsoon Ayurveda",
+    preferenceTags: [
+      "Pure Veg friendly",
+      "Jain food available",
+      "Senior-citizen friendly",
+      "Kid-friendly",
+      "Low-altitude",
+      "Wheelchair accessible",
+    ],
+    unverifiedTags: ["Pet-friendly"],
+    fitnessLevel: "Easy fitness",
     faqs: [
       {
         question: "Is the houseboat private or shared?",
@@ -296,6 +309,15 @@ export const packages: TourPackage[] = [
       "Handicrafts shopping in Bapu Bazaar",
     ],
     bestTimeToVisit: "October to March (Pleasant winter sunshine)",
+    preferenceTags: [
+      "Pure Veg friendly",
+      "Jain food available",
+      "Senior-citizen friendly",
+      "Kid-friendly",
+      "Low-altitude",
+    ],
+    unverifiedTags: ["Wheelchair accessible"],
+    fitnessLevel: "Easy fitness",
     faqs: [
       {
         question: "Can we extend this trip to include Udaipur or Jodhpur?",
@@ -383,6 +405,13 @@ export const packages: TourPackage[] = [
       "Old Goa cathedral tour",
     ],
     bestTimeToVisit: "October to April (Pleasant beach breeze and calm waters)",
+    preferenceTags: [
+      "Kid-friendly",
+      "Low-altitude",
+      "Pet-friendly",
+    ],
+    unverifiedTags: ["Jain food available", "Wheelchair accessible"],
+    fitnessLevel: "Easy fitness",
     faqs: [
       {
         question: "Can we stay in South Goa instead?",
@@ -491,6 +520,13 @@ export const packages: TourPackage[] = [
       "Kashmiri saffron and pashmina shopping",
     ],
     bestTimeToVisit: "March to October for lush greenery; December to February for powdery snow",
+    preferenceTags: [
+      "Pure Veg friendly",
+      "Kid-friendly",
+      "Senior-citizen friendly",
+    ],
+    unverifiedTags: ["Jain food available", "Pet-friendly"],
+    fitnessLevel: "Easy fitness",
     faqs: [
       {
         question: "Is Kashmir safe for families and couples?",
@@ -575,6 +611,14 @@ export const packages: TourPackage[] = [
       "Botanical and Rose gardens stroll",
     ],
     bestTimeToVisit: "October to June (Pleasant weather throughout)",
+    preferenceTags: [
+      "Pure Veg friendly",
+      "Jain food available",
+      "Senior-citizen friendly",
+      "Kid-friendly",
+    ],
+    unverifiedTags: ["Pet-friendly", "Wheelchair accessible"],
+    fitnessLevel: "Easy fitness",
     faqs: [
       {
         question: "Is pickup available from Bangalore or Mysore?",
@@ -691,6 +735,11 @@ export const packages: TourPackage[] = [
       "Sangam river confluence view",
     ],
     bestTimeToVisit: "May to September (Warm summer months with all passes open)",
+    preferenceTags: [
+      "Pure Veg friendly",
+    ],
+    unverifiedTags: ["Jain food available"],
+    fitnessLevel: "Challenging fitness",
     faqs: [
       {
         question: "Is acclimatization strictly necessary?",
@@ -794,6 +843,13 @@ export const packages: TourPackage[] = [
       "Chidiya Tapu sunset view",
     ],
     bestTimeToVisit: "October to May (Calm turquoise waters and clear underwater visibility)",
+    preferenceTags: [
+      "Pure Veg friendly",
+      "Kid-friendly",
+      "Low-altitude",
+    ],
+    unverifiedTags: ["Jain food available", "Senior-citizen friendly"],
+    fitnessLevel: "Moderate fitness",
     faqs: [
       {
         question: "Do Indians need a passport or permit for Andaman?",

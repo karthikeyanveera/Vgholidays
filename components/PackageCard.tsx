@@ -6,6 +6,7 @@ import Link from "next/link";
 import { TourPackage } from "@/data/types";
 import { Heart, Scale, Clock, ArrowUpRight, MapPin, Check, Sparkles } from "lucide-react";
 import { useTravel } from "@/context/TravelContext";
+import PreferenceTagBadge from "@/components/PreferenceTagBadge";
 
 interface PackageCardProps {
   pkg: TourPackage;
@@ -155,6 +156,17 @@ export default function PackageCard({ pkg, index = 0, featured = false }: Packag
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Traveller Preference Badges */}
+          <div className="pt-3 flex flex-wrap gap-1.5">
+            <PreferenceTagBadge tag={pkg.fitnessLevel} size="sm" />
+            {pkg.preferenceTags?.slice(0, 2).map((t) => (
+              <PreferenceTagBadge key={t} tag={t} size="sm" />
+            ))}
+            {pkg.unverifiedTags && pkg.unverifiedTags.length > 0 && (
+              <PreferenceTagBadge tag={pkg.unverifiedTags[0]} isUnverified size="sm" />
+            )}
           </div>
         </div>
 

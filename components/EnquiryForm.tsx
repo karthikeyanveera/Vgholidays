@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -17,6 +18,9 @@ import {
   User,
   Sparkles,
   ExternalLink,
+  Shield,
+  Trash2,
+  WifiOff,
 } from "lucide-react";
 import { destinations } from "@/data/destinations";
 
@@ -45,24 +49,105 @@ interface EnquiryFormProps {
 }
 
 export default function EnquiryForm({ defaultDestination }: EnquiryFormProps) {
+  const searchParams = useSearchParams();
+  const urlDestination = searchParams?.get("destination");
+  const urlPackage = searchParams?.get("package");
+  const urlTravelType = searchParams?.get("travelType");
+
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [generatedWhatsAppUrl, setGeneratedWhatsAppUrl] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
+  const [hasSavedDetails, setHasSavedDetails] = useState(false);
+  const [clearMessage, setClearMessage] = useState(false);
+  const [isOffline, setIsOffline] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    setIsOffline(!navigator.onLine);
+    const onOff = () => setIsOffline(true);
+    const onOn = () => setIsOffline(false);
+    window.addEventListener("offline", onOff);
+    window.addEventListener("online", onOn);
+    return () => {
+      window.removeEventListener("offline", onOff);
+      window.removeEventListener("online", onOn);
+    };
+  }, []);
 
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
+    setValue,
+    watch,
   } = useForm<EnquiryFormData>({
     resolver: zodResolver(enquirySchema),
     defaultValues: {
-      destination: defaultDestination || "Manali",
-      travelType: "Family",
+      destination: urlDestination || defaultDestination || "Manali",
+      travelType: urlTravelType || "Family",
       budget: "₹20,000–₹40,000 per person",
       travellers: "2",
+      requirements: urlPackage ? `Inquiring about package: ${urlPackage}` : "",
     },
   });
+
+  // Hydration-safe initial draft retrieval & prefill
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const saved = localStorage.getItem("vg_enquiry_draft_v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.fullName) setValue("fullName", parsed.fullName);
+        if (parsed.phone) setValue("phone", parsed.phone);
+        if (parsed.email) setValue("email", parsed.email);
+        setHasSavedDetails(true);
+      }
+    } catch (e) {}
+
+    if (urlDestination) setValue("destination", urlDestination);
+    if (urlTravelType) setValue("travelType", urlTravelType);
+    if (urlPackage) {
+      setValue("requirements", `Inquiring about package: ${urlPackage}`);
+    }
+  }, [setValue, urlDestination, urlTravelType, urlPackage]);
+
+  // Autosave contact details to localStorage
+  const watchedFullName = watch("fullName");
+  const watchedPhone = watch("phone");
+  const watchedEmail = watch("email");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (watchedFullName || watchedPhone || watchedEmail) {
+      try {
+        localStorage.setItem(
+          "vg_enquiry_draft_v1",
+          JSON.stringify({
+            fullName: watchedFullName || "",
+            phone: watchedPhone || "",
+            email: watchedEmail || "",
+          })
+        );
+        setHasSavedDetails(true);
+      } catch (e) {}
+    }
+  }, [watchedFullName, watchedPhone, watchedEmail]);
+
+  const handleClearSavedDetails = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (typeof window === "undefined") return;
+    try {
+      localStorage.removeItem("vg_enquiry_draft_v1");
+      setValue("fullName", "");
+      setValue("phone", "");
+      setValue("email", "");
+      setHasSavedDetails(false);
+      setClearMessage(true);
+      setTimeout(() => setClearMessage(false), 2500);
+    } catch (e) {}
+  };
 
   const onSubmit = async (data: EnquiryFormData) => {
     setSubmitting(true);
@@ -87,6 +172,16 @@ _Sent via VG Holidays Travel Planner_`;
 
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${businessNumber}?text=${encodedMessage}`;
+
+    if (typeof window !== "undefined" && !navigator.onLine) {
+      try {
+        localStorage.setItem("vg_offline_enquiry_draft", JSON.stringify(data));
+      } catch (e) {}
+      setGeneratedWhatsAppUrl(whatsappUrl);
+      setIsSubmitted(true);
+      setSubmitting(false);
+      return;
+    }
 
     // Simulate short processing step
     setTimeout(() => {
@@ -137,11 +232,13 @@ _Sent via VG Holidays Travel Planner_`;
             </div>
 
             <h3 className="font-serif text-2xl font-bold text-brand-brown">
-              WhatsApp Message Prepared!
+              {isOffline ? "Enquiry Saved Offline!" : "WhatsApp Message Prepared!"}
             </h3>
 
             <p className="text-xs sm:text-sm text-brand-brown-muted leading-relaxed">
-              We opened WhatsApp with your complete trip request prefilled. If the window did not open automatically, please click the button below to send your prepared enquiry.
+              {isOffline
+                ? "Your enquiry details have been stored safely on your device. Once your device reconnects to the internet, click Open WhatsApp below to send your request."
+                : "We opened WhatsApp with your complete trip request prefilled. If the window did not open automatically, please click the button below to send your prepared enquiry."}
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -172,6 +269,30 @@ _Sent via VG Holidays Travel Planner_`;
         ) : (
           /* Main Interactive Form */
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 max-w-4xl mx-auto">
+            {/* Draft Autosave Status & Clear Link */}
+            <div className="flex items-center justify-between text-xs pb-3 border-b border-[#EADFC7]/80">
+              <div className="flex items-center gap-1.5 text-brand-brown-muted">
+                <Sparkles className="w-3.5 h-3.5 text-[#F5B700]" />
+                <span>
+                  {hasSavedDetails ? "Contact draft autosaved locally on this device" : "Form autosaves your contact details locally"}
+                </span>
+                {clearMessage && (
+                  <span className="text-emerald-700 font-bold ml-2">✓ Details Cleared</span>
+                )}
+              </div>
+              {hasSavedDetails && (
+                <button
+                  type="button"
+                  onClick={handleClearSavedDetails}
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 hover:text-rose-800 transition-colors"
+                  title="Clear saved contact details from this browser"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  <span>Clear saved details</span>
+                </button>
+              )}
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {/* Full Name */}
               <div>
@@ -350,6 +471,16 @@ _Sent via VG Holidays Travel Planner_`;
               />
             </div>
 
+            {/* Offline notification banner if user is disconnected */}
+            {isOffline && (
+              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900 flex items-start gap-3">
+                <WifiOff className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                <div>
+                  <strong className="font-bold">Offline:</strong> Your enquiry will be saved and sent when you reconnect. You can complete the form now, and details will be preserved on your device.
+                </div>
+              </div>
+            )}
+
             {/* Submit Button */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-xs text-brand-brown-muted">
@@ -362,9 +493,23 @@ _Sent via VG Holidays Travel Planner_`;
                 disabled={submitting}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-brand-yellow text-brand-brown font-bold text-sm hover:bg-brand-brown hover:text-white transition-all shadow-md group disabled:opacity-75"
               >
-                <span>{submitting ? "Preparing Enquiry..." : "Send WhatsApp Enquiry"}</span>
+                <span>
+                  {submitting
+                    ? "Saving Enquiry..."
+                    : isOffline
+                    ? "Save Enquiry Offline"
+                    : "Send WhatsApp Enquiry"}
+                </span>
                 <Send className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </button>
+            </div>
+
+            {/* Privacy Note */}
+            <div className="pt-4 border-t border-[#EADFC7]/60 flex items-start gap-2 text-[11px] text-brand-brown-muted leading-relaxed">
+              <Shield className="w-3.5 h-3.5 text-[#F5B700] shrink-0 mt-0.5" />
+              <span>
+                <strong>Device Privacy Note:</strong> For your convenience, your contact details (full name, phone, email) are autosaved locally in your browser&apos;s localStorage so you don&apos;t have to re-enter them on your next visit. No payment or confidential credentials are ever stored. You can clear your stored details anytime using the link above.
+              </span>
             </div>
           </form>
         )}

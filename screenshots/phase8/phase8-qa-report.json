@@ -1,0 +1,142 @@
+[
+  {
+    "route": "home",
+    "viewport": "mobile-375",
+    "filename": "home-mobile-375.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "home",
+    "viewport": "mobile-390",
+    "filename": "home-mobile-390.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "home",
+    "viewport": "tablet-768",
+    "filename": "home-tablet-768.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "home",
+    "viewport": "desktop-1440",
+    "filename": "home-desktop-1440.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "home",
+    "viewport": "desktop-reduced-motion",
+    "filename": "home-desktop-reduced-motion.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "packages",
+    "viewport": "mobile-375",
+    "filename": "packages-mobile-375.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "packages",
+    "viewport": "mobile-390",
+    "filename": "packages-mobile-390.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "packages",
+    "viewport": "tablet-768",
+    "filename": "packages-tablet-768.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "packages",
+    "viewport": "desktop-1440",
+    "filename": "packages-desktop-1440.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "packages",
+    "viewport": "desktop-reduced-motion",
+    "filename": "packages-desktop-reduced-motion.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "manali-escape",
+    "viewport": "mobile-375",
+    "filename": "manali-escape-mobile-375.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "manali-escape",
+    "viewport": "mobile-390",
+    "filename": "manali-escape-mobile-390.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "manali-escape",
+    "viewport": "tablet-768",
+    "filename": "manali-escape-tablet-768.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "manali-escape",
+    "viewport": "desktop-1440",
+    "filename": "manali-escape-desktop-1440.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "manali-escape",
+    "viewport": "desktop-reduced-motion",
+    "filename": "manali-escape-desktop-reduced-motion.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "group-tours",
+    "viewport": "mobile-375",
+    "filename": "group-tours-mobile-375.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "group-tours",
+    "viewport": "mobile-390",
+    "filename": "group-tours-mobile-390.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "group-tours",
+    "viewport": "tablet-768",
+    "filename": "group-tours-tablet-768.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "group-tours",
+    "viewport": "desktop-1440",
+    "filename": "group-tours-desktop-1440.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  },
+  {
+    "route": "group-tours",
+    "viewport": "desktop-reduced-motion",
+    "filename": "group-tours-desktop-reduced-motion.png",
+    "hasHorizontalOverflow": false,
+    "brokenCount": 0
+  }
+]

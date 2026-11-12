@@ -78,3 +78,4 @@ export const cardVariant: Variants = {
     },
   },
 };
+

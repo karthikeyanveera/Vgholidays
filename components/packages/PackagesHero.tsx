@@ -134,3 +134,4 @@ export default function PackagesHero({ packageCount }: PackagesHeroProps) {
     </section>
   );
 }
+
