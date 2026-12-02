@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Star, X, MessageCircle, Mail, Sparkles, Camera, CheckCircle2, AlertCircle } from "lucide-react";
 import { destinations } from "@/data/destinations";
+import { useAuth } from "@/context/AuthContext";
+import { useSiteConfig } from "@/context/SiteConfigContext";
 
 interface ShareExperienceModalProps {
   isOpen: boolean;
@@ -10,6 +12,8 @@ interface ShareExperienceModalProps {
 }
 
 export default function ShareExperienceModal({ isOpen, onClose }: ShareExperienceModalProps) {
+  const { user, requireAuth, showToast } = useAuth();
+  const { settings, getWhatsAppLink } = useSiteConfig();
   const [name, setName] = useState("");
   const [destination, setDestination] = useState("");
   const [customDestination, setCustomDestination] = useState("");
@@ -20,17 +24,20 @@ export default function ShareExperienceModal({ isOpen, onClose }: ShareExperienc
   const [review, setReview] = useState("");
   const [fileName, setFileName] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (user?.name && !name) {
+      setName(user.name);
+    }
+  }, [user, name]);
 
   if (!isOpen) return null;
 
   const targetDestination = destination === "other" ? customDestination : destination;
-  const businessNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210";
 
-  const handleWhatsAppShare = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !review.trim()) return;
-
-    const message = [
+  const buildReviewMessage = () =>
+    [
       `*TRAVEL EXPERIENCE SUBMISSION - VG HOLIDAYS*`,
       `---------------------------------------`,
       `*Traveller Name:* ${name.trim()}`,
@@ -46,27 +53,81 @@ export default function ShareExperienceModal({ isOpen, onClose }: ShareExperienc
       .filter(Boolean)
       .join("\n");
 
-    const url = `https://wa.me/${businessNumber}?text=${encodeURIComponent(message)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-    setSubmitted(true);
+  const persistExperience = async (message: string) => {
+    try {
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone: user?.phone || undefined,
+          destination: targetDestination || "India Tour",
+          travelDate: `${tripMonth} ${tripYear}`,
+          travellers: "1",
+          source: "SHARE_EXPERIENCE",
+          message,
+        }),
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  };
+
+  const handleWhatsAppShare = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !review.trim()) return;
+
+    requireAuth(
+      {
+        type: "share_experience",
+        label: "submit your travel experience",
+      },
+      async () => {
+        setSaving(true);
+        const message = buildReviewMessage();
+        const ok = await persistExperience(message);
+        setSaving(false);
+        if (ok) {
+          showToast("Experience submitted for editorial review!", "success");
+        }
+        const url = getWhatsAppLink(message);
+        window.open(url, "_blank", "noopener,noreferrer");
+        setSubmitted(true);
+      }
+    );
   };
 
   const handleEmailShare = () => {
     if (!name.trim() || !review.trim()) return;
 
-    const subject = encodeURIComponent(`Traveller Experience: ${name} (${targetDestination || "India"})`);
-    const body = encodeURIComponent(
-      `Name: ${name}\n` +
-      `Destination: ${targetDestination}\n` +
-      `Trip Date: ${tripMonth} ${tripYear}\n` +
-      `Rating: ${rating}/5\n` +
-      (highlight ? `Favourite Highlight: ${highlight}\n` : "") +
-      `Review:\n${review}\n\n` +
-      `Note: Submissions are reviewed by our team before appearing on the site.`
-    );
+    requireAuth(
+      {
+        type: "share_experience",
+        label: "submit your travel experience",
+      },
+      async () => {
+        setSaving(true);
+        await persistExperience(buildReviewMessage());
+        setSaving(false);
 
-    window.location.href = `mailto:info@vgholidays.in?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+        const subject = encodeURIComponent(
+          `Traveller Experience: ${name} (${targetDestination || "India"})`
+        );
+        const body = encodeURIComponent(
+          `Name: ${name}\n` +
+            `Destination: ${targetDestination}\n` +
+            `Trip Date: ${tripMonth} ${tripYear}\n` +
+            `Rating: ${rating}/5\n` +
+            (highlight ? `Favourite Highlight: ${highlight}\n` : "") +
+            `Review:\n${review}\n\n` +
+            `Note: Submissions are reviewed by our team before appearing on the site.`
+        );
+
+        window.location.href = `mailto:${settings.contactEmail}?subject=${subject}&body=${body}`;
+        setSubmitted(true);
+      }
+    );
   };
 
   return (
@@ -307,16 +368,18 @@ export default function ShareExperienceModal({ isOpen, onClose }: ShareExperienc
               <div className="pt-3 border-t border-[#EADFC7] flex flex-col sm:flex-row gap-3">
                 <button
                   type="submit"
-                  className="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+                  disabled={saving}
+                  className="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all disabled:opacity-70"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Send via WhatsApp</span>
+                  <span>{saving ? "Submitting..." : "Send via WhatsApp"}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleEmailShare}
-                  className="py-3 px-4 rounded-xl bg-brand-bg hover:bg-brand-cream border border-[#EADFC7] text-brand-brown font-bold text-sm flex items-center justify-center gap-2 transition-all"
+                  disabled={saving}
+                  className="py-3 px-4 rounded-xl bg-brand-bg hover:bg-brand-cream border border-[#EADFC7] text-brand-brown font-bold text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-70"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Email Review</span>

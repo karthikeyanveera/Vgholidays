@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import { Fraunces, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { TravelProvider } from "@/context/TravelContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { SiteConfigProvider } from "@/context/SiteConfigContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import WishlistDrawer from "@/components/Wishlist";
-import PackageComparisonModal from "@/components/PackageComparison";
-import AnnouncementBar from "@/components/AnnouncementBar";
-import OfflineBanner from "@/components/OfflineBanner";
-import PwaInstallPrompt from "@/components/PwaInstallPrompt";
-import PwaRegister from "@/components/PwaRegister";
+import { LazyLayoutOverlays } from "@/components/LayoutExtras";
+import { getPublishedPackageCards } from "@/lib/packages-db";
+import { getSiteSettings } from "@/lib/site-db";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -25,6 +24,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://vgholidays.in"),
   title: "VG Holidays | Discover Every Shade of India – Premium Tour Packages",
   description:
     "Handcrafted domestic holiday packages across India. Experience Manali snow peaks, serene Kerala houseboats, royal Rajasthan palaces, Kashmir shikaras, and Andaman beaches with VG Holidays.",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     siteName: "VG Holidays",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=80",
+        url: "/images/kashmir-dal-lake.jpg",
         width: 1200,
         height: 630,
         alt: "VG Holidays – Premium Indian Travel",
@@ -64,26 +64,30 @@ export const metadata: Metadata = {
     description:
       "Handcrafted Indian holiday packages. Explore hills, beaches, heritage forts, and tranquil backwaters.",
     images: [
-      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=80",
+      "/images/kashmir-dal-lake.jpg",
     ],
   },
   manifest: "/manifest.json",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [initialPackages, siteSettings] = await Promise.all([
+    getPublishedPackageCards(),
+    getSiteSettings(),
+  ]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
-    name: "VG Holidays",
-    image: "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=80",
+    name: siteSettings.businessName || "VG Holidays",
+    image: siteSettings.homepageConfig.heroImage || "/images/kashmir-dal-lake.jpg",
     description:
       "Premium Indian travel agency providing handcrafted domestic holiday packages, personalized itineraries, verified stays, and private transportation across India.",
     url: "https://vgholidays.in",
-    telephone: "+91-9876543210",
+    telephone: `+${siteSettings.whatsappNumber}`,
     priceRange: "₹₹ - ₹₹₹",
     address: {
       "@type": "PostalAddress",
@@ -124,18 +128,17 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-brand-bg text-brand-brown selection:bg-brand-yellow selection:text-brand-brown">
-        <TravelProvider>
-          <OfflineBanner />
-          <AnnouncementBar />
-          <Navbar />
-          <main className="min-h-screen">{children}</main>
-          <Footer />
-          <WhatsAppButton />
-          <WishlistDrawer />
-          <PackageComparisonModal />
-          <PwaInstallPrompt />
-          <PwaRegister />
-        </TravelProvider>
+        <SiteConfigProvider initialSettings={siteSettings}>
+          <AuthProvider>
+            <TravelProvider initialPackages={initialPackages}>
+              <Navbar />
+              <main className="min-h-screen">{children}</main>
+              <Footer />
+              <WhatsAppButton />
+              <LazyLayoutOverlays />
+            </TravelProvider>
+          </AuthProvider>
+        </SiteConfigProvider>
       </body>
     </html>
   );

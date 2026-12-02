@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { HowToReach } from "@/data/types";
 import { Plane, Train, Car, Info, MapPin } from "lucide-react";
@@ -13,7 +11,6 @@ interface HowToReachBlockProps {
 export default function HowToReachBlock({
   destinationName,
   howToReach,
-  variant = "full",
 }: HowToReachBlockProps) {
   if (!howToReach) return null;
 

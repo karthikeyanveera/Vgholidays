@@ -3,19 +3,21 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Compass,
   Phone,
   Mail,
   MapPin,
   MessageCircle,
   Instagram,
   Facebook,
-  ArrowUpRight,
-  Sparkles,
+  Youtube,
 } from "lucide-react";
+import { useSiteConfig } from "@/context/SiteConfigContext";
 
 export default function Footer() {
+  const { settings, getWhatsAppLink } = useSiteConfig();
   const currentYear = new Date().getFullYear();
+  const telDigits = settings.whatsappNumber.replace(/\D/g, "");
+  const telHref = `tel:+${telDigits}`;
 
   return (
     <footer className="bg-[#1C170A] text-white pt-16 sm:pt-20 pb-12 border-t border-brand-yellow/30">
@@ -39,30 +41,45 @@ export default function Footer() {
             </Link>
 
             <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-light">
-              Premium Indian travel agency curating bespoke domestic journeys, handpicked boutique stays, and authentic cultural explorations across India.
+              {settings.footerDescription}
             </p>
 
             <div className="flex items-center gap-3 pt-2">
+              {settings.instagramUrl && (
+                <a
+                  href={settings.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-yellow hover:text-brand-brown text-white flex items-center justify-center transition-colors"
+                  aria-label="Instagram"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+              )}
+              {settings.facebookUrl && (
+                <a
+                  href={settings.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-yellow hover:text-brand-brown text-white flex items-center justify-center transition-colors"
+                  aria-label="Facebook"
+                >
+                  <Facebook className="w-4 h-4" />
+                </a>
+              )}
+              {settings.youtubeUrl && (
+                <a
+                  href={settings.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-yellow hover:text-brand-brown text-white flex items-center justify-center transition-colors"
+                  aria-label="YouTube"
+                >
+                  <Youtube className="w-4 h-4" />
+                </a>
+              )}
               <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-yellow hover:text-brand-brown text-white flex items-center justify-center transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-yellow hover:text-brand-brown text-white flex items-center justify-center transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a
-                href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210"}`}
+                href={getWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-yellow hover:text-brand-brown text-white flex items-center justify-center transition-colors"
@@ -119,37 +136,37 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-white/75">
               <li>
-                <Link href="/packages/manali-escape" className="hover:text-brand-yellow transition-colors flex items-center justify-between">
+                <Link href="/packages/manali-escape" prefetch={false} className="hover:text-brand-yellow transition-colors flex items-center justify-between">
                   <span>Manali Snow & Valleys</span>
                   <span className="text-[10px] text-white/40">Himachal</span>
                 </Link>
               </li>
               <li>
-                <Link href="/packages/kashmir-valley-tour" className="hover:text-brand-yellow transition-colors flex items-center justify-between">
+                <Link href="/packages/kashmir-valley-tour" prefetch={false} className="hover:text-brand-yellow transition-colors flex items-center justify-between">
                   <span>Kashmir Dal Lake & Gulmarg</span>
                   <span className="text-[10px] text-white/40">Kashmir</span>
                 </Link>
               </li>
               <li>
-                <Link href="/packages/kerala-backwater-experience" className="hover:text-brand-yellow transition-colors flex items-center justify-between">
+                <Link href="/packages/kerala-backwater-experience" prefetch={false} className="hover:text-brand-yellow transition-colors flex items-center justify-between">
                   <span>Kerala Houseboats & Munnar</span>
                   <span className="text-[10px] text-white/40">Kerala</span>
                 </Link>
               </li>
               <li>
-                <Link href="/packages/jaipur-heritage-tour" className="hover:text-brand-yellow transition-colors flex items-center justify-between">
+                <Link href="/packages/jaipur-heritage-tour" prefetch={false} className="hover:text-brand-yellow transition-colors flex items-center justify-between">
                   <span>Jaipur Royal Heritage</span>
                   <span className="text-[10px] text-white/40">Rajasthan</span>
                 </Link>
               </li>
               <li>
-                <Link href="/packages/andaman-island-escape" className="hover:text-brand-yellow transition-colors flex items-center justify-between">
+                <Link href="/packages/andaman-island-escape" prefetch={false} className="hover:text-brand-yellow transition-colors flex items-center justify-between">
                   <span>Andaman Radhanagar Beach</span>
                   <span className="text-[10px] text-white/40">Islands</span>
                 </Link>
               </li>
               <li>
-                <Link href="/packages/ladakh-adventure" className="hover:text-brand-yellow transition-colors flex items-center justify-between">
+                <Link href="/packages/ladakh-adventure" prefetch={false} className="hover:text-brand-yellow transition-colors flex items-center justify-between">
                   <span>Ladakh & Pangong Tso</span>
                   <span className="text-[10px] text-white/40">Ladakh</span>
                 </Link>
@@ -165,23 +182,26 @@ export default function Footer() {
             <div className="space-y-3 text-xs sm:text-sm text-white/80">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-brand-yellow shrink-0 mt-0.5" />
-                <span>VG Holidays Suite 402, Tourism Plaza, New Delhi, India 110001</span>
+                <span>{settings.address}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-brand-yellow shrink-0" />
-                <a href="tel:+919876543210" className="hover:text-brand-yellow">
-                  +91 98765 43210
+                <a href={telHref} className="hover:text-brand-yellow">
+                  {settings.phoneDisplay}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-brand-yellow shrink-0" />
-                <a href="mailto:info@vgholidays.in" className="hover:text-brand-yellow">
-                  info@vgholidays.in
+                <a
+                  href={`mailto:${settings.contactEmail}`}
+                  className="hover:text-brand-yellow"
+                >
+                  {settings.contactEmail}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Mon – Sat: 9:00 AM – 8:00 PM IST</span>
+                <span>{settings.workingHours}</span>
               </div>
             </div>
           </div>
@@ -189,7 +209,7 @@ export default function Footer() {
 
         {/* Bottom Copyright & Legal */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
-          <p>© {currentYear} VG Holidays. All rights reserved. Domestic Tour Specialist.</p>
+          <p>© {currentYear} {settings.copyrightText}</p>
           <div className="flex items-center gap-6">
             <Link href="/about" className="hover:text-white transition-colors">
               About

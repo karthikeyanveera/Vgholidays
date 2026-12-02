@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, HeartHandshake, CheckCircle2, MapPin, ArrowRight } from "lucide-react";
+import { HeartHandshake, CheckCircle2, ArrowRight } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function AboutPage() {
         <div className="lg:col-span-6 relative">
           <div className="relative h-96 sm:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl border border-[#EADFC7]">
             <Image
-              src="https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=80"
+              src="/images/kashmir-dal-lake.jpg"
               alt="Shikara on Dal Lake Kashmir - VG Holidays"
               fill
               priority

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Compass, ArrowLeft, Home, Sparkles } from "lucide-react";
+import { Compass, Home, Sparkles } from "lucide-react";
 
 export default function NotFound() {
   return (

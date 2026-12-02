@@ -3,8 +3,8 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { galleryItems } from "@/data/gallery";
-import { GalleryItem } from "@/data/types";
 import { Camera, X, ChevronLeft, ChevronRight, MapPin, Maximize2 } from "lucide-react";
+import { getBlurDataUrl, getThumbUrl } from "@/lib/image-blur";
 
 const categories = ["All", "Mountains", "Beaches", "Heritage", "Backwaters", "Wildlife", "Culture"];
 
@@ -103,10 +103,12 @@ export default function TravelGallery() {
               className={`group relative ${heightClass} rounded-3xl overflow-hidden cursor-pointer shadow-card hover:shadow-card-hover transition-all duration-500 border border-[#EADFC7] bg-brand-dark`}
             >
               <Image
-                src={item.image}
+                src={getThumbUrl(item.image)}
                 alt={item.title}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                placeholder="blur"
+                blurDataURL={getBlurDataUrl(item.image)}
                 className="object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/85 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
@@ -182,8 +184,9 @@ export default function TravelGallery() {
                 src={filteredItems[lightboxIndex].image}
                 alt={filteredItems[lightboxIndex].title}
                 fill
-                priority
                 sizes="100vw"
+                placeholder="blur"
+                blurDataURL={getBlurDataUrl(filteredItems[lightboxIndex].image)}
                 className="object-contain"
               />
             </div>

@@ -3,18 +3,24 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { TourPackage } from "@/data/types";
+import { useRouter } from "next/navigation";
+import type { TourPackage } from "@/data/types";
+import type { PackageCardData } from "@/lib/packages-db";
 import { Heart, Scale, Clock, ArrowUpRight, MapPin, Check, Sparkles } from "lucide-react";
 import { useTravel } from "@/context/TravelContext";
+import { useAuth } from "@/context/AuthContext";
 import PreferenceTagBadge from "@/components/PreferenceTagBadge";
+import { getBlurDataUrl, getThumbUrl } from "@/lib/image-blur";
 
 interface PackageCardProps {
-  pkg: TourPackage;
+  pkg: PackageCardData | TourPackage;
   index?: number;
   featured?: boolean;
 }
 
-export default function PackageCard({ pkg, index = 0, featured = false }: PackageCardProps) {
+export default function PackageCard({ pkg, featured = false }: PackageCardProps) {
+  const router = useRouter();
+  const { user, requireAuth } = useAuth();
   const { wishlist, toggleWishlist, compareList, toggleCompare } = useTravel();
   const [isHeartPopping, setIsHeartPopping] = useState(false);
   const [isComparePopping, setIsComparePopping] = useState(false);
@@ -25,17 +31,37 @@ export default function PackageCard({ pkg, index = 0, featured = false }: Packag
   const handleWishlist = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsHeartPopping(true);
-    toggleWishlist(pkg.id);
-    setTimeout(() => setIsHeartPopping(false), 400);
+    requireAuth(
+      {
+        type: "wishlist",
+        label: "save packages to your wishlist",
+        packageId: pkg.id,
+        slug: pkg.slug,
+      },
+      () => {
+        setIsHeartPopping(true);
+        toggleWishlist(pkg.id);
+        setTimeout(() => setIsHeartPopping(false), 400);
+      }
+    );
   };
 
   const handleCompare = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsComparePopping(true);
-    toggleCompare(pkg.id);
-    setTimeout(() => setIsComparePopping(false), 400);
+    requireAuth(
+      {
+        type: "compare",
+        label: "compare tour packages",
+        packageId: pkg.id,
+        slug: pkg.slug,
+      },
+      () => {
+        setIsComparePopping(true);
+        toggleCompare(pkg.id);
+        setTimeout(() => setIsComparePopping(false), 400);
+      }
+    );
   };
 
   return (
@@ -53,10 +79,12 @@ export default function PackageCard({ pkg, index = 0, featured = false }: Packag
       {/* Image Container */}
       <div className={`relative w-full overflow-hidden bg-brand-dark ${featured ? "h-72 sm:h-80 lg:h-96" : "h-64 sm:h-72"}`}>
         <Image
-          src={pkg.image}
+          src={getThumbUrl(pkg.image)}
           alt={`${pkg.title} - ${pkg.destinationName}`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          placeholder="blur"
+          blurDataURL={getBlurDataUrl(pkg.image)}
           className="object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
         />
 
@@ -191,6 +219,13 @@ export default function PackageCard({ pkg, index = 0, featured = false }: Packag
 
           <Link
             href={`/packages/${pkg.slug}`}
+            prefetch={Boolean(user)}
+            onMouseEnter={() => {
+              if (user) router.prefetch(`/packages/${pkg.slug}`);
+            }}
+            onTouchStart={() => {
+              if (user) router.prefetch(`/packages/${pkg.slug}`);
+            }}
             className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-[#2B2410] text-[#F5B700] hover:bg-[#F5B700] hover:text-[#2B2410] text-xs font-bold transition-all duration-200 shadow-sm hover:shadow-md shrink-0 active:scale-95 group/btn"
           >
             <span>View Details</span>

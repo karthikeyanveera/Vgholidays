@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { DestinationStory } from "@/data/stories";
-import { X, ChevronLeft, ChevronRight, MapPin, ArrowRight, Play, Pause } from "lucide-react";
+import { X, MapPin, ArrowRight, Pause } from "lucide-react";
 
 interface StoryViewerProps {
   stories: DestinationStory[];

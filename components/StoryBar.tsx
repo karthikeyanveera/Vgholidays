@@ -1,10 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { destinationStories } from "@/data/stories";
-import StoryViewer from "@/components/StoryViewer";
-import { Sparkles, Camera } from "lucide-react";
+import { Camera } from "lucide-react";
+import { getBlurDataUrl, getThumbUrl } from "@/lib/image-blur";
+
+const StoryViewer = dynamic(() => import("@/components/StoryViewer"), {
+  ssr: false,
+});
 
 export default function StoryBar() {
   const [activeStoryIndex, setActiveStoryIndex] = useState<number | null>(null);
@@ -39,10 +44,12 @@ export default function StoryBar() {
               <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-[#F5B700] via-[#FFE28A] to-[#2B2410] group-hover:scale-105 group-hover:p-1 transition-all duration-300 shadow-md">
                 <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-white bg-brand-dark">
                   <Image
-                    src={story.avatar}
+                    src={getThumbUrl(story.avatar)}
                     alt={story.destinationName}
                     fill
                     sizes="80px"
+                    placeholder="blur"
+                    blurDataURL={getBlurDataUrl(story.avatar)}
                     className="object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                 </div>

@@ -256,3 +256,4 @@ run().catch((e) => {
   console.error('Fatal error during capture:', e);
   process.exit(1);
 });
+

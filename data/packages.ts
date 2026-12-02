@@ -19,11 +19,11 @@ export const packages: TourPackage[] = [
     overview:
       "A quintessential Himalayan getaway crafted for mountain lovers. From navigating the high-altitude engineering marvel of Atal Tunnel to soaking in panoramic snowscapes at Rohtang Pass, enjoying thrilling paragliding flights over Solang Valley, and exploring rustic wooden temples and vibrant riverside cafes in Old Manali.",
     image:
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1605649487212-47bdab064df7.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1593181629936-11c609b8db9b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1586375300773-8384e3e4916f?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1605649487212-47bdab064df7.webp",
+      "/images/photo-1593181629936-11c609b8db9b.webp",
+      "/images/photo-1586375300773-8384e3e4916f.webp",
     ],
     theme: "Hills",
     travelType: ["Family", "Couple", "Friends", "Honeymoon"],
@@ -129,11 +129,11 @@ export const packages: TourPackage[] = [
     overview:
       "Immerse yourself in God's Own Country. This handcrafted route blends the crisp mountain air of Munnar's rolling tea carpets with the languid charm of an overnight stay on a traditional thatched-roof Kettuvallam houseboat traversing the shimmering backwaters of Alleppey.",
     image:
-      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1602216056096-3b40cc0c9944.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1602216056096-3b40cc0c9944.webp",
+      "/images/photo-1593693397690-362cb9666fc2.webp",
+      "/images/photo-1506461883276-594a12b11cf3.webp",
     ],
     theme: "Honeymoon",
     travelType: ["Couple", "Family", "Honeymoon", "Solo"],
@@ -253,11 +253,11 @@ export const packages: TourPackage[] = [
     overview:
       "An enchanting short break into Rajasthan's rich royal legacy. Marvel at the intricate pink sandstone lattice of Hawa Mahal, witness astronomical wonders at UNESCO Jantar Mantar, wander Amer Fort's Sheesh Mahal mirrors, and indulge in traditional Rajasthani cuisine.",
     image:
-      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1477587458883-47145ed94245.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1617854818583-09e7f077a156?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1477587458883-47145ed94245.webp",
+      "/images/photo-1599661046289-e31897846e41.webp",
+      "/images/photo-1617854818583-09e7f077a156.webp",
     ],
     theme: "Heritage",
     travelType: ["Family", "Couple", "Friends", "Solo"],
@@ -345,11 +345,11 @@ export const packages: TourPackage[] = [
     overview:
       "The ultimate coastal escape balancing beach relaxation with Portuguese colonial culture. Unwind on golden palm-fringed sands, experience thrilling water sports, wander the cobblestone lanes of pastel-hued Fontainhas, and dine under fairy lights at beachside shacks.",
     image:
-      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1512343879784-a960bf40e7f2.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1587922546307-776227941871?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1512343879784-a960bf40e7f2.webp",
+      "/images/photo-1587922546307-776227941871.webp",
+      "/images/photo-1507525428034-b723cf961d3e.webp",
     ],
     theme: "Beaches",
     travelType: ["Friends", "Couple", "Family", "Solo"],
@@ -439,11 +439,11 @@ export const packages: TourPackage[] = [
     overview:
       "Experience why emperors called Kashmir 'Paradise on Earth'. Sleep in a vintage hand-carved cedarwood houseboat on Dal Lake, ride the world's second highest operating cable car in Gulmarg, and stroll along the emerald Lidder River in Pahalgam.",
     image:
-      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=80",
+      "/images/kashmir-dal-lake.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=80",
+      "/images/kashmir-dal-lake.jpg",
+      "/images/photo-1598091383021-15ddea10925d.webp",
+      "/images/photo-1595815771614-ade9d652a65d.webp",
     ],
     theme: "Honeymoon",
     travelType: ["Family", "Couple", "Honeymoon"],
@@ -554,10 +554,10 @@ export const packages: TourPackage[] = [
     overview:
       "Escape to the serene Blue Mountains. Board the heritage steam locomotive UNESCO Toy Train curling around precipitous Nilgiri gorges, walk under eucalyptus canopies, sample homemade chocolates, and admire tea terraces in Coonoor.",
     image:
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1589182373726-e4f658ab50f0.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1589182373726-e4f658ab50f0.webp",
+      "/images/photo-1516483638261-f4dbaf036963.webp",
     ],
     theme: "Family",
     travelType: ["Family", "Couple", "Friends"],
@@ -646,11 +646,11 @@ export const packages: TourPackage[] = [
     overview:
       "The crown jewel of Himalayan expeditions. Traverse stark lunar landscapes, cross the snow-windswept Khardung La pass (17,982 ft), camp beside the surreal shifting hues of Pangong Tso, and discover ancient Buddhist monasteries chanting peace into the crisp mountain air.",
     image:
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1581793745862-99fde7fa73d2.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1581793745862-99fde7fa73d2.webp",
+      "/images/photo-1506197603052-3cc9c3a201bd.webp",
+      "/images/photo-1590766940554-634a7ed41450.webp",
     ],
     theme: "Hills",
     travelType: ["Friends", "Solo", "Couple"],
@@ -767,10 +767,10 @@ export const packages: TourPackage[] = [
     overview:
       "An idyllic tropical archipelago fantasy. Cruise by luxury catamaran across sapphire waters to Havelock Island, sink your toes into Asia's finest white sands at Radhanagar Beach, snorkel among rainbow corals at Elephant Beach, and discover India's freedom struggle at historic Cellular Jail.",
     image:
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1589182373726-e4f658ab50f0.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1589182373726-e4f658ab50f0.webp",
+      "/images/photo-1507525428034-b723cf961d3e.webp",
     ],
     theme: "Beaches",
     travelType: ["Honeymoon", "Family", "Couple", "Friends"],
@@ -855,6 +855,113 @@ export const packages: TourPackage[] = [
         question: "Do Indians need a passport or permit for Andaman?",
         answer:
           "No passport or permit is required for Indian citizens visiting Andaman; any government photo ID (Aadhaar / Voter ID / Driving License) suffices.",
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: "pkg-sabarimala-pilgrimage",
+    slug: "sabarimala-pilgrimage",
+    title: "Sabarimala Pilgrimage Yatra",
+    destinationId: "sabarimala",
+    destinationName: "Sabarimala",
+    state: "Kerala",
+    region: "South India",
+    duration: { days: 4, nights: 3 },
+    price: 10999,
+    originalPrice: 13499,
+    rating: 4.9,
+    reviewCount: 215,
+    shortDescription:
+      "A thoughtfully paced, pure-vegetarian pilgrimage circuit covering Erumely, Pamba River, and Sabarimala Sannidhanam with private transfers from Kochi or Chengannur.",
+    overview:
+      "Designed for devotees and families seeking an organized, calm Sabarimala yatra through the emerald Periyar Tiger Reserve hills. Travel in a private air-conditioned vehicle from Kochi or Chengannur via Erumely to Pamba base, with sattvic pure-vegetarian meals and verified stays. Please note: we assist with itinerary logistics only and do not guarantee temple darshan slots. Darshan booking rules are set by the Travancore Devaswom Board and the Kerala Police and change each season. Please verify with official sources before travel.",
+    image: "/images/sabarimala-forest.jpg",
+    gallery: [
+      "/images/sabarimala-forest.jpg",
+      "/images/sabarimala-pamba.jpg",
+      "/images/sabarimala-nadappanthal.jpg",
+    ],
+    theme: "Heritage",
+    travelType: ["Family", "Solo", "Friends"],
+    accommodation:
+      "Verified pure-veg pilgrim hotels in Erumely / Pathanamthitta and clean rest accommodation near Pamba base",
+    transportation:
+      "Private sanitized AC sedan / SUV from Kochi Airport or Chengannur Railway Station (with Nilakkal–Pamba KSRTC shuttle guidance)",
+    meals:
+      "Daily Pure Vegetarian & Sattvic meals (no-onion / no-garlic option available on prior request)",
+    itinerary: [
+      {
+        day: 1,
+        title: "Arrival at Kochi / Chengannur & Drive to Erumely",
+        description:
+          "Meet your VG Holidays driver at Cochin International Airport (COK) or Chengannur Railway Station (CNGR). Scenic drive through Kerala's rubber plantations to Erumely. Evening rest and sattvic vegetarian dinner.",
+        meals: "Pure Veg Dinner Included",
+        hotel: "Verified Pure-Veg Pilgrim Stay, Erumely / Pathanamthitta",
+      },
+      {
+        day: 2,
+        title: "Erumely Temple Visit, Pamba Snanam & Sannidhanam Ascent",
+        description:
+          "Early morning darshan at Erumely Sree Dharma Sastha Temple & Vavar Mosque heritage precinct. Drive toward Nilakkal / Pamba base (KSRTC feeder bus applies between Nilakkal and Pamba during peak Mandala-Makaravilakku season). Holy dip in the Pamba River and guided briefing before the forest hill ascent via Swami Ayyappan Road or Neelimala to Sannidhanam.",
+        meals: "Pure Veg Breakfast & Dinner Included",
+        hotel: "Pamba Base / Pilgrim Rest Facility (subject to seasonal TDB regulations)",
+      },
+      {
+        day: 3,
+        title: "Sannidhanam Morning Darshan & Return to Pathanamthitta",
+        description:
+          "Morning temple darshan subject to your valid official Travancore Devaswom Board Virtual Queue slot. Unhurried descent back to Pamba River, reconnect with your private vehicle via Nilakkal, and drive to your Pathanamthitta hotel for restful overnight stay.",
+        meals: "Pure Veg Breakfast & Dinner Included",
+        hotel: "Verified Family Hotel, Pathanamthitta",
+      },
+      {
+        day: 4,
+        title: "Aranmula Temple Stop & Departure",
+        description:
+          "After sattvic breakfast, optional peaceful stop at the historic Aranmula Parthasarathy Temple by the Pamba River before drop-off at Chengannur Railway Station or Cochin Airport.",
+        meals: "Pure Veg Breakfast Included",
+      },
+    ],
+    inclusions: [
+      "3 Nights accommodation in verified pilgrim-friendly pure-veg hotels",
+      "Daily sattvic pure vegetarian breakfast & dinner",
+      "Private sanitized AC vehicle from Kochi / Chengannur to Nilakkal / Pamba drop point",
+      "Driver allowances, tolls, green tax, and interstate/local parking charges",
+      "24/7 WhatsApp yatra coordinator support for transit & packing guidance",
+    ],
+    exclusions: [
+      "Flight or train tickets to Kochi / Trivandrum / Chengannur",
+      "Official Travancore Devaswom Board Virtual Queue darshan slot booking or temple offerings (pilgrims must book on official TDB portal)",
+      "Nilakkal–Pamba KSRTC shuttle tickets (seasonal) and optional Doli / porter charges",
+      "Lunches, personal expenses, and GST (5%) as applicable",
+    ],
+    activities: [
+      "Pamba River holy snanam",
+      "Periyar forest hill trek to Sannidhanam",
+      "Erumely Dharma Sastha heritage visit",
+      "Aranmula riverside temple stop",
+    ],
+    bestTimeToVisit:
+      "Mandala-Makaravilakku season (Mid-November to Mid-January) and monthly Masapooja openings (first 5 days of each Malayalam month)",
+    preferenceTags: ["Pure Veg friendly", "Senior-citizen friendly"],
+    unverifiedTags: ["Jain food available"],
+    fitnessLevel: "Moderate fitness",
+    faqs: [
+      {
+        question: "Is Sabarimala temple darshan guaranteed with this package?",
+        answer:
+          "No. We do not promise or sell guaranteed darshan. Darshan booking rules are set by the Travancore Devaswom Board and the Kerala Police and change each season. Please verify with official sources before travel and secure your Virtual Queue pass directly on the official TDB portal.",
+      },
+      {
+        question: "Can senior citizens join this yatra comfortably?",
+        answer:
+          "Yes, our road transfers and Erumely/Pathanamthitta stays are paced gently for senior citizens. Note that the ~4.5 km steep hill path from Pamba to Sannidhanam requires moderate walking stamina; authorized doli (palanquin) services are regulated locally at Pamba.",
+      },
+      {
+        question: "Are onion-free / garlic-free sattvic vegetarian meals provided?",
+        answer:
+          "Yes, all included hotel meals are 100% pure vegetarian, and sattvic no-onion/no-garlic meals can be arranged when requested at the time of enquiry.",
       },
     ],
     featured: true,

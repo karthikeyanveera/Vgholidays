@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { getBlurDataUrl, getThumbUrl } from "@/lib/image-blur";
 
 interface StorySlide {
   id: string;
@@ -26,7 +27,7 @@ const storytellingDestinations: StorySlide[] = [
     description:
       "Drift silently in a Shikara under the golden light of sunset, where snow-dusted mountains embrace mirrored waters.",
     image:
-      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1600&q=85",
+      "/images/kashmir-dal-lake.jpg",
     packageSlug: "kashmir-valley-tour",
   },
   {
@@ -38,7 +39,7 @@ const storytellingDestinations: StorySlide[] = [
     description:
       "Cross the highest motorable road at Khardung La and behold Pangong's indigo waters nestled under endless azure skies.",
     image:
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=85",
+      "/images/photo-1581793745862-99fde7fa73d2.webp",
     packageSlug: "ladakh-adventure",
   },
   {
@@ -50,7 +51,7 @@ const storytellingDestinations: StorySlide[] = [
     description:
       "Wake to gentle birdsong on a wooden houseboat as morning mist rolls over tranquil lagoons and swaying coconut groves.",
     image:
-      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1600&q=85",
+      "/images/photo-1602216056096-3b40cc0c9944.webp",
     packageSlug: "kerala-backwater-experience",
   },
   {
@@ -62,7 +63,7 @@ const storytellingDestinations: StorySlide[] = [
     description:
       "Wander ancient pink sandstone ramparts and marvel at the 953 honeycomb windows of Hawa Mahal whispering tales of valour.",
     image:
-      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1600&q=85",
+      "/images/photo-1477587458883-47145ed94245.webp",
     packageSlug: "jaipur-heritage-tour",
   },
   {
@@ -74,7 +75,7 @@ const storytellingDestinations: StorySlide[] = [
     description:
       "Sip coconut water under swaying palm canopies, explore pastel Portuguese villas, and chase sunsets along golden shores.",
     image:
-      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&q=85",
+      "/images/photo-1512343879784-a960bf40e7f2.webp",
     packageSlug: "goa-beach-holiday",
   },
   {
@@ -86,7 +87,7 @@ const storytellingDestinations: StorySlide[] = [
     description:
       "Trek through ancient rainforests to double-decker living root bridges and glide on crystal-clear waters in Dawki.",
     image:
-      "https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=1600&q=85",
+      "/images/photo-1596401057633-54a8fe8ef647.webp",
     packageSlug: "manali-escape", // or fallback package
   },
 ];
@@ -164,10 +165,12 @@ export default function HorizontalDestinations() {
             {/* Story Image Container */}
             <div className="relative h-[400px] sm:h-[460px] w-full overflow-hidden">
               <Image
-                src={dest.image}
+                src={getThumbUrl(dest.image)}
                 alt={dest.name}
                 fill
                 sizes="(max-width: 640px) 85vw, 540px"
+                placeholder="blur"
+                blurDataURL={getBlurDataUrl(dest.image)}
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent" />
@@ -202,6 +205,7 @@ export default function HorizontalDestinations() {
                   <span className="text-xs text-white/60">Signature VG Tour</span>
                   <Link
                     href={`/packages/${dest.packageSlug}`}
+                    prefetch={false}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-yellow text-brand-brown text-xs font-bold hover:bg-white transition-colors"
                   >
                     <span>View Itinerary</span>

@@ -2,53 +2,85 @@ import React from "react";
 import Hero from "@/components/Hero";
 import StoryBar from "@/components/StoryBar";
 import DestinationMarquee from "@/components/DestinationMarquee";
-import DestinationExplorer from "@/components/DestinationExplorer";
-import HorizontalDestinations from "@/components/HorizontalDestinations";
 import TripFinder from "@/components/TripFinder";
 import PopularPackages from "@/components/PopularPackages";
 import SeasonalSpotlight from "@/components/SeasonalSpotlight";
 import HolidayThemes from "@/components/HolidayThemes";
 import SpecialOffers from "@/components/SpecialOffers";
-import TravelGallery from "@/components/TravelGallery";
-import IndiaMap from "@/components/IndiaMap";
+import {
+  LazyDestinationExplorer,
+  LazyHorizontalDestinations,
+  LazyTravelGallery,
+  LazyIndiaMap,
+  LazyTestimonials,
+  LazyEnquiryForm,
+  LazyFAQ,
+} from "@/components/HomeLazySections";
 import WhyChooseUs from "@/components/WhyChooseUs";
-import Testimonials from "@/components/Testimonials";
 import About from "@/components/About";
-import EnquiryForm from "@/components/EnquiryForm";
-import FAQ from "@/components/FAQ";
+import {
+  getDestinationPackageSlugMap,
+  getPopularPackageCards,
+  getPublishedPackageCards,
+} from "@/lib/packages-db";
+import { getSiteSettings } from "@/lib/site-db";
 
-export default function HomePage() {
+export const revalidate = 3600;
+
+export default async function HomePage() {
+  const [popularPackages, allPackages, destinationPackageSlugs, siteSettings] =
+    await Promise.all([
+      getPopularPackageCards(),
+      getPublishedPackageCards(),
+      getDestinationPackageSlugMap(),
+      getSiteSettings(),
+    ]);
+
+  const hp = siteSettings.homepageConfig;
+
   return (
     <div className="flex flex-col w-full overflow-hidden">
       {/* 1. Cinematic Hero Section */}
-      <Hero />
+      <Hero
+        heroPill={hp.heroPill}
+        heroTitle={hp.heroTitle}
+        heroSubtitle={hp.heroSubtitle}
+        heroImage={hp.heroImage}
+        heroCtaPrimaryLabel={hp.heroCtaPrimaryLabel}
+        heroCtaPrimaryHref={hp.heroCtaPrimaryHref}
+        heroCtaSecondaryLabel={hp.heroCtaSecondaryLabel}
+        banners={hp.banners}
+      />
 
       {/* Stories Bar (Instagram-style Destination Stories) */}
       <StoryBar />
 
-      {/* 2. Destination Marquee */}
-      <DestinationMarquee />
+      {/* 2. Destination Marquee (DB-linked packages & destinations) */}
+      <DestinationMarquee
+        destinationPackageSlugs={destinationPackageSlugs}
+        items={hp.marqueeDestinations}
+      />
 
       {/* 3. Interactive Destination Explorer */}
-      <DestinationExplorer />
+      <LazyDestinationExplorer />
 
       <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
 
       {/* 4. Advanced Scroll-based Destination Storytelling */}
-      <HorizontalDestinations />
+      <LazyHorizontalDestinations />
 
       {/* 5. Smart Trip Finder Tool */}
-      <TripFinder />
+      <TripFinder packages={allPackages} />
 
       <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
 
       {/* Seasonal Spotlight: Best in this season */}
-      <SeasonalSpotlight />
+      <SeasonalSpotlight packages={allPackages} />
 
       <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
 
-      {/* 6. Popular Tour Packages */}
-      <PopularPackages />
+      {/* 6. Popular Tour Packages (DB-ordered) */}
+      <PopularPackages packages={popularPackages} />
 
       <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
 
@@ -63,10 +95,10 @@ export default function HomePage() {
       <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
 
       {/* 9. Travel Inspiration Gallery */}
-      <TravelGallery />
+      <LazyTravelGallery />
 
       {/* 10. Interactive India Map */}
-      <IndiaMap />
+      <LazyIndiaMap />
 
       {/* 11. Why Choose VG Holidays */}
       <WhyChooseUs />
@@ -74,7 +106,7 @@ export default function HomePage() {
       <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
 
       {/* 12. Customer Testimonials */}
-      <Testimonials />
+      <LazyTestimonials />
 
       <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
 
@@ -82,12 +114,12 @@ export default function HomePage() {
       <About />
 
       {/* 14. Interactive Enquiry Form */}
-      <EnquiryForm />
+      <LazyEnquiryForm />
 
       <div className="editorial-divider max-w-6xl mx-auto w-full px-4" />
 
       {/* 15. FAQ Section */}
-      <FAQ />
+      <LazyFAQ />
     </div>
   );
 }

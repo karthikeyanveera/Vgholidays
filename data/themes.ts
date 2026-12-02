@@ -6,7 +6,7 @@ export const themes: ThemeCategory[] = [
     name: "Hills",
     slug: "hills",
     image:
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1605649487212-47bdab064df7.webp",
     tagline: "Serenity Above the Clouds",
     description:
       "Crisp Himalayan air, snow-clad mountain passes, pine forest trails, and tranquil high-altitude retreats.",
@@ -18,7 +18,7 @@ export const themes: ThemeCategory[] = [
     name: "Beaches",
     slug: "beaches",
     image:
-      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1512343879784-a960bf40e7f2.webp",
     tagline: "Sun-Drenched Tropical Horizons",
     description:
       "Turquoise lagoons, swaying coconut palms, dramatic sea cliffs, and golden sands along India's coastline.",
@@ -30,7 +30,7 @@ export const themes: ThemeCategory[] = [
     name: "Heritage",
     slug: "heritage",
     image:
-      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1477587458883-47145ed94245.webp",
     tagline: "Echoes of Royal Dynasties",
     description:
       "Towering sandstone forts, intricately carved temple sanctums, UNESCO monuments, and living royal palaces.",
@@ -42,7 +42,7 @@ export const themes: ThemeCategory[] = [
     name: "Wildlife",
     slug: "wildlife",
     image:
-      "https://images.unsplash.com/photo-1575550959106-5a7defe28b56?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1575550959106-5a7defe28b56.webp",
     tagline: "Untamed Jungles & Royal Tigers",
     description:
       "Thrilling jungle jeep safaris, one-horned rhinoceros floodplains, dense teak forests, and exotic bird sanctuaries.",
@@ -54,7 +54,7 @@ export const themes: ThemeCategory[] = [
     name: "Honeymoon",
     slug: "honeymoon",
     image:
-      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=80",
+      "/images/kashmir-dal-lake.jpg",
     tagline: "Romantic Escapes & Private Moments",
     description:
       "Private backwater houseboats, candlelit mountain balconies, serene beaches, and romantic stays curated for two.",
@@ -66,7 +66,7 @@ export const themes: ThemeCategory[] = [
     name: "Family",
     slug: "family",
     image:
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1589182373726-e4f658ab50f0.webp",
     tagline: "Joyful Bonding Across Generations",
     description:
       "Safe, comfortable itineraries with private vehicles, child-friendly resorts, gentle sightseeing, and shared laughter.",

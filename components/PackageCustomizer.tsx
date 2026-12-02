@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { TourPackage } from "@/data/types";
+import type { TourPackage } from "@/data/types";
+import type { PackageCardData } from "@/lib/packages-db";
 import { PackageAddon, getAddonsForPackage } from "@/data/addons";
 import {
   Sparkles,
@@ -15,11 +16,14 @@ import {
   Heart,
   Camera,
   Info,
-  ArrowRight,
+  AlertCircle,
 } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { useSiteConfig } from "@/context/SiteConfigContext";
 
 interface PackageCustomizerProps {
-  pkg: TourPackage;
+  pkg: PackageCardData | TourPackage;
+  addons?: PackageAddon[] | null;
 }
 
 export function getAddonIcon(category: string) {
@@ -41,13 +45,36 @@ export function getAddonIcon(category: string) {
   }
 }
 
-export default function PackageCustomizer({ pkg }: PackageCustomizerProps) {
-  const addons = useMemo(() => getAddonsForPackage(pkg.id), [pkg.id]);
+export default function PackageCustomizer({
+  pkg,
+  addons: addonsProp,
+}: PackageCustomizerProps) {
+  const { user, requireAuth, showToast } = useAuth();
+  const { getWhatsAppLink } = useSiteConfig();
+  const addons = useMemo(
+    () =>
+      addonsProp && addonsProp.length > 0
+        ? addonsProp
+        : getAddonsForPackage(pkg.id),
+    [addonsProp, pkg.id]
+  );
   const [selectedAddonIds, setSelectedAddonIds] = useState<string[]>([]);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const toggleAddon = (id: string) => {
-    setSelectedAddonIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    requireAuth(
+      {
+        type: "customizer",
+        label: "customize package add-ons",
+        packageId: pkg.id,
+        slug: pkg.slug,
+      },
+      () => {
+        setSelectedAddonIds((prev) =>
+          prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+        );
+      }
     );
   };
 
@@ -61,12 +88,11 @@ export default function PackageCustomizer({ pkg }: PackageCustomizerProps) {
 
   const liveGrandTotal = pkg.price + addonTotal;
 
-  // WhatsApp message builder
-  const businessNumber =
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210";
-
-  const whatsappMessage = useMemo(() => {
+  const buildWhatsappMessage = (name?: string, phone?: string) => {
     let msg = `Hello VG Holidays!\n\nI have customized a journey plan on your website:\n`;
+    if (name) {
+      msg += `👤 Traveller: ${name}${phone ? ` (+91 ${phone})` : ""}\n`;
+    }
     msg += `📦 Package: ${pkg.title} (${pkg.duration.days}D/${pkg.duration.nights}N)\n`;
     msg += `📍 Destination: ${pkg.destinationName}, ${pkg.state}\n`;
     msg += `💵 Base Package Price: ₹${pkg.price.toLocaleString("en-IN")} per person\n\n`;
@@ -82,10 +108,63 @@ export default function PackageCustomizer({ pkg }: PackageCustomizerProps) {
     }
 
     msg += `\n(Indicative estimate. Please check hotel availability and quote exact final price for our dates.)`;
-    return encodeURIComponent(msg);
-  }, [pkg, selectedAddons, liveGrandTotal]);
+    return msg;
+  };
 
-  const whatsappUrl = `https://wa.me/${businessNumber}?text=${whatsappMessage}`;
+  const handleSendCustomizedPlan = () => {
+    setError(null);
+    requireAuth(
+      {
+        type: "customizer",
+        label: "send your customized plan on WhatsApp",
+        packageId: pkg.id,
+        slug: pkg.slug,
+      },
+      async () => {
+        setSending(true);
+        const msg = buildWhatsappMessage(user?.name, user?.phone);
+        try {
+          const res = await fetch("/api/enquiries", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              packageId: pkg.id,
+              packageSlug: pkg.slug,
+              name: user?.name || "Traveller",
+              phone: user?.phone || undefined,
+              destination: `${pkg.destinationName}, ${pkg.state}`,
+              travellers: "2",
+              source: "CUSTOMIZER",
+              addons: selectedAddons.map((a) => ({
+                id: a.id,
+                name: a.name,
+                price: a.price,
+                unit: a.unit,
+              })),
+              message: msg,
+            }),
+          });
+          const data = (await res.json().catch(() => ({}))) as {
+            error?: string;
+          };
+          if (!res.ok) {
+            setError(
+              data.error || "Could not save your customized plan. Please retry."
+            );
+            showToast(data.error || "Could not save customized plan.", "error");
+            setSending(false);
+            return;
+          }
+          showToast("Customized plan saved! Opening WhatsApp...", "success");
+          window.open(getWhatsAppLink(msg), "_blank", "noopener,noreferrer");
+        } catch {
+          setError("Network error while saving your customized plan.");
+        } finally {
+          setSending(false);
+        }
+      }
+    );
+  };
 
   return (
     <div className="bg-white rounded-3xl border border-[#EADFC7] shadow-sm p-6 sm:p-8 space-y-6">
@@ -205,16 +284,28 @@ export default function PackageCustomizer({ pkg }: PackageCustomizerProps) {
             </div>
           </div>
 
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all active:scale-95 shrink-0"
+          <button
+            type="button"
+            onClick={handleSendCustomizedPlan}
+            disabled={sending}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all active:scale-95 shrink-0 disabled:opacity-70"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Send Customized Plan on WhatsApp</span>
-          </a>
+            <span>
+              {sending ? "Saving Plan..." : "Send Customized Plan on WhatsApp"}
+            </span>
+          </button>
         </div>
+
+        {error && (
+          <div
+            role="alert"
+            className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center gap-2"
+          >
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
 
         {selectedAddons.length > 0 && (
           <div className="pt-3 border-t border-[#EADFC7] text-xs text-[#2B2410] space-y-1">

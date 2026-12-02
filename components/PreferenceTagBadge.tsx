@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { TravellerPreferenceTag, FitnessLevel } from "@/data/types";
 import {
@@ -10,7 +8,6 @@ import {
   Accessibility,
   Footprints,
   Activity,
-  AlertCircle,
   HelpCircle,
 } from "lucide-react";
 

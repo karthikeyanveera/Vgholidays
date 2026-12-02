@@ -3,10 +3,15 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { seasonsData, getCurrentSeason, getPackagesForSeason } from "@/data/seasons";
+import type { PackageCardData } from "@/lib/packages-db";
 import { Sun, CloudRain, Snowflake, Wind, Sparkles, ArrowUpRight, Compass, Calendar } from "lucide-react";
 import PackageCard from "@/components/PackageCard";
 
-export default function SeasonalSpotlight() {
+interface SeasonalSpotlightProps {
+  packages: PackageCardData[];
+}
+
+export default function SeasonalSpotlight({ packages }: SeasonalSpotlightProps) {
   const [selectedSeasonId, setSelectedSeasonId] = useState<string>("winter");
 
   useEffect(() => {
@@ -16,7 +21,7 @@ export default function SeasonalSpotlight() {
 
   const currentSeason =
     seasonsData.find((s) => s.id === selectedSeasonId) || seasonsData[0];
-  const seasonalPackages = getPackagesForSeason(currentSeason.id);
+  const seasonalPackages = getPackagesForSeason(currentSeason.id, packages);
 
   const getSeasonIcon = (id: string) => {
     switch (id) {

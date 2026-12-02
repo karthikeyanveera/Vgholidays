@@ -1,8 +1,18 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { Metadata } from "next";
-import { packages } from "@/data/packages";
-import PackageDetails from "@/components/PackageDetails";
+import type { Metadata } from "next";
+import {
+  getPublishedPackageBySlug,
+  getPublishedPackageSlugs,
+} from "@/lib/packages-db";
+import { destinations } from "@/data/destinations";
+import { travelEssentials } from "@/data/essentials";
+import { getRouteForPackage } from "@/data/routes";
+import { getAddonsForPackage } from "@/data/addons";
+import PackageDetailShell from "@/components/package-detail/PackageDetailShell";
+
+export const revalidate = 3600;
+export const dynamicParams = true;
 
 interface PackagePageProps {
   params: Promise<{
@@ -11,16 +21,15 @@ interface PackagePageProps {
 }
 
 export async function generateStaticParams() {
-  return packages.map((pkg) => ({
-    slug: pkg.slug,
-  }));
+  const slugs = await getPublishedPackageSlugs();
+  return slugs.map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PackagePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const pkg = packages.find((p) => p.slug === slug);
+  const pkg = await getPublishedPackageBySlug(slug);
 
   if (!pkg) {
     return {
@@ -48,12 +57,34 @@ export async function generateMetadata({
 
 export default async function PackageDetailPage({ params }: PackagePageProps) {
   const { slug } = await params;
-  const pkg = packages.find((p) => p.slug === slug);
+  const pkg = await getPublishedPackageBySlug(slug);
 
   if (!pkg) {
     notFound();
   }
 
-  return <PackageDetails pkg={pkg} />;
-}
+  const destinationData =
+    destinations.find(
+      (d) =>
+        d.id === pkg.destinationId ||
+        d.name.toLowerCase() === pkg.destinationName.toLowerCase()
+    ) ?? null;
 
+  const essential = travelEssentials[pkg.destinationId] ?? null;
+  const resolvedRoute =
+    pkg.route ?? getRouteForPackage(pkg.id) ?? getRouteForPackage(pkg.slug) ?? null;
+  const resolvedAddons =
+    pkg.addons && pkg.addons.length > 0
+      ? pkg.addons
+      : getAddonsForPackage(pkg.id);
+
+  return (
+    <PackageDetailShell
+      pkg={pkg}
+      destinationData={destinationData}
+      essential={essential}
+      route={resolvedRoute}
+      addons={resolvedAddons}
+    />
+  );
+}

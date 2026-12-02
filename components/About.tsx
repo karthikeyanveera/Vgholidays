@@ -1,9 +1,8 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, ArrowRight, CheckCircle2, HeartHandshake } from "lucide-react";
+import { ArrowRight, CheckCircle2, HeartHandshake } from "lucide-react";
+import { getBlurDataUrl } from "@/lib/image-blur";
 
 export default function About() {
   return (
@@ -13,10 +12,12 @@ export default function About() {
         <div className="lg:col-span-6 relative">
           <div className="relative h-96 sm:h-[480px] w-full rounded-3xl sm:rounded-[36px] overflow-hidden shadow-2xl border border-[#EADFC7]">
             <Image
-              src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1200&q=80"
+              src="/images/photo-1593693397690-362cb9666fc2.webp"
               alt="Munnar Tea Hills Kerala - VG Holidays"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
+              placeholder="blur"
+              blurDataURL={getBlurDataUrl("/images/photo-1593693397690-362cb9666fc2.webp")}
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />

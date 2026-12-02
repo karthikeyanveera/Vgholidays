@@ -19,11 +19,11 @@ export const destinations: Destination[] = [
       "Jogini Waterfall trek",
     ],
     image:
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1605649487212-47bdab064df7.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1593181629936-11c609b8db9b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1586375300773-8384e3e4916f?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1605649487212-47bdab064df7.webp",
+      "/images/photo-1593181629936-11c609b8db9b.webp",
+      "/images/photo-1586375300773-8384e3e4916f.webp",
     ],
     coordinates: {
       lat: 32.2432,
@@ -72,11 +72,11 @@ export const destinations: Destination[] = [
       "Kashmiri saffron & wazwan culinary tour",
     ],
     image:
-      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=80",
+      "/images/kashmir-dal-lake.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=80",
+      "/images/kashmir-dal-lake.jpg",
+      "/images/photo-1598091383021-15ddea10925d.webp",
+      "/images/photo-1595815771614-ade9d652a65d.webp",
     ],
     coordinates: {
       lat: 34.0837,
@@ -125,11 +125,11 @@ export const destinations: Destination[] = [
       "Thiksey Monastery morning chants",
     ],
     image:
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1581793745862-99fde7fa73d2.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1581793745862-99fde7fa73d2.webp",
+      "/images/photo-1506197603052-3cc9c3a201bd.webp",
+      "/images/photo-1590766940554-634a7ed41450.webp",
     ],
     coordinates: {
       lat: 34.1526,
@@ -178,10 +178,10 @@ export const destinations: Destination[] = [
       "Viceregal Lodge heritage walk",
     ],
     image:
-      "https://images.unsplash.com/photo-1597074866923-dc0589150358?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1597074866923-dc0589150358.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1597074866923-dc0589150358?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1562670652-e5947bddb335?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1597074866923-dc0589150358.webp",
+      "/images/photo-1562670652-e5947bddb335.webp",
     ],
     coordinates: {
       lat: 31.1048,
@@ -230,10 +230,10 @@ export const destinations: Destination[] = [
       "Cliff jumping and riverside camping",
     ],
     image:
-      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1602216056096-3b40cc0c9944.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1602216056096-3b40cc0c9944.webp",
+      "/images/photo-1602216056096-3b40cc0c9944.webp",
     ],
     coordinates: {
       lat: 30.0869,
@@ -284,11 +284,11 @@ export const destinations: Destination[] = [
       "Chokhi Dhani traditional Rajasthani dinner",
     ],
     image:
-      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1477587458883-47145ed94245.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1617854818583-09e7f077a156?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1477587458883-47145ed94245.webp",
+      "/images/photo-1599661046289-e31897846e41.webp",
+      "/images/photo-1617854818583-09e7f077a156.webp",
     ],
     coordinates: {
       lat: 26.9124,
@@ -337,10 +337,10 @@ export const destinations: Destination[] = [
       "Monsoon Palace panoramic viewpoint",
     ],
     image:
-      "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1615836245337-f5b9b2303f10.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1615836245337-f5b9b2303f10.webp",
+      "/images/photo-1615836245337-f5b9b2303f10.webp",
     ],
     coordinates: {
       lat: 24.5854,
@@ -389,10 +389,10 @@ export const destinations: Destination[] = [
       "Patwon Ki Haveli architecture study",
     ],
     image:
-      "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1577717903315-1691ae25ab3f.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1577717903315-1691ae25ab3f.webp",
+      "/images/photo-1589308078059-be1415eab4c3.webp",
     ],
     coordinates: {
       lat: 26.9157,
@@ -441,10 +441,10 @@ export const destinations: Destination[] = [
       "Jaswant Thada marble memorial walk",
     ],
     image:
-      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1582510003544-4d00b7f74220.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1582510003544-4d00b7f74220.webp",
+      "/images/photo-1582510003544-4d00b7f74220.webp",
     ],
     coordinates: {
       lat: 26.2389,
@@ -495,11 +495,11 @@ export const destinations: Destination[] = [
       "Authentic Kerala Ayurvedic rejuvenation massage",
     ],
     image:
-      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1602216056096-3b40cc0c9944.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1602216056096-3b40cc0c9944.webp",
+      "/images/photo-1593693397690-362cb9666fc2.webp",
+      "/images/photo-1506461883276-594a12b11cf3.webp",
     ],
     coordinates: {
       lat: 9.4981,
@@ -548,10 +548,10 @@ export const destinations: Destination[] = [
       "Mattupetty Dam boat safari",
     ],
     image:
-      "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1593693397690-362cb9666fc2.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1593693397690-362cb9666fc2.webp",
+      "/images/photo-1516483638261-f4dbaf036963.webp",
     ],
     coordinates: {
       lat: 10.0889,
@@ -600,10 +600,10 @@ export const destinations: Destination[] = [
       "Pykara Lake boating and waterfalls",
     ],
     image:
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1589182373726-e4f658ab50f0.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1589182373726-e4f658ab50f0.webp",
+      "/images/photo-1516483638261-f4dbaf036963.webp",
     ],
     coordinates: {
       lat: 11.4102,
@@ -652,9 +652,9 @@ export const destinations: Destination[] = [
       "Dubare Elephant Camp interaction",
     ],
     image:
-      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1516483638261-f4dbaf036963.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1516483638261-f4dbaf036963.webp",
     ],
     coordinates: {
       lat: 12.3375,
@@ -703,9 +703,9 @@ export const destinations: Destination[] = [
       "Bouldering & Sanapur Lake exploration",
     ],
     image:
-      "https://images.unsplash.com/photo-1620766182966-c6eb5ed2b788?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1620766182966-c6eb5ed2b788.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1620766182966-c6eb5ed2b788?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1620766182966-c6eb5ed2b788.webp",
     ],
     coordinates: {
       lat: 15.335,
@@ -754,9 +754,9 @@ export const destinations: Destination[] = [
       "Sunset Point photography",
     ],
     image:
-      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1582510003544-4d00b7f74220.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1582510003544-4d00b7f74220.webp",
     ],
     coordinates: {
       lat: 8.0883,
@@ -788,6 +788,59 @@ export const destinations: Destination[] = [
       "sourceNote": "Approximate travel times."
 },
   },
+  {
+    id: "sabarimala",
+    name: "Sabarimala",
+    state: "Kerala",
+    region: "South India",
+    tagline: "Sacred Forest Shrine in the Periyar Western Ghats",
+    description:
+      "Nestled amidst dense emerald rainforests inside the Periyar Tiger Reserve in Pathanamthitta district, Sabarimala is one of India's most revered hill pilgrimages. Accessible from Pamba River via scenic forest trails.",
+    startingPrice: 10999,
+    bestTimeToVisit: "Nov – Jan (Mandala-Makaravilakku) & Monthly Masapooja",
+    popularActivities: [
+      "Pamba River holy dip & Nadappanthal trek",
+      "Erumely temple circuit",
+      "Periyar Western Ghats forest trail",
+      "Aranmula heritage riverside visit",
+    ],
+    image: "/images/sabarimala-forest.jpg",
+    gallery: [
+      "/images/sabarimala-forest.jpg",
+      "/images/sabarimala-pamba.jpg",
+      "/images/sabarimala-nadappanthal.jpg",
+    ],
+    coordinates: {
+      lat: 9.4335,
+      lng: 77.0806,
+      xPercent: 34,
+      yPercent: 90,
+    },
+    highlights: ["Sannidhanam", "Pamba River", "Erumely", "Periyar Forest"],
+    rating: 4.9,
+    reviewCount: 215,
+    howToReach: {
+      airport: {
+        name: "Cochin International Airport (COK) / Trivandrum (TRV)",
+        code: "COK / TRV",
+        distance: "155 km (COK) / 170 km (TRV)",
+        approxTime: "~4.5 to 5 hrs by road",
+      },
+      railway: {
+        name: "Chengannur (CNGR) / Kottayam (KTYM)",
+        code: "CNGR / KTYM",
+        distance: "92 km (CNGR) / 105 km (KTYM)",
+        approxTime: "~2.5 to 3 hrs to Pamba",
+      },
+      road: {
+        route: "Pathanamthitta – Vadasserikkara – Nilakkal – Pamba Ghat Highway",
+        condition: "Paved forest ghat highway; KSRTC shuttle from Nilakkal to Pamba in peak season",
+        approxTime: "~2 hrs from Pathanamthitta",
+      },
+      sourceNote:
+        "Darshan booking rules are set by the Travancore Devaswom Board and the Kerala Police and change each season. Please verify with official sources before travel.",
+    },
+  },
 
   // EAST AND NORTH-EAST
   {
@@ -807,10 +860,10 @@ export const destinations: Destination[] = [
       "Batasia Loop & War Memorial visit",
     ],
     image:
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1544735716-392fe2489ffa.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1544735716-392fe2489ffa.webp",
+      "/images/photo-1544735716-392fe2489ffa.webp",
     ],
     coordinates: {
       lat: 27.041,
@@ -859,10 +912,10 @@ export const destinations: Destination[] = [
       "Asia's cleanest village walk in Mawlynnong",
     ],
     image:
-      "https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1596401057633-54a8fe8ef647.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1596401057633-54a8fe8ef647.webp",
+      "/images/photo-1596401057633-54a8fe8ef647.webp",
     ],
     coordinates: {
       lat: 25.5788,
@@ -911,9 +964,9 @@ export const destinations: Destination[] = [
       "Gangtok Ropeway & MG Marg walk",
     ],
     image:
-      "https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1590766940554-634a7ed41450.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1590766940554-634a7ed41450.webp",
     ],
     coordinates: {
       lat: 27.533,
@@ -962,9 +1015,9 @@ export const destinations: Destination[] = [
       "Assam tea garden visit & Bihu dance evening",
     ],
     image:
-      "https://images.unsplash.com/photo-1575550959106-5a7defe28b56?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1575550959106-5a7defe28b56.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1575550959106-5a7defe28b56?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1575550959106-5a7defe28b56.webp",
     ],
     coordinates: {
       lat: 26.5775,
@@ -1015,11 +1068,11 @@ export const destinations: Destination[] = [
       "Candlelit beach shack dinner with live music",
     ],
     image:
-      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1512343879784-a960bf40e7f2.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1587922546307-776227941871?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1512343879784-a960bf40e7f2.webp",
+      "/images/photo-1587922546307-776227941871.webp",
+      "/images/photo-1507525428034-b723cf961d3e.webp",
     ],
     coordinates: {
       lat: 15.2993,
@@ -1068,10 +1121,10 @@ export const destinations: Destination[] = [
       "Sound & Light show at Cellular Jail Port Blair",
     ],
     image:
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1589182373726-e4f658ab50f0.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1589182373726-e4f658ab50f0.webp",
+      "/images/photo-1507525428034-b723cf961d3e.webp",
     ],
     coordinates: {
       lat: 11.7401,
@@ -1120,9 +1173,9 @@ export const destinations: Destination[] = [
       "Ayurvedic massage and yoga by the ocean",
     ],
     image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1507525428034-b723cf961d3e.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1507525428034-b723cf961d3e.webp",
     ],
     coordinates: {
       lat: 8.7379,
@@ -1171,9 +1224,9 @@ export const destinations: Destination[] = [
       "Glass bottom boat rides and sunset cruises",
     ],
     image:
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1544551763-46a013bb70d5.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
+      "/images/photo-1544551763-46a013bb70d5.webp",
     ],
     coordinates: {
       lat: 10.5667,

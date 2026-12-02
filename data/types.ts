@@ -9,11 +9,14 @@ export type TravelType = "Family" | "Couple" | "Friends" | "Solo" | "Honeymoon";
 
 export type ThemeType =
   | "Hills"
+  | "Hill Station"
+  | "Pilgrimage"
   | "Beaches"
   | "Heritage"
   | "Wildlife"
   | "Honeymoon"
-  | "Family";
+  | "Family"
+  | "Group Tour";
 
 export type TravellerPreferenceTag =
   | "Pure Veg friendly"

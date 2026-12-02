@@ -1,0 +1,326 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum OtpPurpose {
+  SIGNUP
+  RESET
+  ADMIN_LOGIN
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+model User {
+  id               String     @id @default(cuid())
+  phone            String     @unique
+  email            String?    @unique
+  name             String
+  passwordHash     String
+  recoveryCodeHash String?
+  role             UserRole   @default(USER)
+  status         String     @default("ACTIVE")
+  sessionVersion Int        @default(1)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  enquiries      Enquiry[]
+  wishlists      Wishlist[]
+  resetTokens    PasswordResetToken[]
+  adminLogs      AdminActivityLog[]
+
+  @@index([phone])
+  @@index([email])
+}
+
+model OtpCode {
+  id         String     @id @default(cuid())
+  phone      String     @default("")
+  email      String     @default("")
+  codeHash   String
+  purpose    OtpPurpose
+  expiresAt  DateTime
+  attempts   Int        @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime   @default(now())
+
+  @@index([phone, purpose])
+  @@index([phone, purpose, createdAt])
+  @@index([email, purpose, createdAt])
+}
+
+model PasswordResetToken {
+  id         String    @id @default(cuid())
+  userId     String
+  tokenHash  String    @unique
+  scope      String    @default("CUSTOMER") // CUSTOMER | ADMIN
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, scope])
+}
+
+model RateLimit {
+  key         String    @id
+  count       Int       @default(0)
+  windowStart DateTime  @default(now())
+  lockedUntil DateTime?
+  updatedAt   DateTime  @updatedAt
+}
+
+model Destination {
+  id              String       @id @default(cuid())
+  slug            String       @unique
+  name            String
+  state           String
+  region          String
+  description     String
+  bestTimeToVisit String       @default("")
+  startingPrice   Int          @default(0)
+  rating          Float        @default(4.8)
+  image           String
+  highlights      Json         @default("[]")
+  howToReach      Json?
+  isPopular       Boolean      @default(true)
+  popularOrder    Int          @default(0)
+  isPublished     Boolean      @default(true)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  mediaImages     MediaImage[]
+  tours           Tour[]
+
+  @@index([isPublished, popularOrder])
+  @@index([region])
+}
+
+model Package {
+  id                String       @id @default(cuid())
+  slug              String       @unique
+  title             String
+  destination       String
+  destinationId     String       @default("")
+  state             String       @default("")
+  region            String
+  theme             String       @default("Hills")
+  durationDays      Int
+  durationNights    Int
+  price             Int
+  originalPrice     Int?
+  adultPrice        Int?
+  childPrice        Int?
+  groupPrice        Int?
+  specialPrice      Int?
+  specialPriceLabel String?
+  seasonalPrices    Json         @default("[]")
+  rating            Float        @default(4.8)
+  reviewCount       Int          @default(0)
+  summary           String
+  description       String
+  heroImage         String
+  thumbnail         String
+  blurDataUrl       String?
+  images            Json         @default("[]")
+  itinerary         Json         @default("[]")
+  inclusions        Json         @default("[]")
+  exclusions        Json         @default("[]")
+  activities        Json         @default("[]")
+  travelType        Json         @default("[]")
+  accommodation     String
+  transportation    String
+  meals             String       @default("")
+  bestTimeToVisit   String       @default("")
+  preferenceTags    Json         @default("[]")
+  unverifiedTags    Json         @default("[]")
+  fitnessLevel      String       @default("Moderate fitness")
+  faqs              Json         @default("[]")
+  route             Json?
+  addons            Json?
+  isPopular         Boolean      @default(true)
+  popularOrder      Int          @default(0)
+  isPublished       Boolean      @default(true)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  enquiries         Enquiry[]
+  wishlists         Wishlist[]
+  mediaImages       MediaImage[]
+  offers            Offer[]
+
+  @@index([slug])
+  @@index([isPublished, isPopular, popularOrder])
+  @@index([region])
+}
+
+model Tour {
+  id                 String       @id @default(cuid())
+  slug               String       @unique
+  title              String
+  destinationId      String?
+  destinationName    String
+  state              String       @default("")
+  durationDays       Int
+  durationNights     Int
+  price              Int
+  childPrice         Int?
+  groupPrice         Int?
+  summary            String
+  description        String
+  heroImage          String
+  images             Json         @default("[]")
+  itinerary          Json         @default("[]")
+  availabilityStatus String       @default("AVAILABLE") // AVAILABLE | LIMITED | SEASONAL | SOLD_OUT
+  availableDates     Json         @default("[]")
+  maxGroupSize       Int?
+  isFeatured         Boolean      @default(false)
+  isPublished        Boolean      @default(true)
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  destination        Destination? @relation(fields: [destinationId], references: [id], onDelete: SetNull)
+
+  @@index([isPublished, isFeatured])
+}
+
+model Offer {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  title           String
+  badge           String    @default("Special Offer")
+  discountLabel   String
+  discountPercent Int       @default(0)
+  promoCode       String
+  description     String
+  perks           Json      @default("[]")
+  image           String
+  startsAt        DateTime?
+  expiresAt       DateTime?
+  isActive        Boolean   @default(true)
+  packageId       String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  package         Package?  @relation(fields: [packageId], references: [id], onDelete: SetNull)
+
+  @@index([isActive, expiresAt])
+}
+
+model MediaImage {
+  id            String       @id @default(cuid())
+  url           String
+  thumbnailUrl  String
+  publicId      String?
+  title         String       @default("")
+  altText       String       @default("")
+  caption       String       @default("")
+  category      String       @default("GENERAL") // PACKAGE | DESTINATION | BANNER | GALLERY | OFFER | TOUR | GENERAL
+  mimeType      String       @default("image/webp")
+  sizeBytes     Int          @default(0)
+  sortOrder     Int          @default(0)
+  isFeatured    Boolean      @default(false)
+  packageId     String?
+  destinationId String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  package       Package?     @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  destination   Destination? @relation(fields: [destinationId], references: [id], onDelete: SetNull)
+
+  @@index([category, sortOrder])
+  @@index([packageId])
+  @@index([destinationId])
+}
+
+model SiteSettings {
+  id                      String   @id @default("default")
+  whatsappNumber          String   @default("918870382989")
+  defaultEnquiryMessage   String   @default("Hello VG Holidays! I would like help planning a custom India holiday package.")
+  packageEnquiryTemplate  String   @default("Hello, I am interested in the [Package Name] package.\n\nPlease share more details about:\n- Package price\n- Travel dates\n- Availability\n- Inclusions and exclusions")
+  businessName            String   @default("VG Holidays")
+  tagline                 String   @default("Journeys Across India")
+  phoneDisplay            String   @default("+91 88703 82989")
+  contactEmail            String   @default("info@vgholidays.in")
+  address                 String   @default("VG Holidays Suite 402, Tourism Plaza, New Delhi, India 110001")
+  workingHours            String   @default("Mon - Sat: 9:00 AM - 8:00 PM IST")
+  instagramUrl            String   @default("https://instagram.com")
+  facebookUrl             String   @default("https://facebook.com")
+  youtubeUrl              String   @default("")
+  footerDescription       String   @default("Premium Indian travel agency curating bespoke domestic journeys, handpicked boutique stays, and authentic cultural explorations across India.")
+  copyrightText           String   @default("VG Holidays. All rights reserved. Domestic Tour Specialist.")
+  homepageConfig          Json?
+  websiteContent          Json?
+  updatedAt               DateTime @updatedAt
+}
+
+model AdminActivityLog {
+  id         String   @id @default(cuid())
+  adminId    String?
+  adminEmail String
+  action     String
+  entityType String
+  entityId   String?
+  summary    String
+  metadata   Json?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  admin      User?    @relation(fields: [adminId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([action])
+}
+
+model Enquiry {
+  id          String        @id @default(cuid())
+  userId      String
+  packageId   String?
+  name        String
+  phone       String
+  email       String?
+  destination String?
+  travelDate  String?
+  travellers  String
+  travelType  String?
+  budget      String?
+  source      String        @default("GENERAL")
+  addons      Json?
+  message     String
+  status      EnquiryStatus @default(NEW)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  package     Package?      @relation(fields: [packageId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model Wishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  packageId String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  package   Package  @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, packageId])
+  @@index([userId])
+}

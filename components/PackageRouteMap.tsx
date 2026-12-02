@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { PackageRoute, RouteStop } from "@/data/routes";
-import { MapPin, Navigation, Eye, EyeOff, Layers, ExternalLink } from "lucide-react";
+import type * as LeafletNS from "leaflet";
+import "leaflet/dist/leaflet.css";
+import { PackageRoute } from "@/data/routes";
+import { Navigation, Eye, EyeOff, MapPin } from "lucide-react";
 
 interface PackageRouteMapProps {
   route: PackageRoute;
@@ -15,68 +17,75 @@ export default function PackageRouteMap({
   activeDay = 1,
   onSelectStop,
 }: PackageRouteMapProps) {
+  const containerSectionRef = useRef<HTMLDivElement>(null);
   const mapContainerRef = useRef<HTMLDivElement>(null);
-  const mapInstanceRef = useRef<any>(null);
-  const markersRef = useRef<any[]>([]);
-  const polylineRef = useRef<any>(null);
-  const [leafletLoaded, setLeafletLoaded] = useState(false);
+  const mapInstanceRef = useRef<LeafletNS.Map | null>(null);
+  const markersRef = useRef<
+    { day: number; marker: LeafletNS.Marker; lat: number; lng: number }[]
+  >([]);
+
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(true);
+  const activeDayRef = useRef(activeDay);
+  const onSelectStopRef = useRef(onSelectStop);
 
-  // Load Leaflet dynamically in the browser
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    activeDayRef.current = activeDay;
+  }, [activeDay]);
 
-    // Check if Leaflet already loaded
-    if ((window as any).L) {
-      setLeafletLoaded(true);
+  useEffect(() => {
+    onSelectStopRef.current = onSelectStop;
+  }, [onSelectStop]);
+
+  // Defer Leaflet initialization until near viewport or user tap
+  useEffect(() => {
+    if (shouldLoadMap) return;
+    const el = containerSectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShouldLoadMap(true);
       return;
     }
 
-    // Load Leaflet CSS
-    if (!document.getElementById("leaflet-css")) {
-      const link = document.createElement("link");
-      link.id = "leaflet-css";
-      link.rel = "stylesheet";
-      link.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
-      document.head.appendChild(link);
-    }
-
-    // Load Leaflet JS
-    if (!document.getElementById("leaflet-js")) {
-      const script = document.createElement("script");
-      script.id = "leaflet-js";
-      script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-      script.async = true;
-      script.onload = () => {
-        setLeafletLoaded(true);
-      };
-      document.body.appendChild(script);
-    } else {
-      const interval = setInterval(() => {
-        if ((window as any).L) {
-          clearInterval(interval);
-          setLeafletLoaded(true);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShouldLoadMap(true);
+          observer.disconnect();
         }
-      }, 100);
-      return () => clearInterval(interval);
-    }
-  }, []);
+      },
+      { rootMargin: "250px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadMap]);
 
-  // Initialize and update map
+  // Initialize Leaflet map from npm package
   useEffect(() => {
-    if (!leafletLoaded || !mapContainerRef.current) return;
-    const L = (window as any).L;
-    if (!L) return;
+    if (!shouldLoadMap || !mobileExpanded || !mapContainerRef.current) return;
 
-    // Destroy existing instance if any
-    if (mapInstanceRef.current) {
-      try {
-        mapInstanceRef.current.remove();
-      } catch (e) {}
-      mapInstanceRef.current = null;
-    }
+    let cancelled = false;
 
-    try {
+    async function initMap() {
+      const L = (await import("leaflet")).default;
+      if (cancelled || !mapContainerRef.current) return;
+
+      // Self-hosted marker icons (never rely on unpkg)
+      L.Icon.Default.mergeOptions({
+        iconRetinaUrl: "/leaflet/marker-icon-2x.png",
+        iconUrl: "/leaflet/marker-icon.png",
+        shadowUrl: "/leaflet/marker-shadow.png",
+      });
+
+      if (mapInstanceRef.current) {
+        try {
+          mapInstanceRef.current.remove();
+        } catch {
+          // ignore
+        }
+        mapInstanceRef.current = null;
+      }
+
       const map = L.map(mapContainerRef.current, {
         center: route.center,
         zoom: route.defaultZoom,
@@ -85,16 +94,14 @@ export default function PackageRouteMap({
       });
       mapInstanceRef.current = map;
 
-      // OpenStreetMap tile layer
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-        maxZoom: 18,
+      const latLngs: [number, number][] = route.stops.map((s) => [s.lat, s.lng]);
+
+      L.polyline(latLngs, {
+        color: "#F5B700",
+        weight: 7,
+        opacity: 0.5,
       }).addTo(map);
 
-      // Collect lat/lngs for polyline
-      const latLngs = route.stops.map((s) => [s.lat, s.lng]);
-
-      // Add animated / styled polyline connecting stops
       const polyline = L.polyline(latLngs, {
         color: "#2B2410",
         weight: 4,
@@ -103,24 +110,20 @@ export default function PackageRouteMap({
         lineCap: "round",
       }).addTo(map);
 
-      // Accent border line under polyline
-      L.polyline(latLngs, {
-        color: "#F5B700",
-        weight: 7,
-        opacity: 0.5,
-      }).addTo(map);
-
-      polylineRef.current = polyline;
-
-      // Fit bounds with padding
       if (latLngs.length > 1) {
         map.fitBounds(polyline.getBounds().pad(0.12));
       }
 
-      // Add numbered custom markers
+      // Add tile layer after fitBounds so initial zoom tiles aren't requested and aborted
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+        maxZoom: 18,
+      }).addTo(map);
+
       markersRef.current = [];
       route.stops.forEach((stop) => {
-        const isCurrentActive = activeDay === stop.day;
+        const isCurrentActive = activeDayRef.current === stop.day;
 
         const pinHtml = `
           <div class="relative flex items-center justify-center cursor-pointer group" style="width: 36px; height: 36px;">
@@ -157,26 +160,37 @@ export default function PackageRouteMap({
           `);
 
         marker.on("click", () => {
-          if (onSelectStop) onSelectStop(stop.day);
+          if (onSelectStopRef.current) onSelectStopRef.current(stop.day);
         });
 
-        markersRef.current.push({ day: stop.day, marker, lat: stop.lat, lng: stop.lng });
+        markersRef.current.push({
+          day: stop.day,
+          marker,
+          lat: stop.lat,
+          lng: stop.lng,
+        });
       });
-    } catch (err) {
-      console.error("Leaflet map initialization error:", err);
+
+      setMapReady(true);
     }
 
+    initMap().catch((err) => {
+      console.error("Leaflet map initialization error:", err);
+    });
+
     return () => {
+      cancelled = true;
       if (mapInstanceRef.current) {
         try {
           mapInstanceRef.current.remove();
-        } catch (e) {}
+        } catch {
+          // ignore
+        }
         mapInstanceRef.current = null;
       }
     };
-  }, [leafletLoaded, route]);
+  }, [shouldLoadMap, mobileExpanded, route]);
 
-  // Center/highlight active stop when activeDay changes
   useEffect(() => {
     if (!mapInstanceRef.current || !activeDay) return;
     const activeItem = markersRef.current.find((m) => m.day === activeDay);
@@ -190,8 +204,11 @@ export default function PackageRouteMap({
   }, [activeDay]);
 
   return (
-    <div className="bg-white rounded-3xl border border-[#EADFC7] shadow-sm overflow-hidden space-y-0">
-      {/* Map Header with Stop Selector */}
+    <div
+      ref={containerSectionRef}
+      className="bg-white rounded-3xl border border-[#EADFC7] shadow-sm overflow-hidden space-y-0"
+    >
+      {/* Map Header */}
       <div className="p-5 sm:p-6 bg-brand-bg/70 border-b border-[#EADFC7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5B700]/20 text-[#2B2410] text-[11px] font-bold border border-[#F5B700]/40 mb-1.5">
@@ -206,13 +223,16 @@ export default function PackageRouteMap({
           </p>
         </div>
 
-        {/* Mobile Collapse / Expand Button */}
         <button
           type="button"
           onClick={() => setMobileExpanded(!mobileExpanded)}
-          className="sm:hidden self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#EADFC7] text-xs font-bold text-[#2B2410]"
+          className="sm:hidden self-start inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-full bg-white border border-[#EADFC7] text-xs font-bold text-[#2B2410]"
         >
-          {mobileExpanded ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+          {mobileExpanded ? (
+            <EyeOff className="w-3.5 h-3.5" />
+          ) : (
+            <Eye className="w-3.5 h-3.5" />
+          )}
           <span>{mobileExpanded ? "Hide Map" : "View Route Map"}</span>
         </button>
       </div>
@@ -222,23 +242,34 @@ export default function PackageRouteMap({
         <div className="relative">
           <div
             ref={mapContainerRef}
-            className="w-full h-[320px] sm:h-[420px] bg-[#E8E0D0] relative z-10"
+            className="w-full h-[320px] sm:h-[420px] bg-[#EFE9DA] relative z-10"
             style={{ minHeight: "300px" }}
           >
-            {!leafletLoaded && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-brand-bg/90">
-                <Navigation className="w-8 h-8 text-[#F5B700] animate-bounce mb-2" />
+            {(!shouldLoadMap || !mapReady) && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-brand-bg/95 z-20">
+                <MapPin className="w-8 h-8 text-[#F5B700] mb-2" />
                 <span className="font-serif font-bold text-sm text-[#2B2410]">
-                  Loading OpenStreetMap route tiles...
+                  {shouldLoadMap
+                    ? "Rendering interactive route map..."
+                    : `${route.stops.length}-Stop Circuit Route Ready`}
                 </span>
-                <span className="text-[11px] text-brand-brown-muted mt-1">
-                  Connecting to OpenStreetMap contributors
+                <span className="text-[11px] text-brand-brown-muted mt-1 max-w-xs">
+                  {route.stops.map((s) => s.title).join(" → ")}
                 </span>
+                {!shouldLoadMap && (
+                  <button
+                    type="button"
+                    onClick={() => setShouldLoadMap(true)}
+                    className="mt-4 px-5 py-2.5 min-h-[44px] rounded-full bg-[#2B2410] text-[#F5B700] text-xs font-bold shadow-sm hover:bg-[#F5B700] hover:text-[#2B2410] transition-colors"
+                  >
+                    Show route map
+                  </button>
+                )}
               </div>
             )}
           </div>
 
-          {/* Interactive Stops Strip below map */}
+          {/* Interactive Stops Strip */}
           <div className="p-4 sm:p-5 bg-white border-t border-[#EADFC7] flex items-center gap-2 overflow-x-auto scrollbar-none">
             <span className="text-[11px] font-bold uppercase tracking-wider text-brand-brown-muted shrink-0 mr-1">
               Select Stop:
@@ -250,9 +281,10 @@ export default function PackageRouteMap({
                   key={stop.day}
                   type="button"
                   onClick={() => {
+                    if (!shouldLoadMap) setShouldLoadMap(true);
                     if (onSelectStop) onSelectStop(stop.day);
                   }}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                     isActive
                       ? "bg-[#2B2410] text-[#F5B700] shadow-sm scale-105"
                       : "bg-brand-bg text-[#2B2410] hover:bg-brand-cream border border-[#EADFC7]"
@@ -267,7 +299,7 @@ export default function PackageRouteMap({
             })}
           </div>
 
-          {/* Source Attribution Note */}
+          {/* Source Attribution */}
           <div className="px-5 py-2.5 bg-brand-cream/40 border-t border-[#EADFC7] text-[11px] text-brand-brown-muted flex items-center justify-between">
             <span>{route.sourceNote}</span>
             <span className="hidden sm:inline font-mono text-[10px] text-gray-500">

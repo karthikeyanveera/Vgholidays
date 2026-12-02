@@ -3,17 +3,18 @@
 import React from "react";
 import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
+import { useSiteConfig } from "@/context/SiteConfigContext";
 
 export default function WhatsAppButton() {
   const pathname = usePathname();
-  const isPackageDetail = pathname?.startsWith("/packages/") && pathname !== "/packages";
+  const { settings, getWhatsAppLink } = useSiteConfig();
+  const isPackageDetail =
+    pathname?.startsWith("/packages/") && pathname !== "/packages";
 
-  const businessNumber =
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210";
-  const defaultText = encodeURIComponent(
-    "Hello VG Holidays! I am interested in planning a domestic holiday in India. Please share your available tour packages and details."
+  const whatsappUrl = getWhatsAppLink(
+    settings.defaultEnquiryMessage ||
+      "Hello VG Holidays! I am interested in planning a domestic holiday in India. Please share your available tour packages and details."
   );
-  const whatsappUrl = `https://wa.me/${businessNumber}?text=${defaultText}`;
 
   // Hide the global floating button on mobile if on package detail page (since detail page has its own fixed bottom bar)
   return (

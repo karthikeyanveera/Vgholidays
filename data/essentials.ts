@@ -253,4 +253,52 @@ export const travelEssentials: Record<string, TravelEssential> = {
     disclaimer:
       "Rules change. Please verify with official sources before travel. Rohtang Pass remains closed for maintenance on Tuesdays.",
   },
+
+  sabarimala: {
+    destinationId: "sabarimala",
+    title: "Sabarimala Pilgrimage & Seasonal Travel Essentials",
+    permits: {
+      required: true,
+      name: "TDB Virtual Queue Darshan Booking & Seasonal Police Pass",
+      details:
+        "The temple opens primarily during Mandala-Makaravilakku (mid-November to mid-January), Vishu (April), Onam, and the first 5 days of each Malayalam month (Masapooja). Darshan booking rules are set by the Travancore Devaswom Board and the Kerala Police and change each season. Please verify with official sources before travel.",
+      idAccepted: ["Aadhaar Card", "Voter ID", "Passport", "Driving License"],
+      sourceAuthority:
+        "Travancore Devaswom Board (sabarimalaonline.org) & Kerala Police",
+    },
+    altitude: {
+      elevation: "468m (1,535 ft) at Sannidhanam via steep 4.5 km forest climb",
+      advice:
+        "Although elevation is moderate, the climb from Pamba through Appachimedu and Neelimala is steep. Pace slowly, stay hydrated, and consult a doctor before travel if you have cardiac or respiratory conditions.",
+      sourceAuthority: "Kerala Health Services & Periyar Tiger Reserve Advisory",
+    },
+    network: {
+      recommendedCarriers: ["BSNL", "Jio", "Airtel"],
+      simRule:
+        "All-India prepaid and postpaid SIMs work; BSNL and Jio have dedicated towers at Pamba and Sannidhanam, though congestion occurs during peak Makaravilakku days.",
+      upiAndConnectivity:
+        "UPI works at Nilakkal and Pamba shops, but mobile data slows inside dense forest stretches.",
+      sourceAuthority: "DoT Kerala LSA",
+    },
+    cashAndAtm: {
+      availability:
+        "ATMs at Erumely, Pathanamthitta, Nilakkal, and Pamba (high queues during peak season).",
+      cashAdvice:
+        "Carry sufficient cash for KSRTC Nilakkal–Pamba shuttle fares, Prasad counters, and optional doli/porter charges.",
+    },
+    clothingAndGear: {
+      layers:
+        "Traditional black/blue/saffron dhoti or modest cotton attire; carry a light sweater or shawl for misty early mornings at Sannidhanam.",
+      footwear:
+        "Pilgrims traditionally walk barefoot from Pamba; pack sturdy slip-on footwear for road stops and locker storage at Pamba.",
+      mustHave: [
+        "Strictly NO single-use plastics (Periyar Tiger Reserve rule)",
+        "Reusable steel water bottle & cotton towel",
+        "Printed Virtual Queue receipt + original photo ID",
+        "Basic blister tape & personal prescriptions",
+      ],
+    },
+    disclaimer:
+      "Darshan booking rules are set by the Travancore Devaswom Board and the Kerala Police and change each season. Please verify with official sources before travel.",
+  },
 };

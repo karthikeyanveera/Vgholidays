@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { ShieldCheck, Hotel, Car, Headphones, Sparkles } from "lucide-react";
 

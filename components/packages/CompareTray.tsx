@@ -3,9 +3,11 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { useTravel } from "@/context/TravelContext";
+import { useAuth } from "@/context/AuthContext";
 import { Scale, X, ArrowRight, Trash2, Share2, Check } from "lucide-react";
 
 export default function CompareTray() {
+  const { requireAuth } = useAuth();
   const { comparePackages, removeFromCompare, clearCompare, setIsCompareOpen } =
     useTravel();
   const [sharedCopied, setSharedCopied] = useState(false);
@@ -13,12 +15,20 @@ export default function CompareTray() {
   if (comparePackages.length < 2) return null;
 
   const handleShareCompare = () => {
-    if (typeof window === "undefined") return;
-    const slugs = comparePackages.map((p) => p.slug).join(",");
-    const url = `${window.location.origin}/packages?shared=${slugs}`;
-    navigator.clipboard.writeText(url);
-    setSharedCopied(true);
-    setTimeout(() => setSharedCopied(false), 2500);
+    requireAuth(
+      {
+        type: "plan_together",
+        label: "share your comparison plan",
+      },
+      () => {
+        if (typeof window === "undefined") return;
+        const slugs = comparePackages.map((p) => p.slug).join(",");
+        const url = `${window.location.origin}/packages?shared=${slugs}`;
+        navigator.clipboard?.writeText(url).catch(() => {});
+        setSharedCopied(true);
+        setTimeout(() => setSharedCopied(false), 2500);
+      }
+    );
   };
 
   return (
@@ -44,7 +54,7 @@ export default function CompareTray() {
                 key={pkg.id}
                 className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-[#F5B700] shrink-0 group"
               >
-                <Image src={pkg.image} alt={pkg.title} fill className="object-cover" />
+                <Image src={pkg.image} alt={pkg.title} fill sizes="40px" className="object-cover" />
                 <button
                   type="button"
                   onClick={() => removeFromCompare(pkg.id)}

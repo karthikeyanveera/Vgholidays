@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -21,8 +21,11 @@ import {
   Shield,
   Trash2,
   WifiOff,
+  AlertCircle,
 } from "lucide-react";
 import { destinations } from "@/data/destinations";
+import { useAuth } from "@/context/AuthContext";
+import { useSiteConfig } from "@/context/SiteConfigContext";
 
 const enquirySchema = z.object({
   fullName: z
@@ -46,9 +49,17 @@ type EnquiryFormData = z.infer<typeof enquirySchema>;
 
 interface EnquiryFormProps {
   defaultDestination?: string;
+  packageId?: string;
+  packageSlug?: string;
 }
 
-export default function EnquiryForm({ defaultDestination }: EnquiryFormProps) {
+function EnquiryFormInner({
+  defaultDestination,
+  packageId,
+  packageSlug,
+}: EnquiryFormProps) {
+  const { user, requireAuth, showToast } = useAuth();
+  const { getWhatsAppLink } = useSiteConfig();
   const searchParams = useSearchParams();
   const urlDestination = searchParams?.get("destination");
   const urlPackage = searchParams?.get("package");
@@ -57,6 +68,7 @@ export default function EnquiryForm({ defaultDestination }: EnquiryFormProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [generatedWhatsAppUrl, setGeneratedWhatsAppUrl] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [hasSavedDetails, setHasSavedDetails] = useState(false);
   const [clearMessage, setClearMessage] = useState(false);
   const [isOffline, setIsOffline] = useState(false);
@@ -104,7 +116,7 @@ export default function EnquiryForm({ defaultDestination }: EnquiryFormProps) {
         if (parsed.email) setValue("email", parsed.email);
         setHasSavedDetails(true);
       }
-    } catch (e) {}
+    } catch {}
 
     if (urlDestination) setValue("destination", urlDestination);
     if (urlTravelType) setValue("travelType", urlTravelType);
@@ -112,6 +124,17 @@ export default function EnquiryForm({ defaultDestination }: EnquiryFormProps) {
       setValue("requirements", `Inquiring about package: ${urlPackage}`);
     }
   }, [setValue, urlDestination, urlTravelType, urlPackage]);
+
+  // Prefill from logged-in user if blank
+  useEffect(() => {
+    if (!user) return;
+    if (!watch("fullName") && user.name) {
+      setValue("fullName", user.name);
+    }
+    if (!watch("phone") && user.phone) {
+      setValue("phone", user.phone);
+    }
+  }, [user, setValue, watch]);
 
   // Autosave contact details to localStorage
   const watchedFullName = watch("fullName");
@@ -131,7 +154,7 @@ export default function EnquiryForm({ defaultDestination }: EnquiryFormProps) {
           })
         );
         setHasSavedDetails(true);
-      } catch (e) {}
+      } catch {}
     }
   }, [watchedFullName, watchedPhone, watchedEmail]);
 
@@ -146,20 +169,20 @@ export default function EnquiryForm({ defaultDestination }: EnquiryFormProps) {
       setHasSavedDetails(false);
       setClearMessage(true);
       setTimeout(() => setClearMessage(false), 2500);
-    } catch (e) {}
+    } catch {}
   };
 
   const onSubmit = async (data: EnquiryFormData) => {
-    setSubmitting(true);
+    setSubmitError(null);
 
-    const businessNumber =
-      process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210";
+    const effectiveName = data.fullName.trim() || user?.name || "";
+    const effectivePhone = data.phone.trim() || user?.phone || "";
 
     // Format neat WhatsApp enquiry message
     const message = `*NEW TRIP ENQUIRY – VG HOLIDAYS*
 ━━━━━━━━━━━━━━━━━━
-👤 *Name:* ${data.fullName}
-📱 *Phone:* +91 ${data.phone}
+👤 *Name:* ${effectiveName}
+📱 *Phone:* +91 ${effectivePhone}
 ✉️ *Email:* ${data.email}
 📍 *Destination:* ${data.destination}
 📅 *Travel Date:* ${data.travelDate}
@@ -170,30 +193,83 @@ export default function EnquiryForm({ defaultDestination }: EnquiryFormProps) {
 ━━━━━━━━━━━━━━━━━━
 _Sent via VG Holidays Travel Planner_`;
 
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${businessNumber}?text=${encodedMessage}`;
+    const whatsappUrl = getWhatsAppLink(message);
 
     if (typeof window !== "undefined" && !navigator.onLine) {
       try {
         localStorage.setItem("vg_offline_enquiry_draft", JSON.stringify(data));
-      } catch (e) {}
+      } catch {}
       setGeneratedWhatsAppUrl(whatsappUrl);
       setIsSubmitted(true);
-      setSubmitting(false);
       return;
     }
 
-    // Simulate short processing step
-    setTimeout(() => {
-      setGeneratedWhatsAppUrl(whatsappUrl);
-      setIsSubmitted(true);
-      setSubmitting(false);
+    const executeSubmit = async () => {
+      setSubmitting(true);
+      setSubmitError(null);
+      try {
+        const res = await fetch("/api/enquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            packageId: packageId || undefined,
+            packageSlug: packageSlug || urlPackage || undefined,
+            name: effectiveName || "Traveller",
+            phone: effectivePhone || undefined,
+            email: data.email || undefined,
+            destination: data.destination,
+            travelDate: data.travelDate,
+            travellers: String(data.travellers),
+            travelType: data.travelType,
+            budget: data.budget,
+            source: packageId || packageSlug ? "PACKAGE" : "GENERAL",
+            message,
+          }),
+        });
 
-      // Open WhatsApp in a new tab
-      if (typeof window !== "undefined") {
-        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        const result = (await res.json().catch(() => ({}))) as {
+          error?: string;
+        };
+
+        if (!res.ok) {
+          setSubmitError(
+            result.error || "Could not save your enquiry. Please try again."
+          );
+          showToast(
+            result.error || "Could not save your enquiry.",
+            "error"
+          );
+          setSubmitting(false);
+          return;
+        }
+
+        setGeneratedWhatsAppUrl(whatsappUrl);
+        setIsSubmitted(true);
+        setSubmitting(false);
+        showToast("Enquiry saved! Opening WhatsApp...", "success");
+
+        if (typeof window !== "undefined") {
+          window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        }
+      } catch {
+        setSubmitError(
+          "Network error while saving your enquiry. Please check your connection and try again."
+        );
+        setSubmitting(false);
       }
-    }, 400);
+    };
+
+    requireAuth(
+      {
+        type: "enquire",
+        label: "submit an enquiry and connect on WhatsApp",
+        packageId,
+        slug: packageSlug || urlPackage || undefined,
+      },
+      () => {
+        void executeSubmit();
+      }
+    );
   };
 
   const handleResetForm = () => {
@@ -471,6 +547,17 @@ _Sent via VG Holidays Travel Planner_`;
               />
             </div>
 
+            {/* Inline API error if saving fails */}
+            {submitError && (
+              <div
+                role="alert"
+                className="p-4 rounded-2xl bg-rose-50 border border-rose-300 text-xs text-rose-800 flex items-start gap-2.5"
+              >
+                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <span>{submitError}</span>
+              </div>
+            )}
+
             {/* Offline notification banner if user is disconnected */}
             {isOffline && (
               <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900 flex items-start gap-3">
@@ -515,6 +602,14 @@ _Sent via VG Holidays Travel Planner_`;
         )}
       </div>
     </section>
+  );
+}
+
+export default function EnquiryForm(props: EnquiryFormProps) {
+  return (
+    <Suspense fallback={<div className="py-20 max-w-7xl mx-auto px-4 sm:px-8"><div className="h-96 rounded-3xl bg-white border border-[#EADFC7] animate-pulse" /></div>}>
+      <EnquiryFormInner {...props} />
+    </Suspense>
   );
 }
 

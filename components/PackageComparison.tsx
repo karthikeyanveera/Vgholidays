@@ -90,6 +90,7 @@ export default function PackageComparisonModal() {
                         src={pkg.image}
                         alt={pkg.title}
                         fill
+                        sizes="(max-width: 768px) 100vw, 320px"
                         className="object-cover"
                       />
                       <button

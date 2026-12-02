@@ -1,17 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { TourPackage } from "@/data/types";
-import { packages } from "@/data/packages";
 import { useTravel } from "@/context/TravelContext";
+import { useAuth } from "@/context/AuthContext";
 import {
   Users,
   Heart,
-  Share2,
   MessageCircle,
   Check,
   X,
-  Sparkles,
   Copy,
 } from "lucide-react";
 
@@ -24,7 +21,8 @@ export default function SharedSelectionBanner({
   sharedSlugs,
   onClear,
 }: SharedSelectionBannerProps) {
-  const { wishlist, toggleWishlist } = useTravel();
+  const { requireAuth } = useAuth();
+  const { packages, wishlist, toggleWishlist } = useTravel();
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
@@ -33,13 +31,21 @@ export default function SharedSelectionBanner({
   if (sharedPackages.length === 0) return null;
 
   const handleSaveAll = () => {
-    sharedPackages.forEach((pkg) => {
-      if (!wishlist.includes(pkg.id)) {
-        toggleWishlist(pkg.id);
+    requireAuth(
+      {
+        type: "wishlist",
+        label: "save shared packages to your wishlist",
+      },
+      () => {
+        sharedPackages.forEach((pkg) => {
+          if (!wishlist.includes(pkg.id)) {
+            toggleWishlist(pkg.id);
+          }
+        });
+        setSavedSuccess(true);
+        setTimeout(() => setSavedSuccess(false), 3000);
       }
-    });
-    setSavedSuccess(true);
-    setTimeout(() => setSavedSuccess(false), 3000);
+    );
   };
 
   const handleCopyLink = () => {

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { destinations } from "@/data/destinations";
 import { Destination } from "@/data/types";
-import { MapPin, ArrowUpRight, Compass, Sparkles, X } from "lucide-react";
+import { MapPin, ArrowUpRight } from "lucide-react";
 
 export default function IndiaMap() {
   const [selectedDestination, setSelectedDestination] = useState<Destination>(

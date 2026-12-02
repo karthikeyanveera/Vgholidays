@@ -1,37 +1,57 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { TourPackage } from "@/data/types";
-import { Clock, MapPin, Check, ArrowUpRight, Heart, Scale } from "lucide-react";
+import { useRouter } from "next/navigation";
+import type { TourPackage } from "@/data/types";
+import type { PackageCardData } from "@/lib/packages-db";
+import { Clock, Check, ArrowUpRight, Heart, Scale } from "lucide-react";
 import { useTravel } from "@/context/TravelContext";
+import { useAuth } from "@/context/AuthContext";
 import PreferenceTagBadge from "@/components/PreferenceTagBadge";
+import { getBlurDataUrl, getThumbUrl } from "@/lib/image-blur";
 
 interface PackageListItemProps {
-  pkg: TourPackage;
+  pkg: PackageCardData | TourPackage;
 }
 
 export default function PackageListItem({ pkg }: PackageListItemProps) {
+  const router = useRouter();
+  const { user, requireAuth } = useAuth();
   const { wishlist, toggleWishlist, compareList, toggleCompare } = useTravel();
-  const [isHeartPopping, setIsHeartPopping] = useState(false);
-  const [isComparePopping, setIsComparePopping] = useState(false);
 
   const isSaved = wishlist.includes(pkg.id);
   const isCompared = compareList.includes(pkg.id);
 
   const handleWishlist = (e: React.MouseEvent) => {
     e.preventDefault();
-    setIsHeartPopping(true);
-    toggleWishlist(pkg.id);
-    setTimeout(() => setIsHeartPopping(false), 400);
+    requireAuth(
+      {
+        type: "wishlist",
+        label: "save packages to your wishlist",
+        packageId: pkg.id,
+        slug: pkg.slug,
+      },
+      () => {
+        toggleWishlist(pkg.id);
+      }
+    );
   };
 
   const handleCompare = (e: React.MouseEvent) => {
     e.preventDefault();
-    setIsComparePopping(true);
-    toggleCompare(pkg.id);
-    setTimeout(() => setIsComparePopping(false), 400);
+    requireAuth(
+      {
+        type: "compare",
+        label: "compare tour packages",
+        packageId: pkg.id,
+        slug: pkg.slug,
+      },
+      () => {
+        toggleCompare(pkg.id);
+      }
+    );
   };
 
   return (
@@ -39,10 +59,12 @@ export default function PackageListItem({ pkg }: PackageListItemProps) {
       {/* Thumbnail Image */}
       <div className="relative w-full md:w-64 h-48 md:h-44 rounded-2xl overflow-hidden shrink-0 bg-brand-dark">
         <Image
-          src={pkg.image}
+          src={getThumbUrl(pkg.image)}
           alt={pkg.title}
           fill
           sizes="(max-width: 768px) 100vw, 256px"
+          placeholder="blur"
+          blurDataURL={getBlurDataUrl(pkg.image)}
           className="object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#2B2410] shadow-sm">
@@ -129,6 +151,10 @@ export default function PackageListItem({ pkg }: PackageListItemProps) {
 
         <Link
           href={`/packages/${pkg.slug}`}
+          prefetch={Boolean(user)}
+          onMouseEnter={() => {
+            if (user) router.prefetch(`/packages/${pkg.slug}`);
+          }}
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2B2410] text-[#F5B700] hover:bg-[#F5B700] hover:text-[#2B2410] text-xs font-bold transition-all shadow-sm"
         >
           <span>View Details</span>

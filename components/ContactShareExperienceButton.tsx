@@ -1,11 +1,28 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import { PenSquare } from "lucide-react";
-import ShareExperienceModal from "@/components/ShareExperienceModal";
+import { useAuth } from "@/context/AuthContext";
+
+const ShareExperienceModal = dynamic(
+  () => import("@/components/ShareExperienceModal"),
+  { ssr: false }
+);
 
 export default function ContactShareExperienceButton() {
+  const { requireAuth } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
+
+  const handleOpen = () => {
+    requireAuth(
+      {
+        type: "share_experience",
+        label: "share your travel experience",
+      },
+      () => setIsOpen(true)
+    );
+  };
 
   return (
     <>
@@ -24,7 +41,7 @@ export default function ContactShareExperienceButton() {
 
         <button
           type="button"
-          onClick={() => setIsOpen(true)}
+          onClick={handleOpen}
           className="shrink-0 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#2B2410] hover:bg-black text-brand-yellow font-bold text-sm tracking-wide transition-all shadow-md active:scale-95"
         >
           <PenSquare className="w-4 h-4 text-brand-yellow" />
@@ -32,7 +49,9 @@ export default function ContactShareExperienceButton() {
         </button>
       </div>
 
-      <ShareExperienceModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      {isOpen && (
+        <ShareExperienceModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      )}
     </>
   );
 }

@@ -2,11 +2,15 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { packages } from "@/data/packages";
+import type { PackageCardData } from "@/lib/packages-db";
 import PackageCard from "./PackageCard";
 import { Sparkles, ArrowRight, Info } from "lucide-react";
 
-export default function PopularPackages() {
+interface PopularPackagesProps {
+  packages: PackageCardData[];
+}
+
+export default function PopularPackages({ packages }: PopularPackagesProps) {
   const [filter, setFilter] = useState<string>("All");
 
   const filteredPackages =
@@ -34,7 +38,7 @@ export default function PopularPackages() {
           </h2>
         </div>
         <p className="text-brand-brown-muted max-w-md text-sm sm:text-base leading-relaxed">
-          From tranquil backwaters to high-altitude Himalayan moonscapes, explore our 8 most cherished domestic routes.
+          From sacred pilgrimages and tranquil backwaters to high-altitude Himalayan moonscapes, explore our {packages.length} signature domestic routes.
         </p>
       </div>
 
@@ -83,4 +87,3 @@ export default function PopularPackages() {
     </section>
   );
 }
-

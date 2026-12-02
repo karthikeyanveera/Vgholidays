@@ -1,21 +1,31 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { TourPackage } from "@/data/types";
-import { packages } from "@/data/packages";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+} from "react";
+import type { TourPackage } from "@/data/types";
+import type { PackageCardData } from "@/lib/packages-db";
+import { useAuth } from "@/context/AuthContext";
 
 interface TravelContextType {
+  packages: PackageCardData[];
+
   wishlist: string[]; // package ids
   toggleWishlist: (packageId: string) => void;
   isInWishlist: (packageId: string) => boolean;
-  wishlistPackages: TourPackage[];
+  wishlistPackages: PackageCardData[];
 
   compareList: string[]; // package ids (max 3)
   toggleCompare: (packageId: string) => void;
   removeFromCompare: (packageId: string) => void;
   clearCompare: () => void;
   isInCompare: (packageId: string) => boolean;
-  comparePackages: TourPackage[];
+  comparePackages: PackageCardData[];
 
   isWishlistOpen: boolean;
   setIsWishlistOpen: (open: boolean) => void;
@@ -23,63 +33,142 @@ interface TravelContextType {
   isCompareOpen: boolean;
   setIsCompareOpen: (open: boolean) => void;
 
-  enquiryModalPackage: TourPackage | null;
-  setEnquiryModalPackage: (pkg: TourPackage | null) => void;
+  enquiryModalPackage: PackageCardData | TourPackage | null;
+  setEnquiryModalPackage: (pkg: PackageCardData | TourPackage | null) => void;
 }
 
 const TravelContext = createContext<TravelContextType | undefined>(undefined);
 
-export function TravelProvider({ children }: { children: React.ReactNode }) {
+export function TravelProvider({
+  children,
+  initialPackages,
+}: {
+  children: React.ReactNode;
+  initialPackages: PackageCardData[];
+}) {
+  const { user } = useAuth();
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [compareList, setCompareList] = useState<string[]>([]);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
-  const [enquiryModalPackage, setEnquiryModalPackage] = useState<TourPackage | null>(null);
+  const [enquiryModalPackage, setEnquiryModalPackage] = useState<
+    PackageCardData | TourPackage | null
+  >(null);
+
+  const syncedUserIdRef = useRef<string | null>(null);
 
   // Initialize from localStorage on mount
   useEffect(() => {
     try {
       const savedWishlist = localStorage.getItem("vg_wishlist");
       if (savedWishlist) {
-        setWishlist(JSON.parse(savedWishlist));
+        const parsed = JSON.parse(savedWishlist);
+        if (Array.isArray(parsed)) setWishlist(parsed);
       }
       const savedCompare = localStorage.getItem("vg_compare");
       if (savedCompare) {
-        setCompareList(JSON.parse(savedCompare));
+        const parsed = JSON.parse(savedCompare);
+        if (Array.isArray(parsed)) setCompareList(parsed);
       }
     } catch {
       // ignore
     }
   }, []);
 
-  const toggleWishlist = (packageId: string) => {
-    setWishlist((prev) => {
-      const updated = prev.includes(packageId)
-        ? prev.filter((id) => id !== packageId)
-        : [...prev, packageId];
+  // Sync wishlist with DB when logged in
+  useEffect(() => {
+    if (!user) {
+      syncedUserIdRef.current = null;
+      return;
+    }
+    if (syncedUserIdRef.current === user.id) return;
+    syncedUserIdRef.current = user.id;
+
+    let cancelled = false;
+    (async () => {
       try {
-        localStorage.setItem("vg_wishlist", JSON.stringify(updated));
+        let localIds: string[] = [];
+        try {
+          const raw = localStorage.getItem("vg_wishlist");
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(parsed)) localIds = parsed;
+        } catch {
+          localIds = [];
+        }
+
+        const res =
+          localIds.length > 0
+            ? await fetch("/api/wishlist", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "sync", packageIds: localIds }),
+              })
+            : await fetch("/api/wishlist");
+
+        if (!res.ok) return;
+        const data = (await res.json()) as { packageIds?: string[] };
+        if (!cancelled && Array.isArray(data.packageIds)) {
+          setWishlist(data.packageIds);
+          try {
+            localStorage.setItem(
+              "vg_wishlist",
+              JSON.stringify(data.packageIds)
+            );
+          } catch {
+            // ignore
+          }
+        }
       } catch {
-        // ignore
+        // Offline or transient failure: keep local list
       }
-      return updated;
-    });
-  };
+    })();
 
-  const isInWishlist = (packageId: string) => wishlist.includes(packageId);
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
-  const toggleCompare = (packageId: string) => {
+  const toggleWishlist = useCallback(
+    (packageId: string) => {
+      setWishlist((prev) => {
+        const updated = prev.includes(packageId)
+          ? prev.filter((id) => id !== packageId)
+          : [...prev, packageId];
+        try {
+          localStorage.setItem("vg_wishlist", JSON.stringify(updated));
+        } catch {
+          // ignore
+        }
+        return updated;
+      });
+
+      if (user) {
+        fetch("/api/wishlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "toggle", packageId }),
+        }).catch(() => {
+          // ignore network errors silently
+        });
+      }
+    },
+    [user]
+  );
+
+  const isInWishlist = useCallback(
+    (packageId: string) => wishlist.includes(packageId),
+    [wishlist]
+  );
+
+  const toggleCompare = useCallback((packageId: string) => {
     setCompareList((prev) => {
       let updated: string[];
       if (prev.includes(packageId)) {
         updated = prev.filter((id) => id !== packageId);
+      } else if (prev.length >= 3) {
+        updated = [...prev.slice(1), packageId];
       } else {
-        if (prev.length >= 3) {
-          // Keep max 3, replace first or warn
-          updated = [...prev.slice(1), packageId];
-        } else {
-          updated = [...prev, packageId];
-        }
+        updated = [...prev, packageId];
       }
       try {
         localStorage.setItem("vg_compare", JSON.stringify(updated));
@@ -88,9 +177,9 @@ export function TravelProvider({ children }: { children: React.ReactNode }) {
       }
       return updated;
     });
-  };
+  }, []);
 
-  const removeFromCompare = (packageId: string) => {
+  const removeFromCompare = useCallback((packageId: string) => {
     setCompareList((prev) => {
       const updated = prev.filter((id) => id !== packageId);
       try {
@@ -100,25 +189,33 @@ export function TravelProvider({ children }: { children: React.ReactNode }) {
       }
       return updated;
     });
-  };
+  }, []);
 
-  const clearCompare = () => {
+  const clearCompare = useCallback(() => {
     setCompareList([]);
     try {
       localStorage.removeItem("vg_compare");
     } catch {
       // ignore
     }
-  };
+  }, []);
 
-  const isInCompare = (packageId: string) => compareList.includes(packageId);
+  const isInCompare = useCallback(
+    (packageId: string) => compareList.includes(packageId),
+    [compareList]
+  );
 
-  const wishlistPackages = packages.filter((pkg) => wishlist.includes(pkg.id));
-  const comparePackages = packages.filter((pkg) => compareList.includes(pkg.id));
+  const wishlistPackages = initialPackages.filter((pkg) =>
+    wishlist.includes(pkg.id)
+  );
+  const comparePackages = initialPackages.filter((pkg) =>
+    compareList.includes(pkg.id)
+  );
 
   return (
     <TravelContext.Provider
       value={{
+        packages: initialPackages,
         wishlist,
         toggleWishlist,
         isInWishlist,
@@ -153,4 +250,3 @@ export function useTravel() {
   }
   return context;
 }
-

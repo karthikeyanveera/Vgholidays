@@ -3,10 +3,11 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
 import { Region, Destination } from "@/data/types";
 import { destinations } from "@/data/destinations";
 import { ArrowUpRight, Calendar, Compass, Sparkles, CheckCircle2 } from "lucide-react";
+import { getBlurDataUrl, getThumbUrl } from "@/lib/image-blur";
 
 const regions: Region[] = [
   "North India",
@@ -143,8 +144,9 @@ export default function DestinationExplorer() {
 
         {/* Right Column: Dynamic Editorial Showcase with Framer Motion */}
         <div className="lg:col-span-7 flex flex-col space-y-6">
+          <LazyMotion features={domAnimation}>
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={selectedDestination.id}
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
@@ -155,10 +157,12 @@ export default function DestinationExplorer() {
               {/* Large Destination Photograph */}
               <div className="relative w-full h-72 sm:h-96 md:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg group">
                 <Image
-                  src={selectedDestination.image}
+                  src={getThumbUrl(selectedDestination.image)}
                   alt={`${selectedDestination.name}, ${selectedDestination.state}`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 60vw"
+                  placeholder="blur"
+                  blurDataURL={getBlurDataUrl(selectedDestination.image)}
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-black/20" />
@@ -244,8 +248,9 @@ export default function DestinationExplorer() {
                   </Link>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
+          </LazyMotion>
         </div>
       </div>
     </section>

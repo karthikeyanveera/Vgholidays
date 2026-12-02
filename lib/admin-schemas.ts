@@ -1,0 +1,100 @@
+import { z } from "zod";
+
+const itineraryDaySchema = z.object({
+  day: z.number().int().min(1),
+  title: z.string().trim().min(1),
+  description: z.string().trim().min(1),
+  meals: z.string().trim().optional().default("As per plan"),
+  hotel: z.string().trim().optional(),
+});
+
+const faqItemSchema = z.object({
+  question: z.string().trim().min(1),
+  answer: z.string().trim().min(1),
+});
+
+export const packagePayloadSchema = z.object({
+  title: z.string().trim().min(3, "Package title is required").max(160),
+  slug: z.string().trim().optional(),
+  destination: z.string().trim().min(2, "Destination is required").max(120),
+  destinationId: z.string().trim().optional().default(""),
+  state: z.string().trim().optional().default(""),
+  region: z.string().trim().min(2).max(80).default("South India"),
+  theme: z.string().trim().min(2).max(60).default("Family"),
+  durationDays: z.number().int().min(1).max(60),
+  durationNights: z.number().int().min(0).max(60),
+  price: z.number().int().min(500).max(5000000),
+  originalPrice: z.number().int().min(500).max(5000000).nullable().optional(),
+  adultPrice: z.number().int().min(500).max(5000000).nullable().optional(),
+  childPrice: z.number().int().min(0).max(5000000).nullable().optional(),
+  groupPrice: z.number().int().min(500).max(5000000).nullable().optional(),
+  specialPrice: z.number().int().min(500).max(5000000).nullable().optional(),
+  specialPriceLabel: z.string().trim().max(80).nullable().optional(),
+  seasonalPrices: z.array(z.any()).optional().default([]),
+  summary: z.string().trim().min(10, "Short summary is required").max(600),
+  description: z.string().trim().min(10, "Detailed overview is required").max(6000),
+  heroImage: z.string().trim().min(1, "Hero image URL is required"),
+  thumbnail: z.string().trim().optional(),
+  images: z.array(z.string().trim()).optional().default([]),
+  itinerary: z.array(itineraryDaySchema).optional().default([]),
+  inclusions: z.array(z.string().trim()).optional().default([]),
+  exclusions: z.array(z.string().trim()).optional().default([]),
+  activities: z.array(z.string().trim()).optional().default([]),
+  travelType: z.array(z.string().trim()).optional().default(["Family"]),
+  accommodation: z.string().trim().optional().default("Verified handpicked stays"),
+  transportation: z.string().trim().optional().default("Private AC vehicle"),
+  meals: z.string().trim().optional().default("Daily Breakfast"),
+  bestTimeToVisit: z.string().trim().optional().default("Year-round"),
+  preferenceTags: z.array(z.string().trim()).optional().default([]),
+  unverifiedTags: z.array(z.string().trim()).optional().default([]),
+  fitnessLevel: z.string().trim().optional().default("Easy fitness"),
+  faqs: z.array(faqItemSchema).optional().default([]),
+  route: z.any().nullable().optional(),
+  addons: z.any().nullable().optional(),
+  isPopular: z.boolean().optional().default(true),
+  popularOrder: z.number().int().min(0).optional().default(0),
+  isPublished: z.boolean().optional().default(true),
+});
+
+export const tourPayloadSchema = z.object({
+  title: z.string().trim().min(3, "Tour title is required").max(160),
+  slug: z.string().trim().optional(),
+  destinationId: z.string().trim().nullable().optional(),
+  destinationName: z.string().trim().min(2, "Destination is required").max(120),
+  state: z.string().trim().optional().default(""),
+  durationDays: z.number().int().min(1).max(60),
+  durationNights: z.number().int().min(0).max(60),
+  price: z.number().int().min(500).max(5000000),
+  childPrice: z.number().int().min(0).max(5000000).nullable().optional(),
+  groupPrice: z.number().int().min(500).max(5000000).nullable().optional(),
+  summary: z.string().trim().min(10, "Summary is required").max(600),
+  description: z.string().trim().min(10, "Description is required").max(6000),
+  heroImage: z.string().trim().min(1, "Hero image is required"),
+  images: z.array(z.string().trim()).optional().default([]),
+  itinerary: z.array(z.any()).optional().default([]),
+  availabilityStatus: z
+    .enum(["AVAILABLE", "LIMITED", "SEASONAL", "SOLD_OUT"])
+    .optional()
+    .default("AVAILABLE"),
+  availableDates: z.array(z.string().trim()).optional().default([]),
+  maxGroupSize: z.number().int().min(1).max(200).nullable().optional(),
+  isFeatured: z.boolean().optional().default(false),
+  isPublished: z.boolean().optional().default(true),
+});
+
+export const destinationPayloadSchema = z.object({
+  name: z.string().trim().min(2, "Destination name is required").max(120),
+  slug: z.string().trim().optional(),
+  state: z.string().trim().min(2, "State is required").max(100),
+  region: z.string().trim().min(2).max(80),
+  description: z.string().trim().min(10, "Description is required").max(3000),
+  bestTimeToVisit: z.string().trim().optional().default("October to March"),
+  startingPrice: z.number().int().min(0).max(5000000).default(10000),
+  rating: z.number().min(1).max(5).optional().default(4.8),
+  image: z.string().trim().min(1, "Image URL is required"),
+  highlights: z.array(z.string().trim()).optional().default([]),
+  howToReach: z.any().nullable().optional(),
+  isPopular: z.boolean().optional().default(true),
+  popularOrder: z.number().int().min(0).optional().default(0),
+  isPublished: z.boolean().optional().default(true),
+});

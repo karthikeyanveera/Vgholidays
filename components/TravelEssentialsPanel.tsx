@@ -12,7 +12,6 @@ import {
   ChevronDown,
   ShieldAlert,
   CheckCircle2,
-  ExternalLink,
 } from "lucide-react";
 
 interface TravelEssentialsPanelProps {

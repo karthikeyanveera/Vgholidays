@@ -9,7 +9,7 @@ export const specialOffers: SpecialOffer[] = [
     description:
       "Plan your getaway 45 days in advance and enjoy exclusive discounted tariffs on handpicked premium boutique resorts.",
     image:
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1000&q=80",
+      "/images/photo-1605649487212-47bdab064df7.webp",
     validUntil: "Valid for bookings made 45+ days before departure",
     promoCode: "EARLYBIRD12",
     perks: [
@@ -26,7 +26,7 @@ export const specialOffers: SpecialOffer[] = [
     description:
       "Complimentary stay and buffet breakfast for children under 8 years, plus upgraded spacious family-friendly vehicles.",
     image:
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1000&q=80",
+      "/images/photo-1589182373726-e4f658ab50f0.webp",
     validUntil: "Valid on all 4+ nights domestic family bookings",
     promoCode: "FAMHOLIDAY",
     perks: [
@@ -43,7 +43,7 @@ export const specialOffers: SpecialOffer[] = [
     description:
       "Book any premium couple holiday and receive an exclusive candlelit dinner setup, flower decorations, and cake.",
     image:
-      "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1000&q=80",
+      "/images/kashmir-dal-lake.jpg",
     validUntil: "Applicable on all Kashmir, Kerala & Andaman packages",
     promoCode: "VGLOVE",
     perks: [
@@ -60,7 +60,7 @@ export const specialOffers: SpecialOffer[] = [
     description:
       "Exclusive seasonal discounts on selected summer mountain routes and post-monsoon coastal circuits.",
     image:
-      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=80",
+      "/images/photo-1512343879784-a960bf40e7f2.webp",
     validUntil: "Valid for travel during current travel season",
     promoCode: "SEASONVG",
     perks: [

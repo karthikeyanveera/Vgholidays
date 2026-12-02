@@ -3,22 +3,28 @@
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { packages } from "@/data/packages";
-import { Region, TravelType } from "@/data/types";
+import type { PackageCardData } from "@/lib/packages-db";
+import type { TravelType, TravellerPreferenceTag, FitnessLevel } from "@/data/types";
 import {
   Compass,
   RotateCcw,
   Clock,
   ArrowUpRight,
   Filter,
-  Check,
   Heart,
 } from "lucide-react";
 import { useTravel } from "@/context/TravelContext";
+import { useAuth } from "@/context/AuthContext";
+import { getBlurDataUrl, getThumbUrl } from "@/lib/image-blur";
 
 type BudgetRange = "all" | "under10" | "10to20" | "20to40" | "40to75" | "above75";
 
-export default function TripFinder() {
+interface TripFinderProps {
+  packages: PackageCardData[];
+}
+
+export default function TripFinder({ packages }: TripFinderProps) {
+  const { user, requireAuth } = useAuth();
   const { wishlist, toggleWishlist } = useTravel();
 
   const [selectedRegion, setSelectedRegion] = useState<string>("all");
@@ -71,9 +77,14 @@ export default function TripFinder() {
 
       // Traveller Preference & Diet filter
       if (selectedPreference !== "all") {
-        const matchTag = pkg.preferenceTags?.includes(selectedPreference as any);
-        const matchUnverified = pkg.unverifiedTags?.includes(selectedPreference as any);
-        const matchFitness = pkg.fitnessLevel === selectedPreference;
+        const matchTag = pkg.preferenceTags?.includes(
+          selectedPreference as TravellerPreferenceTag
+        );
+        const matchUnverified = pkg.unverifiedTags?.includes(
+          selectedPreference as TravellerPreferenceTag
+        );
+        const matchFitness =
+          pkg.fitnessLevel === (selectedPreference as FitnessLevel);
         if (!matchTag && !matchUnverified && !matchFitness) {
           return false;
         }
@@ -81,7 +92,7 @@ export default function TripFinder() {
 
       return true;
     });
-  }, [selectedRegion, selectedBudget, selectedTravelType, selectedDuration, selectedPreference]);
+  }, [packages, selectedRegion, selectedBudget, selectedTravelType, selectedDuration, selectedPreference]);
 
   const hasActiveFilters =
     selectedRegion !== "all" ||
@@ -261,10 +272,12 @@ export default function TripFinder() {
                 {/* Image & Wishlist Button */}
                 <div className="relative h-60 w-full overflow-hidden">
                   <Image
-                    src={pkg.image}
+                    src={getThumbUrl(pkg.image)}
                     alt={pkg.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    placeholder="blur"
+                    blurDataURL={getBlurDataUrl(pkg.image)}
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -275,7 +288,17 @@ export default function TripFinder() {
 
                   <button
                     type="button"
-                    onClick={() => toggleWishlist(pkg.id)}
+                    onClick={() =>
+                      requireAuth(
+                        {
+                          type: "wishlist",
+                          label: "save packages to your wishlist",
+                          packageId: pkg.id,
+                          slug: pkg.slug,
+                        },
+                        () => toggleWishlist(pkg.id)
+                      )
+                    }
                     className="absolute top-4 right-4 p-2 rounded-full bg-black/40 backdrop-blur-md hover:bg-white text-white hover:text-rose-500 transition-colors"
                     aria-label="Save to wishlist"
                   >
@@ -334,6 +357,7 @@ export default function TripFinder() {
 
                     <Link
                       href={`/packages/${pkg.slug}`}
+                      prefetch={Boolean(user)}
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-brown text-white text-xs font-bold hover:bg-brand-yellow hover:text-brand-brown transition-colors shadow-sm"
                     >
                       <span>View Details</span>
@@ -358,7 +382,7 @@ export default function TripFinder() {
             onClick={resetFilters}
             className="mt-6 px-6 py-2.5 rounded-full bg-brand-yellow text-brand-brown text-xs font-bold hover:bg-brand-yellow-hover transition-colors"
           >
-            Show All 8 Packages
+            Show All {packages.length} Packages
           </button>
         </div>
       )}

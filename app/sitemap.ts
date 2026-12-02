@@ -1,13 +1,16 @@
 import { MetadataRoute } from "next";
-import { packages } from "@/data/packages";
+import { getPublishedPackageSlugs } from "@/lib/packages-db";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://vgholidays.in";
 
   const staticRoutes = [
     "",
     "/destinations",
     "/packages",
+    "/group-tours",
     "/about",
     "/contact",
   ].map((route) => ({
@@ -17,13 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1.0 : 0.8,
   }));
 
-  const packageRoutes = packages.map((pkg) => ({
+  const slugs = await getPublishedPackageSlugs();
+  const packageRoutes = slugs.map((pkg) => ({
     url: `${baseUrl}/packages/${pkg.slug}`,
-    lastModified: new Date(),
+    lastModified: pkg.updatedAt,
     changeFrequency: "weekly" as const,
     priority: 0.9,
   }));
 
   return [...staticRoutes, ...packageRoutes];
 }
-

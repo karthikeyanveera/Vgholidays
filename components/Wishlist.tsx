@@ -71,6 +71,7 @@ export default function WishlistDrawer() {
                       src={pkg.image}
                       alt={pkg.title}
                       fill
+                      sizes="80px"
                       className="object-cover"
                     />
                   </div>

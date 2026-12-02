@@ -137,6 +137,21 @@ export const packageRoutes: Record<string, PackageRoute> = {
       { day: 6, title: "Chidiya Tapu", name: "Chidiya Tapu Sunset & Departure", lat: 11.5078, lng: 92.7067, description: "Bird sanctuary shoreline and flight home from Port Blair." },
     ],
   },
+
+  "pkg-sabarimala-pilgrimage": {
+    packageId: "pkg-sabarimala-pilgrimage",
+    packageName: "Sabarimala Pilgrimage Yatra",
+    center: [9.48, 76.85],
+    defaultZoom: 10,
+    sourceNote:
+      "Coordinates verified via Kerala Tourism GIS & OpenStreetMap. Darshan booking rules are set by the Travancore Devaswom Board and the Kerala Police and change each season.",
+    stops: [
+      { day: 1, title: "Chengannur / Erumely", name: "Chengannur to Erumely Base", lat: 9.4801, lng: 76.8477, description: "Arrival from Kochi/Chengannur and overnight rest at Erumely." },
+      { day: 2, title: "Nilakkal & Pamba", name: "Pamba River Pilgrim Base", lat: 9.4136, lng: 77.0706, description: "Holy Pamba snanam and forest ascent start point." },
+      { day: 3, title: "Sannidhanam", name: "Sabarimala Sannidhanam Shrine", lat: 9.4335, lng: 77.0806, description: "Hill shrine darshan inside Periyar Tiger Reserve (official TDB slot required)." },
+      { day: 4, title: "Pathanamthitta / Aranmula", name: "Aranmula & Return Transfer", lat: 9.3278, lng: 76.6889, description: "Peaceful riverside temple visit before departure via Chengannur or Kochi." },
+    ],
+  },
 };
 
 export function getRouteForPackage(packageId: string): PackageRoute | null {

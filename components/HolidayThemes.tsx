@@ -1,10 +1,9 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { themes } from "@/data/themes";
 import { Sparkles, ArrowUpRight } from "lucide-react";
+import { getBlurDataUrl, getThumbUrl } from "@/lib/image-blur";
 
 export default function HolidayThemes() {
   return (
@@ -40,10 +39,12 @@ export default function HolidayThemes() {
             {/* Arch-Shaped Top Image Container */}
             <div className="relative w-full h-80 sm:h-96 overflow-hidden arch-card">
               <Image
-                src={theme.image}
+                src={getThumbUrl(theme.image)}
                 alt={`${theme.name} Holiday Packages`}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                placeholder="blur"
+                blurDataURL={getBlurDataUrl(theme.image)}
                 className="object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/85 via-black/20 to-transparent group-hover:from-brand-dark/95 transition-colors" />

@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { specialOffers } from "@/data/offers";
-import { Tag, Sparkles, Check, Copy, ArrowRight } from "lucide-react";
+import { Tag, Check, Copy, ArrowRight } from "lucide-react";
+import { getBlurDataUrl, getThumbUrl } from "@/lib/image-blur";
 
 export default function SpecialOffers() {
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
@@ -47,10 +48,12 @@ export default function SpecialOffers() {
             {/* Top Image & Badge */}
             <div className="relative h-56 sm:h-64 w-full overflow-hidden">
               <Image
-                src={offer.image}
+                src={getThumbUrl(offer.image)}
                 alt={offer.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
+                placeholder="blur"
+                blurDataURL={getBlurDataUrl(offer.image)}
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-black/30 to-transparent" />

@@ -18,7 +18,6 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { Region, ThemeType } from "@/data/types";
-import { packages } from "@/data/packages";
 
 export interface FilterState {
   search: string;
@@ -36,6 +35,7 @@ interface PackagesFilterBarProps {
   viewMode: "grid" | "list";
   setViewMode: (mode: "grid" | "list") => void;
   onFilterChange: () => void;
+  themeCounts: Record<string, number>;
 }
 
 const themeConfigs: { name: ThemeType; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -77,14 +77,10 @@ export default function PackagesFilterBar({
   viewMode,
   setViewMode,
   onFilterChange,
+  themeCounts,
 }: PackagesFilterBarProps) {
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
-
-  const themeCounts = themeConfigs.reduce((acc, t) => {
-    acc[t.name] = packages.filter((p) => p.theme === t.name).length;
-    return acc;
-  }, {} as Record<string, number>);
 
   const handleSearchChange = (val: string) => {
     setFilters((prev) => ({ ...prev, search: val }));

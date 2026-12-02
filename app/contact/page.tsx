@@ -3,6 +3,9 @@ import EnquiryForm from "@/components/EnquiryForm";
 import ContactShareExperienceButton from "@/components/ContactShareExperienceButton";
 import { Phone, Mail, MapPin, MessageCircle, Clock, Sparkles } from "lucide-react";
 import { Metadata } from "next";
+import { getSiteSettings } from "@/lib/site-db";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Contact Us | VG Holidays – Get in Touch for Custom Indian Tours",
@@ -10,9 +13,13 @@ export const metadata: Metadata = {
     "Contact the VG Holidays travel desk. Call, email, or chat with our Indian holiday coordinators directly on WhatsApp for tailored tour packages and quotations.",
 };
 
-export default function ContactPage() {
-  const businessNumber =
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210";
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
+  const digits = settings.whatsappNumber.replace(/\D/g, "");
+  const telHref = `tel:+${digits}`;
+  const whatsappUrl = `https://wa.me/${digits}?text=${encodeURIComponent(
+    settings.defaultEnquiryMessage || "Hello VG Holidays!"
+  )}`;
 
   return (
     <div className="pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-8">
@@ -47,10 +54,10 @@ export default function ContactPage() {
           </div>
           <div className="mt-6 pt-4 border-t border-[#EADFC7]">
             <a
-              href="tel:+919876543210"
+              href={telHref}
               className="font-bold text-sm text-brand-brown hover:text-brand-yellow-hover"
             >
-              +91 98765 43210
+              {settings.phoneDisplay}
             </a>
           </div>
         </div>
@@ -70,7 +77,7 @@ export default function ContactPage() {
           </div>
           <div className="mt-6 pt-4 border-t border-[#EADFC7]">
             <a
-              href={`https://wa.me/${businessNumber}?text=Hello%20VG%20Holidays!`}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="font-bold text-sm text-emerald-600 hover:text-emerald-700"
@@ -95,10 +102,10 @@ export default function ContactPage() {
           </div>
           <div className="mt-6 pt-4 border-t border-[#EADFC7]">
             <a
-              href="mailto:info@vgholidays.in"
+              href={`mailto:${settings.contactEmail}`}
               className="font-bold text-sm text-brand-brown hover:text-brand-yellow-hover"
             >
-              info@vgholidays.in
+              {settings.contactEmail}
             </a>
           </div>
         </div>
@@ -113,7 +120,7 @@ export default function ContactPage() {
               Operating Hours
             </h3>
             <p className="text-xs text-brand-brown-muted mt-1">
-              Mon – Sat: 9:00 AM – 8:00 PM IST
+              {settings.workingHours}
             </p>
           </div>
           <div className="mt-6 pt-4 border-t border-[#EADFC7] text-xs font-semibold text-brand-brown">
@@ -133,7 +140,7 @@ export default function ContactPage() {
               Head Office Address
             </h4>
             <p className="text-xs sm:text-sm text-brand-brown-muted mt-0.5">
-              VG Holidays Suite 402, Tourism Plaza, New Delhi, India 110001
+              {settings.address}
             </p>
           </div>
         </div>
