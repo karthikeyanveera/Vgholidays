@@ -5,8 +5,8 @@ import { prisma } from "@/lib/prisma";
 
 const wishlistActionSchema = z.object({
   action: z.enum(["toggle", "add", "remove", "sync"]),
-  packageId: z.string().trim().optional(),
-  packageIds: z.array(z.string().trim()).optional(),
+  packageId: z.string().trim().max(120).optional(),
+  packageIds: z.array(z.string().trim().max(120)).max(100).optional(),
 });
 
 export async function GET() {

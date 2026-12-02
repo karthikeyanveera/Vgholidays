@@ -6,11 +6,11 @@ import { phoneSchema } from "@/lib/validation";
 import type { Prisma } from "@prisma/client";
 
 const createEnquirySchema = z.object({
-  packageId: z.string().trim().optional().nullable(),
-  packageSlug: z.string().trim().optional().nullable(),
+  packageId: z.string().trim().max(120).optional().nullable(),
+  packageSlug: z.string().trim().max(180).optional().nullable(),
   name: z.string().trim().min(2, "Name is required").max(100),
   phone: phoneSchema.optional(),
-  email: z.string().trim().email().optional().or(z.literal("")),
+  email: z.string().trim().email().max(160).optional().or(z.literal("")),
   destination: z.string().trim().max(150).optional(),
   travelDate: z.string().trim().max(100).optional(),
   travellers: z.string().trim().min(1, "Number of travellers is required").max(80),
@@ -22,12 +22,13 @@ const createEnquirySchema = z.object({
   addons: z
     .array(
       z.object({
-        id: z.string(),
-        name: z.string(),
-        price: z.number(),
-        unit: z.string().optional(),
+        id: z.string().trim().max(100),
+        name: z.string().trim().max(160),
+        price: z.number().min(0).max(5000000),
+        unit: z.string().trim().max(80).optional(),
       })
     )
+    .max(30)
     .optional(),
   message: z.string().trim().min(1, "Message is required").max(3000),
 });

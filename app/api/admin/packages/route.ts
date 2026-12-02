@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { packagePayloadSchema } from "@/lib/admin-schemas";
 import {
   requireAdminApi,
@@ -117,18 +118,18 @@ export async function POST(req: Request) {
       description: d.description,
       heroImage: d.heroImage,
       thumbnail: d.thumbnail || d.heroImage,
-      images: toInputJson(d.images.length > 0 ? d.images : [d.heroImage]),
+      images: d.images.length > 0 ? d.images : [d.heroImage],
       itinerary: toInputJson(d.itinerary),
-      inclusions: toInputJson(d.inclusions),
-      exclusions: toInputJson(d.exclusions),
-      activities: toInputJson(d.activities),
-      travelType: toInputJson(d.travelType),
+      inclusions: d.inclusions,
+      exclusions: d.exclusions,
+      activities: d.activities,
+      travelType: d.travelType,
       accommodation: d.accommodation,
       transportation: d.transportation,
       meals: d.meals,
       bestTimeToVisit: d.bestTimeToVisit,
-      preferenceTags: toInputJson(d.preferenceTags),
-      unverifiedTags: toInputJson(d.unverifiedTags),
+      preferenceTags: d.preferenceTags,
+      unverifiedTags: d.unverifiedTags,
       fitnessLevel: d.fitnessLevel,
       faqs: toInputJson(d.faqs),
       route: d.route ? toInputJson(d.route) : undefined,
@@ -153,20 +154,26 @@ export async function POST(req: Request) {
   return NextResponse.json({ ok: true, item: pkg }, { status: 201 });
 }
 
+const reorderSchema = z.object({
+  orderedIds: z.array(z.string().trim().min(1).max(120)).min(1).max(500),
+});
+
 export async function PATCH(req: Request) {
   const auth = await requireAdminApi(req, true);
   if (!auth.ok) return auth.response;
 
-  let body: { orderedIds?: string[] };
+  let rawBody: unknown;
   try {
-    body = await req.json();
+    rawBody = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  if (!Array.isArray(body.orderedIds) || body.orderedIds.length === 0) {
+  const parsed = reorderSchema.safeParse(rawBody);
+  if (!parsed.success) {
     return NextResponse.json({ error: "orderedIds required" }, { status: 400 });
   }
+  const body = parsed.data;
 
   await prisma.$transaction(
     body.orderedIds.map((id, idx) =>

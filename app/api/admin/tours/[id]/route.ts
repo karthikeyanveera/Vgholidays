@@ -60,13 +60,13 @@ export async function PATCH(
       ...(d.summary !== undefined ? { summary: d.summary } : {}),
       ...(d.description !== undefined ? { description: d.description } : {}),
       ...(d.heroImage !== undefined ? { heroImage: d.heroImage } : {}),
-      ...(d.images !== undefined ? { images: toInputJson(d.images) } : {}),
+      ...(d.images !== undefined ? { images: d.images } : {}),
       ...(d.itinerary !== undefined ? { itinerary: toInputJson(d.itinerary) } : {}),
       ...(d.availabilityStatus !== undefined
         ? { availabilityStatus: d.availabilityStatus }
         : {}),
       ...(d.availableDates !== undefined
-        ? { availableDates: toInputJson(d.availableDates) }
+        ? { availableDates: d.availableDates }
         : {}),
       ...(d.maxGroupSize !== undefined ? { maxGroupSize: d.maxGroupSize } : {}),
       ...(d.isFeatured !== undefined ? { isFeatured: d.isFeatured } : {}),

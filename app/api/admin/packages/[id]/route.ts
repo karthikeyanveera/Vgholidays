@@ -105,12 +105,12 @@ export async function PATCH(
         : d.heroImage
         ? { thumbnail: d.heroImage }
         : {}),
-      ...(d.images !== undefined ? { images: toInputJson(d.images) } : {}),
+      ...(d.images !== undefined ? { images: d.images } : {}),
       ...(d.itinerary !== undefined ? { itinerary: toInputJson(d.itinerary) } : {}),
-      ...(d.inclusions !== undefined ? { inclusions: toInputJson(d.inclusions) } : {}),
-      ...(d.exclusions !== undefined ? { exclusions: toInputJson(d.exclusions) } : {}),
-      ...(d.activities !== undefined ? { activities: toInputJson(d.activities) } : {}),
-      ...(d.travelType !== undefined ? { travelType: toInputJson(d.travelType) } : {}),
+      ...(d.inclusions !== undefined ? { inclusions: d.inclusions } : {}),
+      ...(d.exclusions !== undefined ? { exclusions: d.exclusions } : {}),
+      ...(d.activities !== undefined ? { activities: d.activities } : {}),
+      ...(d.travelType !== undefined ? { travelType: d.travelType } : {}),
       ...(d.accommodation !== undefined ? { accommodation: d.accommodation } : {}),
       ...(d.transportation !== undefined ? { transportation: d.transportation } : {}),
       ...(d.meals !== undefined ? { meals: d.meals } : {}),
@@ -118,10 +118,10 @@ export async function PATCH(
         ? { bestTimeToVisit: d.bestTimeToVisit }
         : {}),
       ...(d.preferenceTags !== undefined
-        ? { preferenceTags: toInputJson(d.preferenceTags) }
+        ? { preferenceTags: d.preferenceTags }
         : {}),
       ...(d.unverifiedTags !== undefined
-        ? { unverifiedTags: toInputJson(d.unverifiedTags) }
+        ? { unverifiedTags: d.unverifiedTags }
         : {}),
       ...(d.fitnessLevel !== undefined ? { fitnessLevel: d.fitnessLevel } : {}),
       ...(d.faqs !== undefined ? { faqs: toInputJson(d.faqs) } : {}),

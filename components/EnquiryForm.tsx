@@ -30,19 +30,23 @@ import { useSiteConfig } from "@/context/SiteConfigContext";
 const enquirySchema = z.object({
   fullName: z
     .string()
-    .min(2, { message: "Please enter your full name (at least 2 characters)" }),
+    .trim()
+    .min(2, { message: "Please enter your full name (at least 2 characters)" })
+    .max(100, { message: "Full name must be under 100 characters" }),
   phone: z
     .string()
+    .trim()
+    .max(20)
     .regex(/^[6-9]\d{9}$/, {
       message: "Please enter a valid 10-digit Indian mobile number (starting with 6-9)",
     }),
-  email: z.string().email({ message: "Please enter a valid email address" }),
-  destination: z.string().min(1, { message: "Please select a destination" }),
-  travelDate: z.string().min(1, { message: "Please select your planned travel date" }),
-  travellers: z.string().min(1, { message: "Please enter number of travellers" }),
-  travelType: z.string().min(1, { message: "Please select travel type" }),
-  budget: z.string().min(1, { message: "Please select budget range" }),
-  requirements: z.string().optional(),
+  email: z.string().trim().email({ message: "Please enter a valid email address" }).max(160),
+  destination: z.string().trim().min(1, { message: "Please select a destination" }).max(150),
+  travelDate: z.string().trim().min(1, { message: "Please select your planned travel date" }).max(100),
+  travellers: z.string().trim().min(1, { message: "Please enter number of travellers" }).max(80),
+  travelType: z.string().trim().min(1, { message: "Please select travel type" }).max(80),
+  budget: z.string().trim().min(1, { message: "Please select budget range" }).max(100),
+  requirements: z.string().trim().max(2000, { message: "Notes must be under 2000 characters" }).optional(),
 });
 
 type EnquiryFormData = z.infer<typeof enquirySchema>;

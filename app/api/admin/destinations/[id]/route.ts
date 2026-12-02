@@ -52,7 +52,7 @@ export async function PATCH(
       ...(d.startingPrice !== undefined ? { startingPrice: d.startingPrice } : {}),
       ...(d.rating !== undefined ? { rating: d.rating } : {}),
       ...(d.image !== undefined ? { image: d.image } : {}),
-      ...(d.highlights !== undefined ? { highlights: toInputJson(d.highlights) } : {}),
+      ...(d.highlights !== undefined ? { highlights: d.highlights } : {}),
       ...(d.howToReach !== undefined ? { howToReach: toInputJson(d.howToReach) } : {}),
       ...(d.isPopular !== undefined ? { isPopular: d.isPopular } : {}),
       ...(d.popularOrder !== undefined ? { popularOrder: d.popularOrder } : {}),

@@ -259,9 +259,18 @@ All package details, destinations, offers, and FAQs are managed in centralized T
 
 1. Push your repository to GitHub, GitLab, or Bitbucket.
 2. Import the project into [Vercel](https://vercel.com).
-3. In the project settings, add the environment variable:
-   - `NEXT_PUBLIC_WHATSAPP_NUMBER` = `YOUR_INDIAN_PHONE_NUMBER`
+3. Configure PostgreSQL (`DATABASE_URL` with Neon pooled URL + `?sslmode=require`), `AUTH_SECRET`, `ADMIN_PHONE`, and `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 4. Deploy! Next.js App Router will generate static and dynamic routes automatically.
+
+---
+
+## 🔒 Security Advisories to Review Before Launch
+
+The following 3 breaking major-version dependency advisories from `npm audit` were intentionally deferred so Next 15, Prisma 6, and Zod 3 remain stable on the current codebase (mitigated with strict Zod `.max(...)` bounds on user inputs; review major upgrades before production launch):
+
+1. **`next` (`15.5.29` → `16.x`)** — bundled `postcss <= 8.5.22` (`GHSA-qx2v-qp2m-jg93`, `GHSA-6g55-p6wh-862q`, `GHSA-fxqj-rqcc-2cmp`, `GHSA-r28c-9q8g-f849`).
+2. **`prisma` (`6.19.3` → `7.x`)** — dev/CLI transitive dependencies `deepmerge-ts` (`GHSA-ggr8-5vv4-36mx`) and `effect` (`GHSA-7589-6fvf-x4pw`) under `@prisma/config`.
+3. **`zod` (`3.25.x` → `4.x`)** — `zod < 4.6.6` constrained-collection memory exhaustion advisory (`GHSA-mrhx-c7xc-m3w5`). All API/form schemas enforce explicit array `.max(...)` and string `.max(...)` bounds.
 
 ---
 

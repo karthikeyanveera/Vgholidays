@@ -5,6 +5,7 @@ export const phoneSchema = z
   .string()
   .trim()
   .min(10, "Enter a valid 10-digit Indian mobile number")
+  .max(20, "Mobile number is too long")
   .transform((val, ctx) => {
     const normalized = normalizeIndianPhone(val);
     if (!normalized) {
@@ -57,7 +58,7 @@ export const signupSchema = z
     phone: phoneSchema,
     email: emailSchema,
     password: passwordRuleSchema,
-    confirmPassword: z.string(),
+    confirmPassword: z.string().max(128, "Password confirmation is too long"),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",
@@ -66,7 +67,7 @@ export const signupSchema = z
 
 export const loginSchema = z.object({
   phone: phoneSchema,
-  password: z.string().min(1, "Password is required"),
+  password: z.string().min(1, "Password is required").max(128, "Password is too long"),
 });
 
 export const emailForgotSchema = z.object({
@@ -75,9 +76,9 @@ export const emailForgotSchema = z.object({
 
 export const resetPasswordByTokenSchema = z
   .object({
-    token: z.string().trim().min(32, "Invalid reset token"),
+    token: z.string().trim().min(32, "Invalid reset token").max(256, "Invalid reset token"),
     newPassword: passwordRuleSchema,
-    confirmPassword: z.string(),
+    confirmPassword: z.string().max(128, "Password confirmation is too long"),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
     message: "Passwords do not match",
@@ -86,9 +87,12 @@ export const resetPasswordByTokenSchema = z
 
 export const changePasswordSchema = z
   .object({
-    currentPassword: z.string().min(1, "Current password is required"),
+    currentPassword: z
+      .string()
+      .min(1, "Current password is required")
+      .max(128, "Current password is too long"),
     newPassword: passwordRuleSchema,
-    confirmPassword: z.string(),
+    confirmPassword: z.string().max(128, "Password confirmation is too long"),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
     message: "Passwords do not match",
@@ -104,7 +108,7 @@ export const recoveryResetSchema = z
       .min(8, "Enter your one-time recovery code (e.g. VG-XXXX-XXXX)")
       .max(32, "Recovery code is too long"),
     newPassword: passwordRuleSchema,
-    confirmPassword: z.string(),
+    confirmPassword: z.string().max(128, "Password confirmation is too long"),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
     message: "Passwords do not match",

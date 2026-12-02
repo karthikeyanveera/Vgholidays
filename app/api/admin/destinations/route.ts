@@ -104,7 +104,7 @@ export async function POST(req: Request) {
       startingPrice: d.startingPrice,
       rating: d.rating,
       image: d.image,
-      highlights: toInputJson(d.highlights),
+      highlights: d.highlights,
       howToReach: d.howToReach ? toInputJson(d.howToReach) : undefined,
       isPopular: d.isPopular,
       popularOrder: d.popularOrder,

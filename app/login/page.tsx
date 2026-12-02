@@ -1,17 +1,10 @@
-"use client";
+﻿"use client";
 
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
-import {
-  Phone,
-  Loader2,
-  ArrowRight,
-  Sparkles,
-  AlertCircle,
-  CheckCircle2,
-} from "lucide-react";
+import { Phone, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import PasswordField from "@/components/auth/PasswordField";
 import OfflineAuthNotice from "@/components/auth/OfflineAuthNotice";
@@ -90,7 +83,7 @@ function LoginFormContent() {
       <div className="min-h-[85vh] pt-28 pb-16 px-4 flex items-center justify-center">
         <m.div
           key={shakeKey}
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
           animate={
             prefersReducedMotion
               ? { opacity: 1 }
@@ -98,23 +91,12 @@ function LoginFormContent() {
               ? { opacity: 1, y: 0, x: [0, -8, 8, -5, 5, 0] }
               : { opacity: 1, y: 0, x: 0 }
           }
-          transition={{ duration: 0.3 }}
-          className="w-full max-w-md bg-white rounded-3xl border border-[#EADFC7] shadow-xl p-6 sm:p-8"
+          transition={{ duration: 0.25 }}
+          className="w-full max-w-sm bg-white rounded-3xl border border-[#EADFC7] shadow-xl p-6 sm:p-8"
         >
-          <div className="mb-6">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF3C4] text-[#2B2410] text-[11px] font-bold border border-[#F5B700]/40 mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-[#F5B700]" />
-              <span>Welcome Back</span>
-            </div>
-            <h1 className="font-serif text-3xl font-black text-[#2B2410]">
-              Login to VG Holidays
-            </h1>
-            <p className="text-xs sm:text-sm text-[#6E6243] mt-1">
-              {nextUrl !== "/"
-                ? "Sign in with your mobile number to view full itinerary details and enquire."
-                : "Access your saved trips, enquiries, and personalized holiday plans."}
-            </p>
-          </div>
+          <h1 className="font-serif text-2xl sm:text-3xl font-black text-[#2B2410] mb-6 text-center">
+            Sign in
+          </h1>
 
           <OfflineAuthNotice />
 
@@ -124,7 +106,7 @@ function LoginFormContent() {
               className="mb-4 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-start gap-2"
             >
               <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
-              <span>Password updated successfully. Sign in with your new password.</span>
+              <span>Password updated. Sign in with your new password.</span>
             </div>
           )}
 
@@ -132,7 +114,7 @@ function LoginFormContent() {
             <div
               role="alert"
               aria-live="assertive"
-              className="mb-4 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2"
+              className="mb-4 p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
@@ -145,7 +127,7 @@ function LoginFormContent() {
                 htmlFor="login-phone"
                 className="block text-xs font-bold uppercase tracking-wider text-[#2B2410]/80"
               >
-                Indian Mobile Number
+                Phone Number
               </label>
               <div className="relative">
                 <Phone className="w-4 h-4 text-[#F5B700] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -157,7 +139,7 @@ function LoginFormContent() {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="10-digit mobile (e.g. 9876543210)"
+                  placeholder="10-digit mobile number"
                   className="w-full min-h-[48px] pl-10 pr-4 py-3 rounded-2xl bg-[#FFFDF5] border border-[#EADFC7] text-base text-[#2B2410] placeholder:text-[#6E6243]/60 focus:outline-none focus:ring-2 focus:ring-[#F5B700]"
                 />
               </div>
@@ -171,45 +153,36 @@ function LoginFormContent() {
               autoComplete="current-password"
             />
 
-            <div className="flex items-center justify-end">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full min-h-[48px] rounded-full bg-[#2B2410] hover:bg-[#F5B700] text-[#F5B700] hover:text-[#2B2410] font-black text-sm flex items-center justify-center gap-2 shadow-md transition-colors disabled:opacity-70"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Signing in...</span>
+                </>
+              ) : (
+                <span>Sign in</span>
+              )}
+            </button>
+
+            <div className="pt-2 flex items-center justify-between text-xs">
               <Link
                 href={`/forgot-password?callbackUrl=${encodeURIComponent(nextUrl)}`}
-                className="text-xs font-bold text-[#2B2410] hover:text-[#E0A600] py-1.5"
+                className="font-semibold text-[#6E6243] hover:text-[#2B2410] underline underline-offset-2"
               >
                 Forgot password?
               </Link>
-            </div>
-
-            <div className="sticky bottom-2 pt-1">
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full min-h-[48px] rounded-full bg-[#2B2410] hover:bg-[#F5B700] text-[#F5B700] hover:text-[#2B2410] font-black text-sm flex items-center justify-center gap-2 shadow-lg transition-colors disabled:opacity-70"
+              <Link
+                href={`/signup?callbackUrl=${encodeURIComponent(nextUrl)}`}
+                className="font-semibold text-[#2B2410] hover:text-[#E0A600] underline underline-offset-2"
               >
-                {submitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Signing in...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Login</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
+                Sign up
+              </Link>
             </div>
           </form>
-
-          <div className="mt-6 pt-4 border-t border-[#EADFC7] text-center text-xs sm:text-sm text-[#6E6243]">
-            Don&apos;t have an account?{" "}
-            <Link
-              href={`/signup?callbackUrl=${encodeURIComponent(nextUrl)}`}
-              className="font-bold text-[#2B2410] underline underline-offset-2 hover:text-[#E0A600]"
-            >
-              Sign up
-            </Link>
-          </div>
         </m.div>
       </div>
     </LazyMotion>
@@ -221,7 +194,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <div className="min-h-[80vh] pt-28 flex items-center justify-center">
-          <div className="w-full max-w-md h-96 rounded-3xl bg-white border border-[#EADFC7] animate-pulse" />
+          <div className="w-full max-w-sm h-80 rounded-3xl bg-white border border-[#EADFC7] animate-pulse" />
         </div>
       }
     >

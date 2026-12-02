@@ -36,9 +36,9 @@ const homepagePatchSchema = z
     announcementEnabled: z.boolean().optional(),
     announcementText: z.string().trim().max(260).optional(),
     announcementHref: z.string().trim().max(200).optional(),
-    banners: z.array(bannerSchema).optional(),
-    marqueeDestinations: z.array(marqueeDestinationSchema).optional(),
-    sections: z.array(z.any()).optional(),
+    banners: z.array(bannerSchema).max(30).optional(),
+    marqueeDestinations: z.array(marqueeDestinationSchema).max(50).optional(),
+    sections: z.array(z.any()).max(30).optional(),
   })
   .optional();
 

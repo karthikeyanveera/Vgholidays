@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
@@ -180,7 +180,7 @@ export default function Navbar() {
           </Link>
 
           {/* 2. Middle: Nav Links (flex-1, centered, whitespace-nowrap, no overlap) */}
-          <div className="hidden lg:flex flex-1 items-center justify-center gap-0.5 xl:gap-1 min-w-0">
+          <div className="hidden xl:flex flex-1 items-center justify-center gap-0.5 xl:gap-1 min-w-0">
             {navLinks.map((link) => {
               const isActive =
                 link.href === "/"
@@ -209,7 +209,7 @@ export default function Navbar() {
           {/* 3. Right: Actions (shrink-0, gap-2) */}
           <div className="flex items-center gap-2 shrink-0">
             {/* Desktop/lg Right Side: ONLY Wishlist heart, Avatar (or Login), Enquire Now */}
-            <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <div className="hidden xl:flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setIsWishlistOpen(true)}
@@ -543,3 +543,4 @@ export default function Navbar() {
     </LazyMotion>
   );
 }
+

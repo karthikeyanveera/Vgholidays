@@ -5,7 +5,7 @@ import { recordAdminActivity } from "@/lib/admin-log";
 import { prisma } from "@/lib/prisma";
 
 const reorderSchema = z.object({
-  orderedIds: z.array(z.string().min(1)).min(1),
+  orderedIds: z.array(z.string().trim().min(1).max(120)).min(1).max(500),
 });
 
 export async function GET(req: Request) {

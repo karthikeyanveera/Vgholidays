@@ -17,21 +17,25 @@ import { useSiteConfig } from "@/context/SiteConfigContext";
 const groupEnquirySchema = z.object({
   contactName: z
     .string()
-    .min(2, { message: "Please enter your full name (at least 2 characters)" }),
+    .trim()
+    .min(2, { message: "Please enter your full name (at least 2 characters)" })
+    .max(100),
   phone: z
     .string()
+    .trim()
+    .max(20)
     .regex(/^[6-9]\d{9}$/, {
       message: "Please enter a valid 10-digit Indian mobile number",
     }),
-  email: z.string().email({ message: "Please enter a valid email address" }),
-  companyOrOrg: z.string().optional(),
-  groupType: z.string().min(1, { message: "Please select group type" }),
-  groupSize: z.string().min(1, { message: "Please enter estimated group size" }),
-  travelDates: z.string().min(1, { message: "Please enter tentative dates or month" }),
+  email: z.string().trim().email({ message: "Please enter a valid email address" }).max(160),
+  companyOrOrg: z.string().trim().max(150).optional(),
+  groupType: z.string().trim().min(1, { message: "Please select group type" }).max(80),
+  groupSize: z.string().trim().min(1, { message: "Please enter estimated group size" }).max(60),
+  travelDates: z.string().trim().min(1, { message: "Please enter tentative dates or month" }).max(100),
   isFlexible: z.boolean().default(false),
-  destinationIdeas: z.string().min(2, { message: "Please mention preferred destinations or themes" }),
-  budgetPerPerson: z.string().min(1, { message: "Please select budget per person" }),
-  specialNeeds: z.string().optional(),
+  destinationIdeas: z.string().trim().min(2, { message: "Please mention preferred destinations or themes" }).max(300),
+  budgetPerPerson: z.string().trim().min(1, { message: "Please select budget per person" }).max(100),
+  specialNeeds: z.string().trim().max(2000).optional(),
 });
 
 type GroupEnquiryData = z.infer<typeof groupEnquirySchema>;

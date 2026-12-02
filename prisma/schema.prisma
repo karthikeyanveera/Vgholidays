@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -95,7 +95,7 @@ model Destination {
   startingPrice   Int          @default(0)
   rating          Float        @default(4.8)
   image           String
-  highlights      Json         @default("[]")
+  highlights      String[]     @default([])
   howToReach      Json?
   isPopular       Boolean      @default(true)
   popularOrder    Int          @default(0)
@@ -136,18 +136,18 @@ model Package {
   heroImage         String
   thumbnail         String
   blurDataUrl       String?
-  images            Json         @default("[]")
+  images            String[]     @default([])
   itinerary         Json         @default("[]")
-  inclusions        Json         @default("[]")
-  exclusions        Json         @default("[]")
-  activities        Json         @default("[]")
-  travelType        Json         @default("[]")
+  inclusions        String[]     @default([])
+  exclusions        String[]     @default([])
+  activities        String[]     @default([])
+  travelType        String[]     @default([])
   accommodation     String
   transportation    String
   meals             String       @default("")
   bestTimeToVisit   String       @default("")
-  preferenceTags    Json         @default("[]")
-  unverifiedTags    Json         @default("[]")
+  preferenceTags    String[]     @default([])
+  unverifiedTags    String[]     @default([])
   fitnessLevel      String       @default("Moderate fitness")
   faqs              Json         @default("[]")
   route             Json?
@@ -183,10 +183,10 @@ model Tour {
   summary            String
   description        String
   heroImage          String
-  images             Json         @default("[]")
+  images             String[]     @default([])
   itinerary          Json         @default("[]")
   availabilityStatus String       @default("AVAILABLE") // AVAILABLE | LIMITED | SEASONAL | SOLD_OUT
-  availableDates     Json         @default("[]")
+  availableDates     String[]     @default([])
   maxGroupSize       Int?
   isFeatured         Boolean      @default(false)
   isPublished        Boolean      @default(true)
@@ -207,7 +207,7 @@ model Offer {
   discountPercent Int       @default(0)
   promoCode       String
   description     String
-  perks           Json      @default("[]")
+  perks           String[]  @default([])
   image           String
   startsAt        DateTime?
   expiresAt       DateTime?
