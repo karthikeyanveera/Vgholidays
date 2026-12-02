@@ -146,10 +146,10 @@ export async function PATCH(req: Request) {
       tagline: d.tagline || "Journeys Across India",
       whatsappNumber: waDigits || "918870382989",
       phoneDisplay: d.phoneDisplay || "+91 88703 82989",
-      contactEmail: d.contactEmail || "info@vgholidays.in",
+      contactEmail: d.contactEmail || "vgholidays579@gmail.com",
       address:
         d.address ||
-        "VG Holidays Suite 402, Tourism Plaza, New Delhi, India 110001",
+        "Ground Floor, 9/348/123, SK Complex, Pachapalayam Road, Siruvani Nagar, Near Bus Stop, Pachapalayam, Coimbatore, Tamil Nadu 641010",
       workingHours: d.workingHours || "Mon - Sat: 9:00 AM - 8:00 PM IST",
       instagramUrl: d.instagramUrl ?? "https://instagram.com",
       facebookUrl: d.facebookUrl ?? "https://facebook.com",

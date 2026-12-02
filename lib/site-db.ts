@@ -255,10 +255,10 @@ export const getSiteSettings = unstable_cache(
         "Hello, I am interested in the [Package Name] package.\n\nPlease share more details about:\n- Package price\n- Travel dates\n- Availability\n- Inclusions and exclusions",
       businessName: row?.businessName || "VG Holidays",
       tagline: row?.tagline || "Journeys Across India",
-      contactEmail: row?.contactEmail || "info@vgholidays.in",
+      contactEmail: row?.contactEmail || "vgholidays579@gmail.com",
       address:
         row?.address ||
-        "VG Holidays Suite 402, Tourism Plaza, New Delhi, India 110001",
+        "Ground Floor, 9/348/123, SK Complex, Pachapalayam Road, Siruvani Nagar, Near Bus Stop, Pachapalayam, Coimbatore, Tamil Nadu 641010",
       workingHours: row?.workingHours || "Mon - Sat: 9:00 AM - 8:00 PM IST",
       instagramUrl: row?.instagramUrl || "https://instagram.com",
       facebookUrl: row?.facebookUrl || "https://facebook.com",

@@ -87,19 +87,22 @@ export default async function RootLayout({
     description:
       "Premium Indian travel agency providing handcrafted domestic holiday packages, personalized itineraries, verified stays, and private transportation across India.",
     url: "https://vgholidays.in",
+    email: siteSettings.contactEmail || "vgholidays579@gmail.com",
     telephone: `+${siteSettings.whatsappNumber}`,
     priceRange: "₹₹ - ₹₹₹",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "VG Holidays Suite 402, Tourism Plaza",
-      addressLocality: "New Delhi",
-      postalCode: "110001",
+      streetAddress:
+        "Ground Floor, 9/348/123, SK Complex, Pachapalayam Road, Siruvani Nagar, Near Bus Stop, Pachapalayam",
+      addressLocality: "Coimbatore",
+      addressRegion: "Tamil Nadu",
+      postalCode: "641010",
       addressCountry: "IN",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: "28.6139",
-      longitude: "77.2090",
+      latitude: "11.0168",
+      longitude: "76.9558",
     },
     openingHoursSpecification: [
       {

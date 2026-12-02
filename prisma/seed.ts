@@ -378,6 +378,9 @@ async function main() {
       data: {
         id: "default",
         whatsappNumber: normalizedWa,
+        contactEmail: "vgholidays579@gmail.com",
+        address:
+          "Ground Floor, 9/348/123, SK Complex, Pachapalayam Road, Siruvani Nagar, Near Bus Stop, Pachapalayam, Coimbatore, Tamil Nadu 641010",
         homepageConfig: toJson(DEFAULT_HOMEPAGE_CONFIG),
         websiteContent: toJson(DEFAULT_WEBSITE_CONTENT),
       },

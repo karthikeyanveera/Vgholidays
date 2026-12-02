@@ -417,7 +417,7 @@ export default async function PackageDetailShell({
               VG Holidays Private Itinerary Desk
             </div>
             <div className="text-[10pt] text-gray-600 mt-1">
-              www.vgholidays.in • info@vgholidays.in
+              www.vgholidays.in • {siteSettings.contactEmail}
             </div>
           </div>
         </div>
