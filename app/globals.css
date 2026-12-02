@@ -148,3 +148,15 @@ body {
     display: block !important;
   }
 }
+
+
+/* ios-safari-no-zoom: prevent Safari auto-zoom in both portrait and landscape on touch devices */
+@media (max-width: 1024px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}

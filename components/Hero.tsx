@@ -85,7 +85,7 @@ export default function Hero({
                 />
                 <text>
                   <textPath href="#circlePath" startOffset="0%">
-                    • JOURNEYS ACROSS INDIA • VG HOLIDAYS • CURATED ROUTES
+                    â€¢ JOURNEYS ACROSS INDIA â€¢ VG HOLIDAYS â€¢ CURATED ROUTES
                   </textPath>
                 </text>
               </svg>
@@ -112,7 +112,7 @@ export default function Hero({
           </m.div>
 
           {/* Main Heading */}
-          <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.08] max-w-4xl text-balance drop-shadow-md">
+          <h1 className="font-serif text-3xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.08] max-w-4xl text-balance drop-shadow-md">
             {words.map((word, idx) => (
               <span
                 key={idx}
@@ -191,8 +191,8 @@ export default function Hero({
             <MapPin className="w-3.5 h-3.5 text-brand-yellow" />
             <span>
               {activeHeroImage === DEFAULT_HOMEPAGE_CONFIG.heroImage
-                ? "Dal Lake, Srinagar, Kashmir – Authentic Location Photography"
-                : "Handcrafted India Journeys – VG Holidays Featured Visual"}
+                ? "Dal Lake, Srinagar, Kashmir â€“ Authentic Location Photography"
+                : "Handcrafted India Journeys â€“ VG Holidays Featured Visual"}
             </span>
           </m.div>
         </div>
