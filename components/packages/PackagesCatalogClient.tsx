@@ -310,7 +310,7 @@ export default function PackagesCatalogClient({
                   alt="Munnar Kerala"
                   fill
                   sizes="160px"
-                  className="object-cover"
+                  className="object-cover object-center"
                 />
               </div>
 

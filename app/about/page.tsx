@@ -30,14 +30,14 @@ export default function AboutPage() {
       {/* Main Photographic Story Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
         <div className="lg:col-span-6 relative">
-          <div className="relative h-96 sm:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl border border-[#EADFC7]">
+          <div className="relative aspect-[16/10] sm:aspect-[16/9] md:h-96 lg:h-[500px] md:aspect-auto w-full rounded-3xl overflow-hidden shadow-2xl border border-[#EADFC7]">
             <Image
               src="/images/kashmir-dal-lake.jpg"
               alt="Shikara on Dal Lake Kashmir - VG Holidays"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 text-white">

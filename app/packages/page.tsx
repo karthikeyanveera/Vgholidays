@@ -48,7 +48,7 @@ export default async function PackagesPage({ searchParams }: PackagesPageProps) 
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="h-96 rounded-3xl bg-white border border-[#EADFC7] animate-pulse"
+                  className="aspect-[16/10] sm:aspect-[16/9] md:h-96 md:aspect-auto rounded-3xl bg-white border border-[#EADFC7] animate-pulse"
                 />
               ))}
             </div>

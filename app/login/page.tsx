@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
@@ -194,7 +194,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <div className="min-h-[80vh] pt-28 flex items-center justify-center">
-          <div className="w-full max-w-sm h-80 rounded-3xl bg-white border border-[#EADFC7] animate-pulse" />
+          <div className="w-full max-w-sm aspect-[16/10] sm:aspect-[16/9] md:h-80 md:aspect-auto rounded-3xl bg-white border border-[#EADFC7] animate-pulse" />
         </div>
       }
     >

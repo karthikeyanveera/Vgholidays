@@ -18,9 +18,9 @@ export default function StoryBar() {
     <>
       <section
         aria-label="Destination Stories"
-        className="py-6 px-4 sm:px-8 max-w-7xl mx-auto border-b border-[#EADFC7]/70"
+        className="py-6 px-4 sm:px-8 max-w-7xl mx-auto border-b border-[#EADFC7]/70 w-full min-w-0"
       >
-        <div className="flex items-center gap-4 sm:gap-6 overflow-x-auto scrollbar-none py-2">
+        <div className="flex items-center gap-4 sm:gap-6 overflow-x-auto max-w-full min-w-0 scrollbar-none py-2">
           {/* Label Badge */}
           <div className="flex flex-col items-center justify-center shrink-0 pr-2 border-r border-[#EADFC7]">
             <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-brand-cream border-2 border-dashed border-[#F5B700] flex items-center justify-center text-[#2B2410] mb-1">
@@ -50,7 +50,7 @@ export default function StoryBar() {
                     sizes="80px"
                     placeholder="blur"
                     blurDataURL={getBlurDataUrl(story.avatar)}
-                    className="object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="object-cover object-center group-hover:scale-110 transition-transform duration-500"
                   />
                 </div>
               </div>

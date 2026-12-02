@@ -26,7 +26,7 @@ export default function PackageGalleryIsland({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-12">
       {/* Large Featured Photo (priority LCP image) */}
-      <div className="lg:col-span-8 relative h-80 sm:h-[460px] rounded-3xl overflow-hidden shadow-card border border-[#EADFC7]">
+      <div className="lg:col-span-8 relative aspect-[16/10] sm:aspect-[16/9] md:h-80 lg:h-[460px] md:aspect-auto rounded-3xl overflow-hidden shadow-card border border-[#EADFC7]">
         <Image
           src={activePhoto.src}
           alt={title}
@@ -35,7 +35,7 @@ export default function PackageGalleryIsland({
           sizes="(max-width: 1024px) 100vw, 66vw"
           placeholder="blur"
           blurDataURL={activePhoto.blur}
-          className="object-cover"
+          className="object-cover object-center"
         />
       </div>
 
@@ -69,7 +69,7 @@ export default function PackageGalleryIsland({
                   sizes="(max-width: 1024px) 33vw, 25vw"
                   placeholder="blur"
                   blurDataURL={item.blur}
-                  className="object-cover"
+                  className="object-cover object-center"
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-brand-cream/60 text-[11px] font-bold text-brand-brown px-2 text-center">

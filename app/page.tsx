@@ -39,7 +39,7 @@ export default async function HomePage() {
   const hp = siteSettings.homepageConfig;
 
   return (
-    <div className="flex flex-col w-full overflow-hidden">
+    <div className="flex flex-col w-full max-w-full min-w-0 overflow-x-clip">
       {/* 1. Cinematic Hero Section */}
       <Hero
         heroPill={hp.heroPill}

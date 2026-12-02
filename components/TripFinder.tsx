@@ -102,7 +102,7 @@ export default function TripFinder({ packages }: TripFinderProps) {
     selectedPreference !== "all";
 
   return (
-    <section id="finder" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section id="finder" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto w-full min-w-0">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
         <div className="inline-flex items-center gap-2 mb-3">
@@ -124,8 +124,8 @@ export default function TripFinder({ packages }: TripFinderProps) {
       </div>
 
       {/* Filter Control Box */}
-      <div className="bg-white rounded-3xl border border-[#EADFC7] shadow-xl p-6 sm:p-8 mb-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="bg-white rounded-3xl border border-[#EADFC7] shadow-xl p-6 sm:p-8 mb-12 w-full max-w-full min-w-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full min-w-0">
           {/* 1. Destination / Region */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-brand-brown/70 mb-2">
@@ -260,17 +260,17 @@ export default function TripFinder({ packages }: TripFinderProps) {
 
       {/* Matching Results Grid */}
       {filteredPackages.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 w-full max-w-full min-w-0">
           {filteredPackages.map((pkg) => {
             const isSaved = wishlist.includes(pkg.id);
 
             return (
               <div
                 key={pkg.id}
-                className="group bg-white rounded-3xl border border-[#EADFC7] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col"
+                className="group w-full max-w-full min-w-0 bg-white rounded-3xl border border-[#EADFC7] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col"
               >
                 {/* Image & Wishlist Button */}
-                <div className="relative h-60 w-full overflow-hidden">
+                <div className="relative aspect-[16/10] sm:aspect-[16/9] md:h-80 md:aspect-auto w-full overflow-hidden">
                   <Image
                     src={getThumbUrl(pkg.image)}
                     alt={pkg.title}
@@ -278,7 +278,7 @@ export default function TripFinder({ packages }: TripFinderProps) {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     placeholder="blur"
                     blurDataURL={getBlurDataUrl(pkg.image)}
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
@@ -324,7 +324,7 @@ export default function TripFinder({ packages }: TripFinderProps) {
                 </div>
 
                 {/* Content */}
-                <div className="p-6 flex flex-col justify-between flex-1">
+                <div className="p-6 flex flex-col justify-between flex-1 min-w-0">
                   <div>
                     <h3 className="font-serif text-xl font-bold text-brand-brown group-hover:text-brand-yellow-hover transition-colors">
                       {pkg.title}
@@ -345,7 +345,7 @@ export default function TripFinder({ packages }: TripFinderProps) {
                     </div>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#EADFC7] flex items-center justify-between">
+                  <div className="mt-6 pt-4 border-t border-[#EADFC7] flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <span className="text-[10px] uppercase font-bold text-brand-brown-muted">
                         Starting from

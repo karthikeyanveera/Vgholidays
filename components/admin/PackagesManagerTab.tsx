@@ -416,7 +416,7 @@ export default function PackagesManagerTab({ onStatsChanged }: PackagesManagerTa
                 <img
                   src={pkg.heroImage}
                   alt={pkg.title}
-                  className="w-20 h-16 sm:w-24 sm:h-18 rounded-xl object-cover bg-[#EFE6D2] shrink-0 border border-[#EADFC7]"
+                  className="w-20 h-16 sm:w-24 sm:h-18 rounded-xl object-cover object-center bg-[#EFE6D2] shrink-0 border border-[#EADFC7]"
                 />
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">

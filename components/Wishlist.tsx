@@ -72,7 +72,7 @@ export default function WishlistDrawer() {
                       alt={pkg.title}
                       fill
                       sizes="80px"
-                      className="object-cover"
+                      className="object-cover object-center"
                     />
                   </div>
 

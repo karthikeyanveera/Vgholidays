@@ -50,7 +50,7 @@ export default function TravelGallery() {
   }, [lightboxIndex, nextImage, prevImage]);
 
   return (
-    <section className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto w-full min-w-0">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
         <div className="inline-flex items-center gap-2 mb-3">
@@ -72,7 +72,7 @@ export default function TravelGallery() {
       </div>
 
       {/* Category Pills */}
-      <div className="flex items-center justify-center gap-2 overflow-x-auto pb-4 mb-10 scrollbar-none">
+      <div className="flex flex-wrap items-center justify-center gap-2 pb-4 mb-10 w-full max-w-full min-w-0">
         {categories.map((cat) => (
           <button
             key={cat}
@@ -90,17 +90,17 @@ export default function TravelGallery() {
       </div>
 
       {/* Asymmetric Masonry-style Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-full min-w-0">
         {filteredItems.map((item, index) => {
           // Asymmetric height alternation for editorial feel
           const isTaller = index % 4 === 0 || index % 5 === 2;
-          const heightClass = isTaller ? "h-96" : "h-72";
+          const heightClass = isTaller ? "aspect-[16/10] sm:aspect-[16/9] md:h-96 md:aspect-auto" : "aspect-[16/10] sm:aspect-[16/9] md:h-80 md:aspect-auto";
 
           return (
             <div
               key={item.id}
               onClick={() => openLightbox(index)}
-              className={`group relative ${heightClass} rounded-3xl overflow-hidden cursor-pointer shadow-card hover:shadow-card-hover transition-all duration-500 border border-[#EADFC7] bg-brand-dark`}
+              className={`group relative w-full max-w-full min-w-0 ${heightClass} rounded-3xl overflow-hidden cursor-pointer shadow-card hover:shadow-card-hover transition-all duration-500 border border-[#EADFC7] bg-brand-dark`}
             >
               <Image
                 src={getThumbUrl(item.image)}
@@ -109,7 +109,7 @@ export default function TravelGallery() {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 placeholder="blur"
                 blurDataURL={getBlurDataUrl(item.image)}
-                className="object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
+                className="w-full object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/85 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
 

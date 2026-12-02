@@ -108,9 +108,9 @@ export default function HorizontalDestinations() {
   };
 
   return (
-    <section className="py-20 sm:py-28 bg-[#201A0B] text-white overflow-hidden relative border-y border-[#F5B700]/20">
+    <section className="py-20 sm:py-28 bg-[#201A0B] text-white overflow-hidden relative border-y border-[#F5B700]/20 w-full max-w-full min-w-0">
       {/* Editorial Header */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 mb-10 sm:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 mb-10 sm:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6 min-w-0">
         <div>
           <div className="flex items-center gap-2 mb-3">
             <span className="font-serif font-black text-xs text-[#F5B700]/70 tracking-widest section-badge">
@@ -154,16 +154,16 @@ export default function HorizontalDestinations() {
       {/* Horizontal Carousel Track */}
       <div
         ref={containerRef}
-        className="flex gap-6 sm:gap-8 overflow-x-auto px-5 sm:px-8 pb-8 pt-2 scrollbar-none snap-x snap-mandatory"
+        className="flex gap-6 sm:gap-8 overflow-x-auto max-w-full min-w-0 px-5 sm:px-8 pb-8 pt-2 scrollbar-none snap-x snap-mandatory"
         style={{ scrollBehavior: "smooth" }}
       >
         {storytellingDestinations.map((dest, idx) => (
           <div
             key={dest.id}
-            className="shrink-0 w-[85vw] sm:w-[480px] lg:w-[540px] snap-center group relative rounded-3xl overflow-hidden bg-brand-dark/80 border border-white/15 shadow-2xl transition-all duration-500 hover:border-brand-yellow/60"
+            className="shrink-0 w-[85vw] sm:w-[480px] lg:w-[540px] max-w-full snap-center group relative rounded-3xl overflow-hidden bg-brand-dark/80 border border-white/15 shadow-2xl transition-all duration-500 hover:border-brand-yellow/60"
           >
             {/* Story Image Container */}
-            <div className="relative h-[400px] sm:h-[460px] w-full overflow-hidden">
+            <div className="relative aspect-[16/10] sm:aspect-[16/9] md:h-80 lg:h-[460px] md:aspect-auto w-full overflow-hidden">
               <Image
                 src={getThumbUrl(dest.image)}
                 alt={dest.name}
@@ -171,7 +171,7 @@ export default function HorizontalDestinations() {
                 sizes="(max-width: 640px) 85vw, 540px"
                 placeholder="blur"
                 blurDataURL={getBlurDataUrl(dest.image)}
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                className="w-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent" />
 

@@ -66,7 +66,7 @@ export default function PackageCard({ pkg, featured = false }: PackageCardProps)
 
   return (
     <article
-      className={`group relative bg-white rounded-3xl border border-[#EADFC7] shadow-card hover:shadow-card-hover transition-all duration-500 flex flex-col overflow-hidden will-change-transform ${
+      className={`group relative w-full max-w-full min-w-0 bg-white rounded-3xl border border-[#EADFC7] shadow-card hover:shadow-card-hover transition-all duration-500 flex flex-col overflow-hidden will-change-transform ${
         featured
           ? "md:col-span-2 lg:col-span-2 ring-2 ring-[#F5B700]/30"
           : ""
@@ -77,7 +77,7 @@ export default function PackageCard({ pkg, featured = false }: PackageCardProps)
       <div className="absolute -top-1.5 left-7 w-3.5 h-3.5 rounded-full bg-[#F5B700] border-2 border-[#2B2410] z-20 shadow-sm pointer-events-none hidden sm:block" />
 
       {/* Image Container */}
-      <div className={`relative w-full overflow-hidden bg-brand-dark ${featured ? "h-72 sm:h-80 lg:h-96" : "h-64 sm:h-72"}`}>
+      <div className={`relative w-full overflow-hidden bg-brand-dark ${featured ? "aspect-[16/10] sm:aspect-[16/9] md:h-80 lg:h-96 md:aspect-auto" : "aspect-[16/10] sm:aspect-[16/9] md:h-80 md:aspect-auto"}`}>
         <Image
           src={getThumbUrl(pkg.image)}
           alt={`${pkg.title} - ${pkg.destinationName}`}
@@ -85,7 +85,7 @@ export default function PackageCard({ pkg, featured = false }: PackageCardProps)
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           placeholder="blur"
           blurDataURL={getBlurDataUrl(pkg.image)}
-          className="object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
+          className="w-full object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
         />
 
         {/* Lighting sheen effect on hover */}
@@ -199,7 +199,7 @@ export default function PackageCard({ pkg, featured = false }: PackageCardProps)
         </div>
 
         {/* Pricing and Action Button (No clipping at bottom) */}
-        <div className="pt-4 border-t border-[#EADFC7] flex items-end justify-between gap-3">
+        <div className="pt-4 border-t border-[#EADFC7] flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="text-[10px] uppercase font-bold tracking-wider text-brand-brown-muted">
               Starting from

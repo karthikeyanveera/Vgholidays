@@ -352,7 +352,7 @@ export default function SiteEditorTab() {
               <img
                 src={hp.heroImage}
                 alt="Hero banner preview"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-center"
               />
             </div>
             <input

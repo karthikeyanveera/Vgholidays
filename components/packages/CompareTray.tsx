@@ -54,7 +54,7 @@ export default function CompareTray() {
                 key={pkg.id}
                 className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-[#F5B700] shrink-0 group"
               >
-                <Image src={pkg.image} alt={pkg.title} fill sizes="40px" className="object-cover" />
+                <Image src={pkg.image} alt={pkg.title} fill sizes="40px" className="object-cover object-center" />
                 <button
                   type="button"
                   onClick={() => removeFromCompare(pkg.id)}

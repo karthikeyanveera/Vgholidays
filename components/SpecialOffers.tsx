@@ -17,7 +17,7 @@ export default function SpecialOffers() {
   };
 
   return (
-    <section className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto w-full min-w-0">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18">
         <div className="inline-flex items-center gap-2 mb-3">
@@ -39,14 +39,14 @@ export default function SpecialOffers() {
       </div>
 
       {/* Offers Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-full min-w-0">
         {specialOffers.map((offer) => (
           <div
             key={offer.id}
-            className="group bg-white rounded-3xl border border-[#EADFC7] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between"
+            className="group w-full max-w-full min-w-0 bg-white rounded-3xl border border-[#EADFC7] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between"
           >
             {/* Top Image & Badge */}
-            <div className="relative h-56 sm:h-64 w-full overflow-hidden">
+            <div className="relative aspect-[16/10] sm:aspect-[16/9] md:h-80 md:aspect-auto w-full overflow-hidden">
               <Image
                 src={getThumbUrl(offer.image)}
                 alt={offer.title}
@@ -54,7 +54,7 @@ export default function SpecialOffers() {
                 sizes="(max-width: 768px) 100vw, 50vw"
                 placeholder="blur"
                 blurDataURL={getBlurDataUrl(offer.image)}
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                className="w-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-black/30 to-transparent" />
 

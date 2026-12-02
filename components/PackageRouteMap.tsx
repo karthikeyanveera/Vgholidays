@@ -242,7 +242,7 @@ export default function PackageRouteMap({
         <div className="relative">
           <div
             ref={mapContainerRef}
-            className="w-full h-[320px] sm:h-[420px] bg-[#EFE9DA] relative z-10"
+            className="w-full aspect-[16/10] sm:aspect-[16/9] md:h-80 md:aspect-auto bg-[#EFE9DA] relative z-10"
             style={{ minHeight: "300px" }}
           >
             {(!shouldLoadMap || !mapReady) && (
@@ -270,7 +270,7 @@ export default function PackageRouteMap({
           </div>
 
           {/* Interactive Stops Strip */}
-          <div className="p-4 sm:p-5 bg-white border-t border-[#EADFC7] flex items-center gap-2 overflow-x-auto scrollbar-none">
+          <div className="p-4 sm:p-5 bg-white border-t border-[#EADFC7] flex flex-wrap sm:flex-nowrap items-center gap-2 sm:overflow-x-auto max-w-full min-w-0 scrollbar-none">
             <span className="text-[11px] font-bold uppercase tracking-wider text-brand-brown-muted shrink-0 mr-1">
               Select Stop:
             </span>

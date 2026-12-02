@@ -219,7 +219,7 @@ export default function PackageImageManager({
                   <img
                     src={url}
                     alt={`Package gallery item ${idx + 1}`}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-center"
                   />
                   {isCover && (
                     <span className="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#2B2410] text-[#F5B700] text-[10px] font-bold">

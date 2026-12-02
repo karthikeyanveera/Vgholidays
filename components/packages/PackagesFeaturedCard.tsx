@@ -61,7 +61,7 @@ export default function PackagesFeaturedCard({ pkg }: PackagesFeaturedCardProps)
   };
 
   return (
-    <article className="group relative bg-white rounded-3xl sm:rounded-[36px] border border-[#EADFC7] shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden mb-12">
+    <article className="group relative w-full max-w-full min-w-0 bg-white rounded-3xl sm:rounded-[36px] border border-[#EADFC7] shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden mb-12">
       {/* Featured Ribbon Badge */}
       <div className="absolute top-6 left-6 z-20 flex items-center gap-2">
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F5B700] text-[#2B2410] font-black text-xs shadow-md tracking-wider uppercase">
@@ -73,9 +73,9 @@ export default function PackagesFeaturedCard({ pkg }: PackagesFeaturedCardProps)
         </span>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch w-full max-w-full min-w-0">
         {/* Left 7 Cols: Wide Panoramic Photograph */}
-        <div className="lg:col-span-7 relative h-72 sm:h-96 lg:h-[460px] overflow-hidden bg-brand-dark">
+        <div className="lg:col-span-7 relative w-full aspect-[16/10] sm:aspect-[16/9] md:h-80 lg:h-[460px] md:aspect-auto overflow-hidden bg-brand-dark">
           <Image
             src={pkg.image}
             alt={pkg.title}
@@ -83,7 +83,7 @@ export default function PackagesFeaturedCard({ pkg }: PackagesFeaturedCardProps)
             sizes="(max-width: 1024px) 100vw, 60vw"
             placeholder="blur"
             blurDataURL={getBlurDataUrl(pkg.image)}
-            className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+            className="w-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1C170A]/85 via-black/20 to-transparent lg:hidden" />
 
@@ -124,7 +124,7 @@ export default function PackagesFeaturedCard({ pkg }: PackagesFeaturedCardProps)
         </div>
 
         {/* Right 5 Cols: Editorial Package Narrative */}
-        <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white space-y-6">
+        <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white space-y-6 min-w-0">
           <div>
             <div className="flex items-center gap-2 text-xs text-brand-brown-muted mb-2">
               <span className="flex items-center gap-1 font-semibold text-[#2B2410]">
@@ -185,7 +185,7 @@ export default function PackagesFeaturedCard({ pkg }: PackagesFeaturedCardProps)
           </div>
 
           {/* Pricing & CTA */}
-          <div className="pt-6 border-t border-[#EADFC7] flex items-center justify-between gap-4">
+          <div className="pt-6 border-t border-[#EADFC7] flex flex-wrap items-center justify-between gap-3">
             <div>
               <span className="text-[10px] uppercase font-bold text-brand-brown-muted tracking-wider block">
                 Starting from

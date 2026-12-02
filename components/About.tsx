@@ -6,11 +6,11 @@ import { getBlurDataUrl } from "@/lib/image-blur";
 
 export default function About() {
   return (
-    <section id="about" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <section id="about" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto w-full min-w-0">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center w-full min-w-0">
         {/* Left Column: Image Composition */}
-        <div className="lg:col-span-6 relative">
-          <div className="relative h-96 sm:h-[480px] w-full rounded-3xl sm:rounded-[36px] overflow-hidden shadow-2xl border border-[#EADFC7]">
+        <div className="lg:col-span-6 relative min-w-0">
+          <div className="relative aspect-[16/10] sm:aspect-[16/9] md:h-80 lg:h-[480px] md:aspect-auto w-full rounded-3xl sm:rounded-[36px] overflow-hidden shadow-2xl border border-[#EADFC7]">
             <Image
               src="/images/photo-1593693397690-362cb9666fc2.webp"
               alt="Munnar Tea Hills Kerala - VG Holidays"
@@ -18,7 +18,7 @@ export default function About() {
               sizes="(max-width: 1024px) 100vw, 50vw"
               placeholder="blur"
               blurDataURL={getBlurDataUrl("/images/photo-1593693397690-362cb9666fc2.webp")}
-              className="object-cover"
+              className="object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 

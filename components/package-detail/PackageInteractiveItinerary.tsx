@@ -9,7 +9,7 @@ import type { PackageRoute } from "@/data/routes";
 const PackageRouteMap = dynamic(() => import("@/components/PackageRouteMap"), {
   ssr: false,
   loading: () => (
-    <div className="h-[320px] sm:h-[420px] w-full rounded-3xl bg-[#EADFC7]/30 flex items-center justify-center text-xs text-brand-brown-muted font-serif">
+    <div className="aspect-[16/10] sm:aspect-[16/9] md:h-80 md:aspect-auto w-full rounded-3xl bg-[#EADFC7]/30 flex items-center justify-center text-xs text-brand-brown-muted font-serif">
       Loading OpenStreetMap circuit route...
     </div>
   ),

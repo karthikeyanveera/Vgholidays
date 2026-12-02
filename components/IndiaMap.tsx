@@ -35,7 +35,7 @@ export default function IndiaMap() {
       </div>
 
       {/* Map Explorer Container */}
-      <div className="bg-[#201A0B] rounded-3xl sm:rounded-[36px] border border-[#EADFC7]/20 p-6 sm:p-10 lg:p-12 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-white relative overflow-hidden">
+      <div className="bg-[#201A0B] rounded-3xl sm:rounded-[36px] border border-[#EADFC7]/20 p-6 sm:p-10 lg:p-12 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-white relative overflow-hidden w-full max-w-full min-w-0">
         {/* Subtle Map Ambient Glow */}
         <div className="absolute -top-32 -left-32 w-80 h-80 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -131,15 +131,15 @@ export default function IndiaMap() {
         </div>
 
         {/* Right Side: Selected Destination Reveal Card */}
-        <div className="lg:col-span-5 bg-white/5 rounded-3xl p-6 sm:p-8 border border-white/10 backdrop-blur-md flex flex-col justify-between">
+        <div className="lg:col-span-5 w-full max-w-full min-w-0 bg-white/5 rounded-3xl p-6 sm:p-8 border border-white/10 backdrop-blur-md flex flex-col justify-between">
           <div>
-            <div className="relative h-56 sm:h-64 w-full rounded-2xl overflow-hidden mb-5">
+            <div className="relative aspect-[16/10] sm:aspect-[16/9] md:h-80 md:aspect-auto w-full rounded-2xl overflow-hidden mb-5">
               <Image
                 src={selectedDestination.image}
                 alt={selectedDestination.name}
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
+                className="w-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
 

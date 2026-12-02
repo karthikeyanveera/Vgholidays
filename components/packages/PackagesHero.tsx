@@ -43,7 +43,7 @@ export default function PackagesHero({ packageCount }: PackagesHeroProps) {
 
   return (
     <LazyMotion features={domAnimation}>
-    <section className="relative w-full h-[52vh] sm:h-[58vh] lg:h-[62vh] min-h-[420px] max-h-[640px] flex items-center justify-center overflow-hidden bg-[#1A1509] text-white">
+    <section className="relative w-full h-[52vh] sm:h-[58vh] lg:h-[62vh] min-h-[380px] sm:min-h-[440px] max-h-[640px] flex items-center justify-center overflow-hidden bg-[#1A1509] text-white">
       {/* Background Slides with Crossfade */}
       <AnimatePresence mode="sync">
         <m.div

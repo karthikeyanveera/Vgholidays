@@ -611,7 +611,7 @@ _Sent via VG Holidays Travel Planner_`;
 
 export default function EnquiryForm(props: EnquiryFormProps) {
   return (
-    <Suspense fallback={<div className="py-20 max-w-7xl mx-auto px-4 sm:px-8"><div className="h-96 rounded-3xl bg-white border border-[#EADFC7] animate-pulse" /></div>}>
+    <Suspense fallback={<div className="py-20 max-w-7xl mx-auto px-4 sm:px-8"><div className="aspect-[16/10] sm:aspect-[16/9] md:h-96 md:aspect-auto rounded-3xl bg-white border border-[#EADFC7] animate-pulse" /></div>}>
       <EnquiryFormInner {...props} />
     </Suspense>
   );

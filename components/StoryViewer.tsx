@@ -181,7 +181,7 @@ export default function StoryViewer({
                 src={currentStory.avatar}
                 alt={currentStory.destinationName}
                 fill
-                className="object-cover"
+                className="object-cover object-center"
               />
             </div>
             <div>
@@ -211,7 +211,7 @@ export default function StoryViewer({
             fill
             priority
             sizes="(max-width: 768px) 100vw, 480px"
-            className="object-cover"
+            className="object-cover object-center"
           />
           {/* Subtle gradient overlays */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/40" />

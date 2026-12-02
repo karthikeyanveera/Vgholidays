@@ -8,7 +8,7 @@ export const LazyPackageCustomizer = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="bg-white rounded-3xl border border-[#EADFC7] p-6 sm:p-8 h-96 animate-pulse" />
+      <div className="bg-white rounded-3xl border border-[#EADFC7] p-6 sm:p-8 aspect-[16/10] sm:aspect-[16/9] md:h-96 md:aspect-auto animate-pulse" />
     ),
   }
 );

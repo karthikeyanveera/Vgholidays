@@ -65,7 +65,7 @@ export default function PackageListItem({ pkg }: PackageListItemProps) {
           sizes="(max-width: 768px) 100vw, 256px"
           placeholder="blur"
           blurDataURL={getBlurDataUrl(pkg.image)}
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#2B2410] shadow-sm">
           {pkg.destinationName}

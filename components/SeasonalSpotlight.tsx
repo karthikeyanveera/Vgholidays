@@ -39,9 +39,9 @@ export default function SeasonalSpotlight({ packages }: SeasonalSpotlightProps) 
   };
 
   return (
-    <section id="seasonal" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section id="seasonal" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto w-full min-w-0">
       {/* Editorial Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 min-w-0">
         <div>
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="font-serif font-black text-xs text-[#2B2410]/50 tracking-widest section-badge">
@@ -62,7 +62,7 @@ export default function SeasonalSpotlight({ packages }: SeasonalSpotlightProps) 
         </div>
 
         {/* Season Selector Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none bg-white p-1.5 rounded-full border border-[#EADFC7] shadow-sm">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 w-full max-w-full min-w-0 bg-white p-1.5 rounded-2xl sm:rounded-full border border-[#EADFC7] shadow-sm">
           {seasonsData.map((s) => {
             const Icon = getSeasonIcon(s.id);
             const isSelected = selectedSeasonId === s.id;
@@ -118,7 +118,7 @@ export default function SeasonalSpotlight({ packages }: SeasonalSpotlightProps) 
       </div>
 
       {/* Recommended Seasonal Packages Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 w-full max-w-full min-w-0">
         {seasonalPackages.slice(0, 3).map((pkg, idx) => (
           <PackageCard key={pkg.id} pkg={pkg} index={idx} />
         ))}

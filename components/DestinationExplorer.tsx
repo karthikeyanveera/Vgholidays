@@ -37,9 +37,9 @@ export default function DestinationExplorer() {
   };
 
   return (
-    <section id="destinations" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section id="destinations" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto w-full min-w-0">
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 min-w-0">
         <div>
           <div className="flex items-center gap-2 mb-3">
             <span className="font-serif font-black text-xs text-[#2B2410]/50 tracking-widest section-badge">
@@ -61,7 +61,7 @@ export default function DestinationExplorer() {
       </div>
 
       {/* Regional Tabs Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
+      <div className="flex flex-wrap items-center gap-2 pb-4 mb-8 w-full max-w-full min-w-0">
         {regions.map((region) => {
           const isActive = region === activeRegion;
           return (
@@ -82,9 +82,9 @@ export default function DestinationExplorer() {
       </div>
 
       {/* Editorial Magazine-Style Split Layout */}
-      <div className="bg-white rounded-3xl sm:rounded-[36px] border border-[#EADFC7] shadow-xl p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="bg-white rounded-3xl sm:rounded-[36px] border border-[#EADFC7] shadow-xl p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full max-w-full min-w-0">
         {/* Left Column: Interactive Destination Selector List */}
-        <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6">
+        <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6 min-w-0">
           <div>
             <span className="text-xs font-bold tracking-widest uppercase text-brand-brown/60">
               Select Place in {activeRegion}
@@ -143,7 +143,7 @@ export default function DestinationExplorer() {
         </div>
 
         {/* Right Column: Dynamic Editorial Showcase with Framer Motion */}
-        <div className="lg:col-span-7 flex flex-col space-y-6">
+        <div className="lg:col-span-7 flex flex-col space-y-6 min-w-0">
           <LazyMotion features={domAnimation}>
           <AnimatePresence mode="wait">
             <m.div
@@ -152,10 +152,10 @@ export default function DestinationExplorer() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.4 }}
-              className="flex flex-col space-y-6"
+              className="flex flex-col space-y-6 min-w-0"
             >
               {/* Large Destination Photograph */}
-              <div className="relative w-full h-72 sm:h-96 md:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg group">
+              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:h-80 md:aspect-auto rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg group">
                 <Image
                   src={getThumbUrl(selectedDestination.image)}
                   alt={`${selectedDestination.name}, ${selectedDestination.state}`}
@@ -163,7 +163,7 @@ export default function DestinationExplorer() {
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   placeholder="blur"
                   blurDataURL={getBlurDataUrl(selectedDestination.image)}
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  className="w-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-black/20" />
 

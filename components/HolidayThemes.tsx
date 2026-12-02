@@ -7,7 +7,7 @@ import { getBlurDataUrl, getThumbUrl } from "@/lib/image-blur";
 
 export default function HolidayThemes() {
   return (
-    <section id="themes" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section id="themes" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto w-full min-w-0">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18">
         <div className="inline-flex items-center gap-2 mb-3">
@@ -29,15 +29,15 @@ export default function HolidayThemes() {
       </div>
 
       {/* 6 Arch-shaped Photographic Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 w-full max-w-full min-w-0">
         {themes.map((theme) => (
           <Link
             key={theme.id}
             href={`/packages?theme=${theme.name}`}
-            className="group relative flex flex-col items-center bg-white rounded-b-3xl border border-[#EADFC7] shadow-card hover:shadow-card-hover transition-all duration-500 transform hover:-translate-y-2 overflow-hidden"
+            className="group relative w-full max-w-full min-w-0 flex flex-col items-center bg-white rounded-b-3xl border border-[#EADFC7] shadow-card hover:shadow-card-hover transition-all duration-500 transform hover:-translate-y-2 overflow-hidden"
           >
             {/* Arch-Shaped Top Image Container */}
-            <div className="relative w-full h-80 sm:h-96 overflow-hidden arch-card">
+            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:h-80 md:aspect-auto overflow-hidden arch-card">
               <Image
                 src={getThumbUrl(theme.image)}
                 alt={`${theme.name} Holiday Packages`}
@@ -45,7 +45,7 @@ export default function HolidayThemes() {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 placeholder="blur"
                 blurDataURL={getBlurDataUrl(theme.image)}
-                className="object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out"
+                className="w-full object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/85 via-black/20 to-transparent group-hover:from-brand-dark/95 transition-colors" />
 

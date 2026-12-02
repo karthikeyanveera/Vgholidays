@@ -19,9 +19,9 @@ export default function PopularPackages({ packages }: PopularPackagesProps) {
       : packages.filter((pkg) => pkg.theme === filter || pkg.region === filter);
 
   return (
-    <section id="packages" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section id="packages" className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto w-full min-w-0">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 min-w-0">
         <div>
           <div className="flex items-center gap-2 mb-3">
             <span className="font-serif font-black text-xs text-[#2B2410]/50 tracking-widest section-badge">
@@ -43,13 +43,13 @@ export default function PopularPackages({ packages }: PopularPackagesProps) {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 scrollbar-none">
+      <div className="flex flex-wrap items-center gap-2 pb-4 mb-10 w-full max-w-full min-w-0">
         {["All", "Hills", "Beaches", "Heritage", "Honeymoon"].map((tab) => (
           <button
             key={tab}
             type="button"
             onClick={() => setFilter(tab)}
-            className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
+            className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
               filter === tab
                 ? "bg-brand-brown text-white shadow-md scale-105"
                 : "bg-white text-brand-brown hover:bg-brand-cream border border-[#EADFC7]"
@@ -61,7 +61,7 @@ export default function PopularPackages({ packages }: PopularPackagesProps) {
       </div>
 
       {/* Package Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 w-full max-w-full min-w-0">
         {filteredPackages.map((pkg, idx) => (
           <PackageCard key={pkg.id} pkg={pkg} index={idx} />
         ))}

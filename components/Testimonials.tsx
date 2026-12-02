@@ -85,7 +85,7 @@ export default function Testimonials() {
               sizes="112px"
               placeholder="blur"
               blurDataURL={getBlurDataUrl(current.avatar)}
-              className="object-cover"
+              className="object-cover object-center"
             />
           </div>
 

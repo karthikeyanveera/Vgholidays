@@ -45,8 +45,8 @@ export default function DestinationsCatalogClient({
   return (
     <>
       {/* Filter Bar */}
-      <div className="bg-white rounded-3xl border border-[#EADFC7] p-4 sm:p-6 mb-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
+      <div className="bg-white rounded-3xl border border-[#EADFC7] p-4 sm:p-6 mb-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4 w-full max-w-full min-w-0">
+        <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto max-w-full min-w-0 pb-2 md:pb-0">
           {allRegions.map((region) => (
             <button
               key={region}
@@ -76,15 +76,15 @@ export default function DestinationsCatalogClient({
       </div>
 
       {/* Destinations Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 w-full max-w-full min-w-0">
         {filteredDestinations.map((dest) => (
           <article
             key={dest.id}
             id={dest.id}
-            className="group bg-white rounded-3xl border border-[#EADFC7] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between"
+            className="group w-full max-w-full min-w-0 bg-white rounded-3xl border border-[#EADFC7] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between"
           >
             <div>
-              <div className="relative h-64 w-full overflow-hidden bg-brand-dark">
+              <div className="relative aspect-[16/10] sm:aspect-[16/9] md:h-80 md:aspect-auto w-full overflow-hidden bg-brand-dark">
                 <Image
                   src={getThumbUrl(dest.image)}
                   alt={`${dest.name}, ${dest.state}`}
@@ -92,7 +92,7 @@ export default function DestinationsCatalogClient({
                   sizes="(max-width: 768px) 100vw, 33vw"
                   placeholder="blur"
                   blurDataURL={getBlurDataUrl(dest.image)}
-                  className="object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
+                  className="w-full object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1C170A]/90 via-black/25 to-transparent" />
 
@@ -164,7 +164,7 @@ export default function DestinationsCatalogClient({
             </div>
 
             <div className="p-6 pt-0">
-              <div className="pt-4 border-t border-[#EADFC7] flex items-center justify-between">
+              <div className="pt-4 border-t border-[#EADFC7] flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-brand-brown-muted">
                     Starts from

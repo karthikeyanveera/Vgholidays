@@ -9,7 +9,7 @@ export default function PackageDetailLoading() {
         <div className="h-12 w-3/4 rounded-2xl bg-[#EADFC7]/60 animate-pulse" />
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-8 h-80 sm:h-[460px] rounded-3xl bg-[#EADFC7]/50 animate-pulse" />
+        <div className="lg:col-span-8 aspect-[16/10] sm:aspect-[16/9] md:h-80 lg:h-[460px] md:aspect-auto rounded-3xl bg-[#EADFC7]/50 animate-pulse" />
         <div className="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-3">
           {[1, 2, 3].map((i) => (
             <div
