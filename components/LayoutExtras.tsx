@@ -19,10 +19,6 @@ const PackageComparisonModal = dynamic(
   { ssr: false }
 );
 
-const PwaInstallPrompt = dynamic(
-  () => import("@/components/PwaInstallPrompt"),
-  { ssr: false }
-);
 
 const OfflineBanner = dynamic(() => import("@/components/OfflineBanner"), {
   ssr: false,
@@ -55,7 +51,6 @@ export function LazyLayoutOverlays() {
       {loadPwa && (
         <>
           <AnnouncementBar />
-          <PwaInstallPrompt />
           <PwaRegister />
         </>
       )}

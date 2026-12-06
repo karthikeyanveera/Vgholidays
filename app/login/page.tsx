@@ -35,7 +35,7 @@ function LoginFormContent() {
   useEffect(() => {
     if (user) {
       const target =
-        !rawNext && user.role === "ADMIN" ? "/admin" : nextUrl;
+        user.role === "ADMIN" ? "/admin" : "/";
       router.replace(target);
     }
   }, [user, rawNext, nextUrl, router]);
@@ -67,7 +67,7 @@ function LoginFormContent() {
 
       completePendingAction(data.user);
       const target =
-        !rawNext && data.user?.role === "ADMIN" ? "/admin" : nextUrl;
+        data.user?.role === "ADMIN" ? "/admin" : "/";
       router.push(target);
       router.refresh();
     } catch {

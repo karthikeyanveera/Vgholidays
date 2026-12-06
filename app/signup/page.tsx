@@ -48,7 +48,7 @@ function SignupFormContent() {
 
   useEffect(() => {
     if (user && !created) {
-      router.replace(nextUrl);
+      router.replace("/");
     }
   }, [user, nextUrl, router, created]);
 
@@ -97,7 +97,7 @@ function SignupFormContent() {
       completePendingAction(data.user);
       if (!data.recoveryCode) {
         setTimeout(() => {
-          router.push(nextUrl);
+          router.push("/");
         }, 650);
       }
     } catch {
@@ -186,7 +186,7 @@ function SignupFormContent() {
                 {recoveryCode && (
                   <button
                     type="button"
-                    onClick={() => router.push(nextUrl)}
+                    onClick={() => router.push("/")}
                     className="w-full min-h-[46px] rounded-full bg-[#2B2410] hover:bg-[#3A3015] text-[#F5B700] font-bold text-sm inline-flex items-center justify-center gap-2 shadow-md"
                   >
                     <span>I Saved My Code — Continue</span>
