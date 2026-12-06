@@ -212,13 +212,13 @@ export default function DestinationExplorer() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 p-3 rounded-xl bg-brand-bg border border-[#EADFC7]/60">
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-brand-bg border border-[#EADFC7]/60 min-w-0">
                     <Compass className="w-5 h-5 text-brand-yellow shrink-0" />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className="text-[11px] uppercase tracking-wider text-brand-brown-muted font-bold">
                         Key Activities
                       </div>
-                      <div className="text-xs sm:text-sm font-semibold text-brand-brown truncate">
+                      <div className="text-xs sm:text-sm font-semibold text-brand-brown break-words leading-snug">
                         {selectedDestination.popularActivities.slice(0, 2).join(", ")}
                       </div>
                     </div>
