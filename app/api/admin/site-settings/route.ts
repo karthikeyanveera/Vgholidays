@@ -1,3 +1,4 @@
+import { revalidateEntireSite } from "@/lib/revalidate-site";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdminApi, revalidateAllStorefront, toInputJson } from "@/lib/admin-api";
@@ -198,6 +199,7 @@ export async function PATCH(req: Request) {
         : {}),
     },
   });
+    revalidateEntireSite();
 
   if (oldHero && d.homepageConfig?.heroImage && oldHero !== d.homepageConfig.heroImage) {
     await cleanupUnreferencedUploads([oldHero]).catch(() => {});

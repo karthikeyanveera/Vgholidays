@@ -1,3 +1,4 @@
+import { revalidateEntireSite } from "@/lib/revalidate-site";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdminApi, revalidateAllStorefront } from "@/lib/admin-api";
@@ -63,6 +64,7 @@ export async function PATCH(
           caption: String(formData.get("caption") || existing.caption),
         },
       });
+    revalidateEntireSite();
 
       // Automatically replace references to oldUrl across packages/destinations/tours/offers
       await Promise.all([
@@ -138,6 +140,7 @@ export async function PATCH(
         : {}),
     },
   });
+    revalidateEntireSite();
 
   await recordAdminActivity({
     adminId: auth.admin.id,
@@ -167,6 +170,7 @@ export async function DELETE(
   }
 
   await prisma.mediaImage.delete({ where: { id } });
+    revalidateEntireSite();
   await deleteStoredAsset(existing.publicId, existing.url);
 
   await recordAdminActivity({

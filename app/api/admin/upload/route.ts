@@ -1,3 +1,4 @@
+import { revalidateEntireSite } from "@/lib/revalidate-site";
 import { NextResponse } from "next/server";
 import { requireAdminApi, revalidateAllStorefront } from "@/lib/admin-api";
 import { recordAdminActivity } from "@/lib/admin-log";
@@ -92,6 +93,7 @@ export async function POST(req: Request) {
           destinationId,
         },
       });
+    revalidateEntireSite();
       createdImages.push(row);
     }
 

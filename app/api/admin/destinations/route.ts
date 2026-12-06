@@ -1,3 +1,4 @@
+import { revalidateEntireSite } from "@/lib/revalidate-site";
 import { NextResponse } from "next/server";
 import { destinationPayloadSchema } from "@/lib/admin-schemas";
 import {
@@ -111,6 +112,7 @@ export async function POST(req: Request) {
       isPublished: d.isPublished,
     },
   });
+    revalidateEntireSite();
 
   await recordAdminActivity({
     adminId: auth.admin.id,

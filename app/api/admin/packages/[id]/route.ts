@@ -1,3 +1,4 @@
+import { revalidateEntireSite } from "@/lib/revalidate-site";
 import { NextResponse } from "next/server";
 import {
   requireAdminApi,
@@ -132,6 +133,7 @@ export async function PATCH(
       ...(d.isPublished !== undefined ? { isPublished: d.isPublished } : {}),
     },
   });
+    revalidateEntireSite();
 
   await recordAdminActivity({
     adminId: auth.admin.id,
@@ -179,6 +181,7 @@ export async function DELETE(
   ].filter(Boolean);
 
   await prisma.package.delete({ where: { id } });
+    revalidateEntireSite();
   await cleanupUnreferencedUploads(candidateUrls).catch(() => {});
 
   await recordAdminActivity({
