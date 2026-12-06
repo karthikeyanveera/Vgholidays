@@ -14,6 +14,8 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 import PackagesManagerTab from "./PackagesManagerTab";
+import DestinationsManagerTab from "./DestinationsManagerTab";
+import ToursManagerTab from "./ToursManagerTab";
 import SiteEditorTab from "./SiteEditorTab";
 import CustomersPasswordResetTab from "./CustomersPasswordResetTab";
 
@@ -37,9 +39,9 @@ export default function AdminDashboardClient({
   adminPhone,
   initialCounts,
 }: AdminDashboardClientProps) {
-  const [activeTab, setActiveTab] = useState<"packages" | "site" | "customers">(
-    "packages"
-  );
+  const [activeTab, setActiveTab] = useState<
+    "packages" | "destinations" | "tours" | "site" | "customers"
+  >("packages");
   const [counts, setCounts] = useState<InitialCounts>(initialCounts);
 
   const refreshCounts = useCallback(async () => {
@@ -63,7 +65,6 @@ export default function AdminDashboardClient({
 
   return (
     <div className="min-h-screen bg-[#FAF7F0] pt-24 sm:pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-[#2B2410]">
-      {/* Header */}
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2B2410] text-[#F5B700] text-xs font-bold mb-2">
@@ -74,7 +75,7 @@ export default function AdminDashboardClient({
             VG Holidays Admin Studio
           </h1>
           <p className="text-xs sm:text-sm text-[#5C5238] mt-1">
-            Signed in as {adminName}. Manage packages, images, homepage banners, contact settings, and customer resets.
+            Signed in as {adminName}. Add, edit, and delete packages, destinations, group tours, website pages, and customer resets.
           </p>
         </div>
 
@@ -87,7 +88,6 @@ export default function AdminDashboardClient({
         </Link>
       </div>
 
-      {/* Quick KPI Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
         <div className="bg-white p-3.5 rounded-2xl border border-[#EADFC7] shadow-sm">
           <Package className="w-4 h-4 text-[#D99B00] mb-1" />
@@ -121,7 +121,6 @@ export default function AdminDashboardClient({
         </div>
       </div>
 
-      {/* Main Navigation Tabs */}
       <div
         role="tablist"
         aria-label="Admin sections"
@@ -129,54 +128,63 @@ export default function AdminDashboardClient({
       >
         <button
           type="button"
-          role="tab"
-          aria-selected={activeTab === "packages"}
           onClick={() => setActiveTab("packages")}
-          className={`flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
-            activeTab === "packages"
-              ? "bg-[#2B2410] text-[#F5B700] shadow-sm"
-              : "text-[#5C5238] hover:bg-[#FAF7F0]"
+          className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+            activeTab === "packages" ? "bg-[#2B2410] text-[#F5B700]" : "text-[#5C5238] hover:bg-[#FAF7F0]"
           }`}
         >
           <Package className="w-4 h-4" />
-          <span>1. Packages & Images</span>
+          <span>1. Packages</span>
         </button>
 
         <button
           type="button"
-          role="tab"
-          aria-selected={activeTab === "site"}
+          onClick={() => setActiveTab("destinations")}
+          className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+            activeTab === "destinations" ? "bg-[#2B2410] text-[#F5B700]" : "text-[#5C5238] hover:bg-[#FAF7F0]"
+          }`}
+        >
+          <MapPin className="w-4 h-4" />
+          <span>2. Destinations</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("tours")}
+          className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+            activeTab === "tours" ? "bg-[#2B2410] text-[#F5B700]" : "text-[#5C5238] hover:bg-[#FAF7F0]"
+          }`}
+        >
+          <Compass className="w-4 h-4" />
+          <span>3. Group Tours</span>
+        </button>
+
+        <button
+          type="button"
           onClick={() => setActiveTab("site")}
-          className={`flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
-            activeTab === "site"
-              ? "bg-[#2B2410] text-[#F5B700] shadow-sm"
-              : "text-[#5C5238] hover:bg-[#FAF7F0]"
+          className={`flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+            activeTab === "site" ? "bg-[#2B2410] text-[#F5B700]" : "text-[#5C5238] hover:bg-[#FAF7F0]"
           }`}
         >
           <Globe className="w-4 h-4" />
-          <span>2. Site & Homepage Editor</span>
+          <span>4. All Pages &amp; Site</span>
         </button>
 
         <button
           type="button"
-          role="tab"
-          aria-selected={activeTab === "customers"}
           onClick={() => setActiveTab("customers")}
-          className={`flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
-            activeTab === "customers"
-              ? "bg-[#2B2410] text-[#F5B700] shadow-sm"
-              : "text-[#5C5238] hover:bg-[#FAF7F0]"
+          className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+            activeTab === "customers" ? "bg-[#2B2410] text-[#F5B700]" : "text-[#5C5238] hover:bg-[#FAF7F0]"
           }`}
         >
           <Users className="w-4 h-4" />
-          <span>3. Customers & Password Reset</span>
+          <span>5. Customers</span>
         </button>
       </div>
 
-      {/* Tab Content */}
-      {activeTab === "packages" && (
-        <PackagesManagerTab onStatsChanged={refreshCounts} />
-      )}
+      {activeTab === "packages" && <PackagesManagerTab onStatsChanged={refreshCounts} />}
+      {activeTab === "destinations" && <DestinationsManagerTab onStatsChanged={refreshCounts} />}
+      {activeTab === "tours" && <ToursManagerTab onStatsChanged={refreshCounts} />}
       {activeTab === "site" && <SiteEditorTab />}
       {activeTab === "customers" && <CustomersPasswordResetTab />}
     </div>

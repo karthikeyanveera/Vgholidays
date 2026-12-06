@@ -148,6 +148,7 @@ export default function SiteEditorTab() {
           footerDescription: settings.footerDescription,
           copyrightText: settings.copyrightText,
           homepageConfig: settings.homepageConfig,
+          websiteContent: settings.websiteContent,
         }),
       });
       const data = await res.json();
@@ -843,6 +844,101 @@ export default function SiteEditorTab() {
           </div>
         </div>
       </section>
+      {/* 5. Homepage Sections Visibility & Order */}
+      <section className="bg-white rounded-3xl border border-[#EADFC7] p-5 sm:p-6 shadow-sm space-y-4">
+        <h3 className="font-serif text-lg font-bold text-[#2B2410]">
+          5. Show / Hide &amp; Reorder All 16 Homepage Sections
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {[...(hp.sections || [])].sort((a, b) => a.order - b.order).map((sec, idx, arr) => (
+            <div key={sec.id} className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#FAF7F0] border border-[#EADFC7]">
+              <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={sec.visible}
+                  onChange={(e) => {
+                    const next = arr.map((s) => s.id === sec.id ? { ...s, visible: e.target.checked } : s);
+                    setSettings({ ...settings, homepageConfig: { ...hp, sections: next } });
+                  }}
+                />
+                <span>{sec.label}</span>
+              </label>
+              <div className="flex items-center gap-1">
+                <button type="button" disabled={idx === 0} onClick={() => {
+                  const copy = [...arr];
+                  [copy[idx - 1], copy[idx]] = [copy[idx], copy[idx - 1]];
+                  const reordered = copy.map((s, i) => ({ ...s, order: i + 1 }));
+                  setSettings({ ...settings, homepageConfig: { ...hp, sections: reordered } });
+                }} className="p-1 rounded bg-white border border-[#EADFC7] disabled:opacity-40"><ArrowUp className="w-3 h-3" /></button>
+                <button type="button" disabled={idx === arr.length - 1} onClick={() => {
+                  const copy = [...arr];
+                  [copy[idx + 1], copy[idx]] = [copy[idx], copy[idx + 1]];
+                  const reordered = copy.map((s, i) => ({ ...s, order: i + 1 }));
+                  setSettings({ ...settings, homepageConfig: { ...hp, sections: reordered } });
+                }} className="p-1 rounded bg-white border border-[#EADFC7] disabled:opacity-40"><ArrowDown className="w-3 h-3" /></button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. About Page, Contact Page, FAQs & Footer Text */}
+      {settings.websiteContent && (
+        <section className="bg-white rounded-3xl border border-[#EADFC7] p-5 sm:p-6 shadow-sm space-y-4">
+          <h3 className="font-serif text-lg font-bold text-[#2B2410]">
+            6. About Page, Contact Page, FAQs &amp; Footer Content
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold mb-1">About Headline</label>
+              <input value={settings.websiteContent.about.headline} onChange={(e) => setSettings({ ...settings, websiteContent: { ...settings.websiteContent, about: { ...settings.websiteContent.about, headline: e.target.value } } })} className="w-full h-10 rounded-xl border border-[#EADFC7] bg-[#FAF7F0] px-3 text-xs font-bold" />
+            </div>
+            <div>
+              <label className="block text-xs font-bold mb-1">Contact Headline</label>
+              <input value={settings.websiteContent.contact.headline} onChange={(e) => setSettings({ ...settings, websiteContent: { ...settings.websiteContent, contact: { ...settings.websiteContent.contact, headline: e.target.value } } })} className="w-full h-10 rounded-xl border border-[#EADFC7] bg-[#FAF7F0] px-3 text-xs font-bold" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-bold mb-1">About Story Paragraph 1</label>
+              <textarea rows={2} value={settings.websiteContent.about.paragraph1} onChange={(e) => setSettings({ ...settings, websiteContent: { ...settings.websiteContent, about: { ...settings.websiteContent.about, paragraph1: e.target.value } } })} className="w-full rounded-xl border border-[#EADFC7] bg-[#FAF7F0] p-2.5 text-xs" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-bold mb-1">About Story Paragraph 2</label>
+              <textarea rows={2} value={settings.websiteContent.about.paragraph2} onChange={(e) => setSettings({ ...settings, websiteContent: { ...settings.websiteContent, about: { ...settings.websiteContent.about, paragraph2: e.target.value } } })} className="w-full rounded-xl border border-[#EADFC7] bg-[#FAF7F0] p-2.5 text-xs" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-bold mb-1">Footer Description</label>
+              <textarea rows={2} value={settings.footerDescription} onChange={(e) => setSettings({ ...settings, footerDescription: e.target.value })} className="w-full rounded-xl border border-[#EADFC7] bg-[#FAF7F0] p-2.5 text-xs" />
+            </div>
+          </div>
+
+          <div className="space-y-2 pt-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold">Website FAQs ({settings.websiteContent.faqs.length})</span>
+              <button type="button" onClick={() => setSettings({ ...settings, websiteContent: { ...settings.websiteContent, faqs: [...settings.websiteContent.faqs, { question: "New Question?", answer: "Answer here." }] } })} className="px-3 py-1 rounded-full bg-[#FFF3C4] text-xs font-bold">+ Add FAQ</button>
+            </div>
+            {settings.websiteContent.faqs.map((faq, idx) => (
+              <div key={idx} className="p-3 rounded-xl bg-[#FAF7F0] border border-[#EADFC7] space-y-2">
+                <div className="flex gap-2">
+                  <input value={faq.question} onChange={(e) => {
+                    const next = [...settings.websiteContent.faqs];
+                    next[idx] = { ...next[idx], question: e.target.value };
+                    setSettings({ ...settings, websiteContent: { ...settings.websiteContent, faqs: next } });
+                  }} className="flex-1 h-9 rounded-lg border border-[#EADFC7] bg-white px-2.5 text-xs font-bold" />
+                  <button type="button" onClick={() => {
+                    const next = settings.websiteContent.faqs.filter((_, i) => i !== idx);
+                    setSettings({ ...settings, websiteContent: { ...settings.websiteContent, faqs: next } });
+                  }} className="px-2.5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">Delete</button>
+                </div>
+                <textarea rows={2} value={faq.answer} onChange={(e) => {
+                  const next = [...settings.websiteContent.faqs];
+                  next[idx] = { ...next[idx], answer: e.target.value };
+                  setSettings({ ...settings, websiteContent: { ...settings.websiteContent, faqs: next } });
+                }} className="w-full rounded-lg border border-[#EADFC7] bg-white p-2 text-xs" />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </form>
   );
 }
